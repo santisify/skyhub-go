@@ -12,22 +12,6 @@ import (
 	"go.uber.org/zap"
 )
 
-// @title 无人机爱好者交流论坛 API
-// @version 1.0
-// @description 无人机爱好者交流论坛后端API文档
-// @termsOfService http://swagger.io/terms/
-
-// @contact.name 论坛管理员
-// @contact.url http://www.drone-forum.com
-// @contact.email admin@drone-forum.com
-
-// @license.name MIT
-// @license.url https://opensource.org/licenses/MIT
-
-// @host localhost:8080
-// @BasePath /
-// @schemes http
-
 func main() {
 	// 1. 初始化配置
 	if err := config.Init("config.yaml"); err != nil {
