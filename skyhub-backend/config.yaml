@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  mode: debug
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: "96873054"
+  database: skyhub
+  charset: utf8mb4
+  max_idle_conns: 10
+  max_open_conns: 100
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+jwt:
+  secret: "drone-forum-jwt-secret-2024"
+  expire: 7200
+
+upload:
+  path: ./static
+  max_size: 50
+  allow_image_exts: .jpg,.jpeg,.png,.gif,.bmp,.webp
+  allow_video_exts: .mp4,.avi,.mov,.mkv
+
+log:
+  level: info
+  path: ./logs
+  max_size: 200
+  max_backups: 7
+  max_age: 30

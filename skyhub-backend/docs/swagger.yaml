@@ -1,0 +1,1219 @@
+basePath: /
+definitions:
+  model.ChangePasswordRequest:
+    properties:
+      new_password:
+        maxLength: 20
+        minLength: 6
+        type: string
+      old_password:
+        type: string
+    required:
+    - new_password
+    - old_password
+    type: object
+  model.CreateCommentRequest:
+    properties:
+      content:
+        maxLength: 1000
+        minLength: 1
+        type: string
+      parent_id:
+        type: integer
+      reply_id:
+        type: integer
+    required:
+    - content
+    type: object
+  model.CreateNoticeRequest:
+    properties:
+      content:
+        type: string
+      title:
+        type: string
+      type:
+        enum:
+        - 1
+        - 2
+        - 3
+        type: integer
+    required:
+    - content
+    - title
+    - type
+    type: object
+  model.CreatePostRequest:
+    properties:
+      category_id:
+        type: integer
+      content:
+        type: string
+      cover_image:
+        type: string
+      drone_model:
+        maxLength: 100
+        type: string
+      tags:
+        maxLength: 500
+        type: string
+      title:
+        maxLength: 200
+        minLength: 1
+        type: string
+    required:
+    - category_id
+    - content
+    - title
+    type: object
+  model.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  model.RegisterRequest:
+    properties:
+      nickname:
+        maxLength: 20
+        minLength: 1
+        type: string
+      password:
+        maxLength: 20
+        minLength: 6
+        type: string
+      username:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - nickname
+    - password
+    - username
+    type: object
+  model.SendMessageRequest:
+    properties:
+      content:
+        maxLength: 2000
+        minLength: 1
+        type: string
+      receiver_id:
+        type: integer
+      title:
+        maxLength: 200
+        type: string
+    required:
+    - content
+    - receiver_id
+    type: object
+  model.UpdatePostRequest:
+    properties:
+      category_id:
+        type: integer
+      content:
+        type: string
+      cover_image:
+        type: string
+      drone_model:
+        maxLength: 100
+        type: string
+      tags:
+        maxLength: 500
+        type: string
+      title:
+        maxLength: 200
+        minLength: 1
+        type: string
+    type: object
+  model.UpdateProfileRequest:
+    properties:
+      bio:
+        maxLength: 500
+        type: string
+      drone_model:
+        maxLength: 100
+        type: string
+      flight_area:
+        maxLength: 200
+        type: string
+      flight_hours:
+        minimum: 0
+        type: number
+      nickname:
+        maxLength: 20
+        type: string
+    type: object
+  utils.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: admin@drone-forum.com
+    name: 论坛管理员
+    url: http://www.drone-forum.com
+  description: 无人机爱好者交流论坛后端API文档
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: 无人机爱好者交流论坛 API
+  version: "1.0"
+paths:
+  /api/v1/admin/categories:
+    post:
+      parameters:
+      - description: 板块名称
+        in: body
+        name: name
+        required: true
+        schema:
+          type: string
+      - description: 板块描述
+        in: body
+        name: description
+        schema:
+          type: string
+      - description: 板块图标
+        in: body
+        name: icon
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建板块
+      tags:
+      - 管理员
+  /api/v1/admin/categories/{id}:
+    delete:
+      parameters:
+      - description: 板块ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除板块
+      tags:
+      - 管理员
+    put:
+      parameters:
+      - description: 板块ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新板块
+      tags:
+      - 管理员
+  /api/v1/admin/notices:
+    post:
+      parameters:
+      - description: 公告内容
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateNoticeRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建公告
+      tags:
+      - 管理员
+  /api/v1/admin/notices/{id}:
+    delete:
+      parameters:
+      - description: 公告ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除公告
+      tags:
+      - 管理员
+    put:
+      parameters:
+      - description: 公告ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新公告
+      tags:
+      - 管理员
+  /api/v1/admin/sensitive-words:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取敏感词列表
+      tags:
+      - 管理员
+    post:
+      parameters:
+      - description: 敏感词
+        in: query
+        name: word
+        required: true
+        type: string
+      - description: 类型(1:违禁词 2:广告词 3:其他)
+        in: query
+        name: type
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 添加敏感词
+      tags:
+      - 管理员
+  /api/v1/admin/sensitive-words/{id}:
+    delete:
+      parameters:
+      - description: 敏感词ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除敏感词
+      tags:
+      - 管理员
+  /api/v1/admin/stats:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 全站统计数据
+      tags:
+      - 管理员
+  /api/v1/admin/users:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取用户列表
+      tags:
+      - 管理员
+  /api/v1/admin/users/{id}/ban:
+    put:
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 是否封禁
+        in: query
+        name: ban
+        required: true
+        type: boolean
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 封禁/解封用户
+      tags:
+      - 管理员
+  /api/v1/admin/users/{id}/role:
+    put:
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 角色(1:普通用户 2:版主 3:管理员)
+        in: query
+        name: role
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 修改用户角色
+      tags:
+      - 管理员
+  /api/v1/categories:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取板块列表
+      tags:
+      - 板块
+  /api/v1/categories/{id}:
+    get:
+      parameters:
+      - description: 板块ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取板块详情
+      tags:
+      - 板块
+  /api/v1/comments/{id}:
+    delete:
+      parameters:
+      - description: 评论ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除评论
+      tags:
+      - 评论
+  /api/v1/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 登录信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 用户登录
+      tags:
+      - 认证
+  /api/v1/logout:
+    post:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 退出登录
+      tags:
+      - 认证
+  /api/v1/messages:
+    get:
+      parameters:
+      - description: 消息类型(1:系统通知 2:帖子回复 3:点赞提醒 4:私信)
+        in: query
+        name: type
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取消息列表
+      tags:
+      - 消息
+    post:
+      parameters:
+      - description: 私信内容
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.SendMessageRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 发送私信
+      tags:
+      - 消息
+  /api/v1/messages/{id}/read:
+    put:
+      parameters:
+      - description: 消息ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 标记消息已读
+      tags:
+      - 消息
+  /api/v1/messages/conversation:
+    get:
+      parameters:
+      - description: 对方用户ID
+        in: query
+        name: user_id
+        required: true
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取私信对话
+      tags:
+      - 消息
+  /api/v1/messages/read-all:
+    put:
+      parameters:
+      - description: 消息类型
+        in: query
+        name: type
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 标记所有消息已读
+      tags:
+      - 消息
+  /api/v1/messages/unread:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取未读消息数
+      tags:
+      - 消息
+  /api/v1/mod/comments/{id}:
+    delete:
+      parameters:
+      - description: 评论ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 版主删除评论
+      tags:
+      - 版主
+  /api/v1/mod/posts/{id}:
+    delete:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 版主删除帖子
+      tags:
+      - 版主
+  /api/v1/mod/posts/{id}/essence:
+    put:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 是否加精
+        in: query
+        name: is_essence
+        required: true
+        type: boolean
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 加精帖子
+      tags:
+      - 版主
+  /api/v1/mod/posts/{id}/top:
+    put:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 是否置顶
+        in: query
+        name: is_top
+        required: true
+        type: boolean
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 置顶帖子
+      tags:
+      - 版主
+  /api/v1/mod/users/{id}/ban:
+    put:
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 是否封禁
+        in: query
+        name: ban
+        required: true
+        type: boolean
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 版主封禁用户
+      tags:
+      - 版主
+  /api/v1/notices:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取公告列表
+      tags:
+      - 公告
+  /api/v1/notices/{id}:
+    get:
+      parameters:
+      - description: 公告ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取公告详情
+      tags:
+      - 公告
+  /api/v1/posts:
+    get:
+      parameters:
+      - description: 板块ID
+        in: query
+        name: category_id
+        type: integer
+      - description: 排序方式(hot/essence/top)
+        in: query
+        name: order_by
+        type: string
+      - description: 机型筛选
+        in: query
+        name: drone_model
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取帖子列表
+      tags:
+      - 帖子
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 帖子信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreatePostRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建帖子
+      tags:
+      - 帖子
+  /api/v1/posts/{id}:
+    delete:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 删除帖子
+      tags:
+      - 帖子
+    get:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取帖子详情
+      tags:
+      - 帖子
+    put:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 帖子信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdatePostRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新帖子
+      tags:
+      - 帖子
+  /api/v1/posts/{id}/comments:
+    get:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取帖子评论
+      tags:
+      - 评论
+    post:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 评论内容
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateCommentRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建评论
+      tags:
+      - 评论
+  /api/v1/posts/{id}/favorite:
+    delete:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 取消收藏
+      tags:
+      - 帖子
+    post:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 收藏帖子
+      tags:
+      - 帖子
+  /api/v1/posts/{id}/like:
+    delete:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 取消点赞
+      tags:
+      - 帖子
+    post:
+      parameters:
+      - description: 帖子ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 点赞帖子
+      tags:
+      - 帖子
+  /api/v1/posts/essence:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取精华帖子
+      tags:
+      - 帖子
+  /api/v1/posts/hot:
+    get:
+      parameters:
+      - description: 数量
+        in: query
+        name: limit
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取热门帖子
+      tags:
+      - 帖子
+  /api/v1/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 注册信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 用户注册
+      tags:
+      - 认证
+  /api/v1/search:
+    get:
+      parameters:
+      - description: 搜索关键词
+        in: query
+        name: keyword
+        required: true
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 搜索帖子
+      tags:
+      - 帖子
+  /api/v1/user/avatar:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: 头像文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 上传头像
+      tags:
+      - 用户
+  /api/v1/user/favorites:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取我的收藏
+      tags:
+      - 用户
+  /api/v1/user/likes:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取我的点赞
+      tags:
+      - 用户
+  /api/v1/user/password:
+    put:
+      parameters:
+      - description: 密码信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.ChangePasswordRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 修改密码
+      tags:
+      - 用户
+  /api/v1/user/posts:
+    get:
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取我的发帖
+      tags:
+      - 用户
+  /api/v1/user/profile:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取个人资料
+      tags:
+      - 用户
+    put:
+      parameters:
+      - description: 资料信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateProfileRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      security:
+      - BearerAuth: []
+      summary: 修改个人资料
+      tags:
+      - 用户
+  /api/v1/user/public:
+    get:
+      parameters:
+      - description: 用户ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取用户公开资料
+      tags:
+      - 用户
+schemes:
+- http
+swagger: "2.0"

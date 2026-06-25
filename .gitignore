@@ -1,0 +1,5 @@
+skyhub-front/dist
+skyhub-front/node_modules
+skyhub-backend/logs
+skyhub-front/.idea
+skyhub-backend/.idea

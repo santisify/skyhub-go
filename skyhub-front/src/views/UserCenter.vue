@@ -1,0 +1,301 @@
+<template>
+  <div class="user-center">
+    <el-tabs v-model="activeTab">
+      <el-tab-pane label="个人资料" name="profile">
+        <div class="profile-card">
+          <div class="avatar-section">
+            <div class="avatar-large">
+              <img v-if="profileForm.avatar" :src="profileForm.avatar" />
+              <div v-else class="avatar-fallback-lg">{{ profileForm.nickname?.charAt(0) }}</div>
+            </div>
+            <el-upload :action="'/api/v1/user/avatar'" :headers="uploadHeaders" :show-file-list="false" :on-success="handleAvatarSuccess">
+              <button class="upload-btn">更换头像</button>
+            </el-upload>
+          </div>
+          <div class="profile-form">
+            <div class="field">
+              <label>昵称</label>
+              <el-input v-model="profileForm.nickname" />
+            </div>
+            <div class="field">
+              <label>简介</label>
+              <el-input v-model="profileForm.bio" type="textarea" :rows="3" resize="none" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>擅长机型</label>
+                <el-input v-model="profileForm.drone_model" placeholder="如：大疆Mavic 3" />
+              </div>
+              <div class="field">
+                <label>飞行时长</label>
+                <el-input-number v-model="profileForm.flight_hours" :min="0" :step="0.5" />
+              </div>
+            </div>
+            <div class="field">
+              <label>飞行地区</label>
+              <el-input v-model="profileForm.flight_area" placeholder="如：北京" />
+            </div>
+            <button class="save-btn" @click="saveProfile">保存修改</button>
+          </div>
+        </div>
+      </el-tab-pane>
+
+      <el-tab-pane label="我的帖子" name="posts">
+        <div class="post-list" v-if="myPosts.length">
+          <PostCard v-for="post in myPosts" :key="post.id" :post="post" />
+        </div>
+        <div class="empty-state" v-else>暂无帖子</div>
+      </el-tab-pane>
+
+      <el-tab-pane label="我的收藏" name="favorites">
+        <div class="post-list" v-if="myFavorites.length">
+          <PostCard v-for="post in myFavorites" :key="post.id" :post="post" />
+        </div>
+        <div class="empty-state" v-else>暂无收藏</div>
+      </el-tab-pane>
+
+      <el-tab-pane label="我的点赞" name="likes">
+        <div class="post-list" v-if="myLikes.length">
+          <PostCard v-for="post in myLikes" :key="post.id" :post="post" />
+        </div>
+        <div class="empty-state" v-else>暂无点赞</div>
+      </el-tab-pane>
+
+      <el-tab-pane label="我的机型" name="drones">
+        <div class="drone-section">
+          <div class="drone-header">
+            <span class="drone-count">已持有 {{ myDrones.length }} 台机型</span>
+            <button class="add-drone-btn" @click="showAddDrone = true">添加机型</button>
+          </div>
+          <div class="drone-list" v-if="myDrones.length">
+            <div class="drone-item" v-for="d in myDrones" :key="d.id">
+              <div class="drone-info">
+                <span class="drone-name">{{ d.drone_model?.name || '未知机型' }}</span>
+                <span class="drone-brand">{{ d.drone_model?.brand }}</span>
+                <span v-if="d.is_primary" class="primary-tag">主力机</span>
+              </div>
+              <div class="drone-meta">
+                <span v-if="d.notes">{{ d.notes }}</span>
+              </div>
+              <button class="remove-btn" @click="handleRemoveDrone(d.id)">移除</button>
+            </div>
+          </div>
+          <div class="empty-state" v-else>暂未持有任何机型</div>
+        </div>
+      </el-tab-pane>
+
+      <el-tab-pane label="修改密码" name="password">
+        <div class="password-card">
+          <div class="field">
+            <label>旧密码</label>
+            <el-input v-model="pwdForm.old_password" type="password" show-password />
+          </div>
+          <div class="field">
+            <label>新密码</label>
+            <el-input v-model="pwdForm.new_password" type="password" show-password />
+          </div>
+          <button class="save-btn" @click="changePwd">修改密码</button>
+        </div>
+      </el-tab-pane>
+    </el-tabs>
+
+    <el-dialog v-model="showAddDrone" title="添加机型" width="400">
+      <el-form label-width="80px">
+        <el-form-item label="机型">
+          <el-select v-model="addDroneForm.drone_model_id" filterable remote :remote-method="searchDrones" placeholder="搜索机型..." style="width:100%" :loading="droneSearchLoading">
+            <el-option v-for="d in droneSearchResults" :key="d.id" :label="`${d.brand} ${d.name}`" :value="d.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="主力机"><el-switch v-model="addDroneForm.is_primary" /></el-form-item>
+        <el-form-item label="备注"><el-input v-model="addDroneForm.notes" placeholder="如：主力航拍机" /></el-form-item>
+      </el-form>
+      <template #footer>
+        <button class="cancel-btn" @click="showAddDrone = false">取消</button>
+        <button class="save-btn" @click="handleAddDrone">确定</button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref, reactive, onMounted, computed, watch } from 'vue'
+import { ElMessage } from 'element-plus'
+import { useUserStore } from '@/pinia/user'
+import { getProfile, updateProfile, changePassword, getUserPosts, getUserFavorites, getUserLikes } from '@/api/user'
+import { getToken } from '@/utils/auth'
+import { getUserDrones, addUserDrone, removeUserDrone, searchDroneModels } from '@/api/droneModel'
+import PostCard from '@/components/PostCard.vue'
+
+const userStore = useUserStore()
+const activeTab = ref('profile')
+const profileForm = reactive({ nickname: '', bio: '', drone_model: '', flight_hours: 0, flight_area: '', avatar: '' })
+const pwdForm = reactive({ old_password: '', new_password: '' })
+const myPosts = ref([])
+const myFavorites = ref([])
+const myLikes = ref([])
+const myDrones = ref([])
+const showAddDrone = ref(false)
+const droneSearchResults = ref([])
+const droneSearchLoading = ref(false)
+const addDroneForm = reactive({ drone_model_id: null, is_primary: false, notes: '' })
+const uploadHeaders = computed(() => ({ Authorization: `Bearer ${getToken()}` }))
+
+onMounted(async () => { const res = await getProfile(); Object.assign(profileForm, res.data) })
+
+async function saveProfile() {
+  await updateProfile({ nickname: profileForm.nickname, bio: profileForm.bio, drone_model: profileForm.drone_model, flight_hours: profileForm.flight_hours, flight_area: profileForm.flight_area })
+  await userStore.fetchProfile()
+  ElMessage.success('保存成功')
+}
+function handleAvatarSuccess(res) { if (res.code === 200) { profileForm.avatar = res.data?.avatar; userStore.fetchProfile() } }
+async function changePwd() {
+  await changePassword(pwdForm)
+  ElMessage.success('密码修改成功')
+  pwdForm.old_password = ''; pwdForm.new_password = ''
+}
+
+watch(activeTab, async (tab) => {
+  if (tab === 'posts') { const r = await getUserPosts({ page: 1, page_size: 20 }); myPosts.value = r.data?.list || [] }
+  else if (tab === 'favorites') { const r = await getUserFavorites({ page: 1, page_size: 20 }); myFavorites.value = r.data?.list || [] }
+  else if (tab === 'likes') { const r = await getUserLikes({ page: 1, page_size: 20 }); myLikes.value = r.data?.list || [] }
+  else if (tab === 'drones') { const r = await getUserDrones(); myDrones.value = r.data || [] }
+})
+
+async function searchDrones(query) {
+  if (!query) { droneSearchResults.value = []; return }
+  droneSearchLoading.value = true
+  try {
+    const res = await searchDroneModels({ keyword: query, page: 1, page_size: 20 })
+    droneSearchResults.value = res.data?.list || []
+  } finally { droneSearchLoading.value = false }
+}
+
+async function handleAddDrone() {
+  if (!addDroneForm.drone_model_id) { ElMessage.warning('请选择机型'); return }
+  await addUserDrone(addDroneForm)
+  ElMessage.success('添加成功')
+  showAddDrone.value = false
+  addDroneForm.drone_model_id = null; addDroneForm.is_primary = false; addDroneForm.notes = ''
+  const r = await getUserDrones(); myDrones.value = r.data || []
+}
+
+async function handleRemoveDrone(id) {
+  await removeUserDrone(id)
+  ElMessage.success('已移除')
+  myDrones.value = myDrones.value.filter(d => d.id !== id)
+}
+</script>
+
+<style scoped lang="scss">
+.user-center {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: $radius-lg;
+  padding: 24px;
+}
+.profile-card { max-width: 520px; }
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.avatar-large {
+  width: 80px; height: 80px; border-radius: $radius-round; overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.avatar-fallback-lg {
+  width: 100%; height: 100%;
+  background: $primary-bg; color: $primary-color;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 600;
+}
+.upload-btn {
+  padding: 6px 14px;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  color: $text-secondary;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all $transition;
+  &:hover { border-color: $primary-color; color: $primary-color; }
+}
+.field {
+  margin-bottom: 16px;
+  label { display: block; font-size: 13px; color: $text-muted; margin-bottom: 6px; font-weight: 500; }
+}
+.field-row { display: flex; gap: 16px; .field { flex: 1; } }
+.save-btn {
+  padding: 9px 24px;
+  background: $primary-color;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background $transition;
+  margin-top: 8px;
+  &:hover { background: $primary-dark; }
+}
+.password-card { max-width: 400px; }
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.empty-state { text-align: center; padding: 48px 0; color: $text-disabled; font-size: 14px; }
+
+.drone-section { max-width: 600px; }
+.drone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.drone-count { font-size: 13px; color: $text-muted; }
+.add-drone-btn {
+  padding: 6px 14px;
+  background: $primary-color;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background $transition;
+  &:hover { background: $primary-dark; }
+}
+.drone-list { display: flex; flex-direction: column; gap: 8px; }
+.drone-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: $bg-hover;
+  border-radius: $radius;
+}
+.drone-info { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.drone-name { font-size: 14px; font-weight: 500; color: $text-primary; }
+.drone-brand { font-size: 12px; color: $text-muted; }
+.primary-tag { font-size: 11px; padding: 1px 6px; background: #fff7e6; color: $warning-color; border-radius: $radius-xs; }
+.drone-meta { font-size: 12px; color: $text-muted; }
+.remove-btn {
+  padding: 4px 10px;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-xs;
+  color: $text-muted;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all $transition;
+  flex-shrink: 0;
+  &:hover { border-color: $danger-color; color: $danger-color; }
+}
+.cancel-btn {
+  padding: 8px 18px;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition;
+  &:hover { border-color: $text-muted; color: $text-primary; }
+}
+</style>
