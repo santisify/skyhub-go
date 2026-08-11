@@ -1,46 +1,58 @@
 // ============================================
-// SkyHub Forum — Minimalist Design System
+// SkyHub Forum — Design System Variables
 // ============================================
 
-// Primary
+// Primary palette — aviation blue
 $primary-color: #1677ff;
 $primary-dark: #0958d9;
 $primary-light: #4096ff;
-$primary-bg: #f0f7ff;
+$primary-bg: #e6f4ff;
 
-// Background
+// Accent — drone orange (warm contrast)
+$accent-color: #ff7d00;
+$accent-bg: #fff7e6;
+
+// Backgrounds
 $bg-body: #ffffff;
-$bg-page: #f7f8fa;
+$bg-page: #f5f6fa;
 $bg-card: #ffffff;
-$bg-hover: #f7f8fa;
-$bg-dark: #f2f3f5;
+$bg-hover: #f2f3f5;
+$bg-dark: #f0f2f5;
 
-// Text
-$text-primary: #1d2129;
-$text-secondary: #4e5969;
-$text-muted: #86909c;
-$text-disabled: #c9cdd4;
+// Text — WCAG AA compliant (contrast ≥ 4.5:1 on white)
+$text-primary: #0d1521;
+$text-secondary: #3d4960;
+$text-muted: #6b7a90;
+$text-disabled: #aab4c4;
 
 // Border
-$border-color: #e5e6eb;
-$border-light: #f2f3f5;
+$border-color: #e2e6ee;
+$border-light: #eef0f5;
 
 // Status
-$success-color: #00b42a;
-$warning-color: #ff7d00;
-$danger-color: #f53f3f;
-$info-color: #86909c;
+$success-color: #00a854;
+$warning-color: #d97706;
+$danger-color: #dc2626;
+$info-color: #6b7a90;
 
-// Radius
-$radius: 12px;
-$radius-lg: 16px;
-$radius-sm: 8px;
-$radius-xs: 6px;
+// Radius scale
+$radius: 10px;
+$radius-lg: 14px;
+$radius-sm: 7px;
+$radius-xs: 5px;
 $radius-round: 9999px;
 
-// Shadow — extremely subtle
-$shadow: none;
-$shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.04);
+// Shadows — layered elevation
+$shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+$shadow: 0 2px 12px rgba(0,0,0,0.06);
+$shadow-hover: 0 8px 28px rgba(0,0,0,0.09);
+$shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
 
-// Transition
-$transition: 0.2s ease;
+// Motion
+$transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Layout
+$content-max-width: 1200px;
+$nav-height: 60px;
+

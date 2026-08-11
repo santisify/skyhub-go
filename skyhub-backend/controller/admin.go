@@ -45,7 +45,7 @@ func (ctrl *AdminController) GetUsers(c *gin.Context) {
 // @Tags 管理员
 // @Security BearerAuth
 // @Param id path int true "用户ID"
-// @Param role query int true "角色(1:普通用户 2:版主 3:管理员)"
+// @Param data body object true "角色信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/users/{id}/role [put]
 func (ctrl *AdminController) UpdateUserRole(c *gin.Context) {
@@ -56,14 +56,15 @@ func (ctrl *AdminController) UpdateUserRole(c *gin.Context) {
 		return
 	}
 
-	roleStr := c.Query("role")
-	role, err := strconv.Atoi(roleStr)
-	if err != nil {
+	var req struct {
+		Role int `json:"role" binding:"required,oneof=1 2 3"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
 		utils.ErrorBadRequest(c, "无效的角色")
 		return
 	}
 
-	if err := ctrl.adminService.UpdateUserRole(uint(id), role); err != nil {
+	if err := ctrl.adminService.UpdateUserRole(uint(id), req.Role); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}
@@ -76,7 +77,7 @@ func (ctrl *AdminController) UpdateUserRole(c *gin.Context) {
 // @Tags 管理员
 // @Security BearerAuth
 // @Param id path int true "用户ID"
-// @Param ban query bool true "是否封禁"
+// @Param data body object true "封禁信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/users/{id}/ban [put]
 func (ctrl *AdminController) BanUser(c *gin.Context) {
@@ -87,14 +88,21 @@ func (ctrl *AdminController) BanUser(c *gin.Context) {
 		return
 	}
 
-	ban := c.Query("ban") == "true"
-	if err := ctrl.adminService.BanUser(uint(id), ban); err != nil {
+	var req struct {
+		Ban bool `json:"ban" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误")
+		return
+	}
+
+	if err := ctrl.adminService.BanUser(uint(id), req.Ban); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}
 
 	msg := "封禁成功"
-	if !ban {
+	if !req.Ban {
 		msg = "解封成功"
 	}
 	utils.SuccessWithMessage(c, msg, nil)
@@ -124,21 +132,20 @@ func (ctrl *AdminController) GetSensitiveWords(c *gin.Context) {
 // @Summary 添加敏感词
 // @Tags 管理员
 // @Security BearerAuth
-// @Param word query string true "敏感词"
-// @Param type query int true "类型(1:违禁词 2:广告词 3:其他)"
+// @Param data body object true "敏感词信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/sensitive-words [post]
 func (ctrl *AdminController) CreateSensitiveWord(c *gin.Context) {
-	word := c.Query("word")
-	if word == "" {
-		utils.ErrorBadRequest(c, "敏感词不能为空")
+	var req struct {
+		Word string `json:"word" binding:"required"`
+		Type int    `json:"type" binding:"required,oneof=1 2 3"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误: "+err.Error())
 		return
 	}
 
-	wordTypeStr := c.DefaultQuery("type", "1")
-	wordType, _ := strconv.Atoi(wordTypeStr)
-
-	sensitiveWord, err := ctrl.adminService.CreateSensitiveWord(word, wordType)
+	sensitiveWord, err := ctrl.adminService.CreateSensitiveWord(req.Word, req.Type)
 	if err != nil {
 		utils.Error(c, 400, err.Error())
 		return
@@ -191,7 +198,7 @@ func (ctrl *AdminController) GetStats(c *gin.Context) {
 // @Tags 版主
 // @Security BearerAuth
 // @Param id path int true "用户ID"
-// @Param ban query bool true "是否封禁"
+// @Param data body object true "封禁信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/mod/users/{id}/ban [put]
 func (ctrl *AdminController) ModBanUser(c *gin.Context) {
@@ -202,14 +209,21 @@ func (ctrl *AdminController) ModBanUser(c *gin.Context) {
 		return
 	}
 
-	ban := c.Query("ban") == "true"
-	if err := ctrl.adminService.BanUser(uint(id), ban); err != nil {
+	var req struct {
+		Ban bool `json:"ban" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误")
+		return
+	}
+
+	if err := ctrl.adminService.BanUser(uint(id), req.Ban); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}
 
 	msg := "封禁成功"
-	if !ban {
+	if !req.Ban {
 		msg = "解封成功"
 	}
 	utils.SuccessWithMessage(c, msg, nil)

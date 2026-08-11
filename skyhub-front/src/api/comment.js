@@ -14,3 +14,14 @@ export function createComment(postId, data) {
 export function deleteComment(id) {
   return request({ url: `/comments/${id}`, method: 'delete' })
 }
+
+// 点赞评论
+export function likeComment(id) {
+  return request({ url: `/comments/${id}/like`, method: 'post' })
+}
+
+// 取消点赞评论
+export function unlikeComment(id) {
+  return request({ url: `/comments/${id}/like`, method: 'delete' })
+}
+

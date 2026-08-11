@@ -46,6 +46,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { ElMessage as ElMsg } from 'element-plus'
 import { getCategories } from '@/api/category'
 import { getPost, createPost, updatePost } from '@/api/post'
 import { searchDroneModels as apiSearchDrones } from '@/api/droneModel'
@@ -66,12 +67,21 @@ const rules = {
 }
 
 onMounted(async () => {
-  const res = await getCategories()
-  categories.value = res.data || []
-  if (isEdit.value) {
-    const postRes = await getPost(route.params.id)
-    const p = postRes.data
-    Object.assign(form, { title: p.title, content: p.content, category_id: p.category_id, drone_model: p.drone_model, tags: p.tags, cover_image: p.cover_image })
+  try {
+    const res = await getCategories()
+    categories.value = res.data || []
+    if (isEdit.value) {
+      try {
+        const postRes = await getPost(route.params.id)
+        const p = postRes.data
+        Object.assign(form, { title: p.title, content: p.content, category_id: p.category_id, drone_model: p.drone_model, tags: p.tags, cover_image: p.cover_image })
+      } catch {
+        ElMsg.error('帖子不存在')
+        router.push('/')
+      }
+    }
+  } catch (e) {
+    ElMsg.error('加载失败')
   }
 })
 

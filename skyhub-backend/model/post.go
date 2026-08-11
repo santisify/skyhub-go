@@ -56,3 +56,9 @@ type UpdatePostRequest struct {
 	Tags       string `json:"tags" binding:"omitempty,max=500"`
 	CoverImage string `json:"cover_image"`
 }
+
+// TrendingTag 热门标签结构体
+type TrendingTag struct {
+	Tag     string `json:"tag"`
+	Count   int64  `json:"count"`
+}

@@ -53,6 +53,10 @@ func (s *UserService) UpdateProfile(userID uint, req *model.UpdateProfileRequest
 		updates["flight_area"] = req.FlightArea
 	}
 
+	if len(updates) == 0 {
+		return &user, nil
+	}
+
 	if err := utils.DB.Model(&user).Updates(updates).Error; err != nil {
 		return nil, err
 	}
@@ -137,4 +141,63 @@ func (s *UserService) GetUserLikes(userID uint, page, pageSize int) ([]model.Pos
 		Find(&posts).Error
 
 	return posts, total, err
+}
+
+// GetUserActivity 获取用户最近活动（最近发帖 + 最近评论）
+func (s *UserService) GetUserActivity(userID uint, limit int) ([]map[string]interface{}, error) {
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
+
+	var posts []model.Post
+	utils.DB.Where("user_id = ? AND status = 1", userID).
+		Order("created_at DESC").
+		Limit(limit).
+		Preload("Category").
+		Find(&posts)
+
+	var activities []map[string]interface{}
+	for _, p := range posts {
+		activities = append(activities, map[string]interface{}{
+			"type":      "post",
+			"id":        p.ID,
+			"title":     p.Title,
+			"category":  p.Category.Name,
+			"created_at": p.CreatedAt,
+		})
+	}
+
+	var comments []model.Comment
+	utils.DB.Where("user_id = ? AND status = 1", userID).
+		Order("created_at DESC").
+		Limit(limit).
+		Find(&comments)
+
+	for _, c := range comments {
+		activities = append(activities, map[string]interface{}{
+			"type":       "comment",
+			"id":         c.ID,
+			"content":    c.Content,
+			"post_id":    c.PostID,
+			"created_at": c.CreatedAt,
+		})
+	}
+
+	// 按时间排序
+	for i := 0; i < len(activities)-1; i++ {
+		for j := i + 1; j < len(activities); j++ {
+			t1 := activities[i]["created_at"].(interface{ String() string })
+			t2 := activities[j]["created_at"].(interface{ String() string })
+			if t1.String() < t2.String() {
+				activities[i], activities[j] = activities[j], activities[i]
+			}
+		}
+	}
+
+	// 限制数量
+	if len(activities) > limit {
+		activities = activities[:limit]
+	}
+
+	return activities, nil
 }

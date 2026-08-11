@@ -20,7 +20,16 @@ type Category struct {
 	DeletedAt   gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
-// TableName 指定表名
-func (Category) TableName() string {
-	return "categories"
+// CreateCategoryRequest 创建板块请求
+type CreateCategoryRequest struct {
+	Name        string `json:"name" binding:"required,min=1,max=50"`
+	Description string `json:"description" binding:"omitempty,max=200"`
+	Icon        string `json:"icon" binding:"omitempty,max=100"`
+}
+
+// UpdateCategoryRequest 更新板块请求
+type UpdateCategoryRequest struct {
+	Name        string `json:"name" binding:"omitempty,min=1,max=50"`
+	Description string `json:"description" binding:"omitempty,max=200"`
+	Icon        string `json:"icon" binding:"omitempty,max=100"`
 }

@@ -46,12 +46,12 @@ async function loadPosts() {
   total.value = res.data?.total || 0
 }
 async function handleTop(row) {
-  await modTopPost(row.id, { is_top: row.is_top ? 'false' : 'true' })
+  await modTopPost(row.id, { is_top: !row.is_top })
   ElMessage.success('操作成功')
   loadPosts()
 }
 async function handleEssence(row) {
-  await modEssencePost(row.id, { is_essence: row.is_essence ? 'false' : 'true' })
+  await modEssencePost(row.id, { is_essence: !row.is_essence })
   ElMessage.success('操作成功')
   loadPosts()
 }

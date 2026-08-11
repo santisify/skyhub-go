@@ -36,18 +36,18 @@ func (s *CategoryService) GetCategory(id uint) (*model.Category, error) {
 }
 
 // CreateCategory 创建板块（管理员）
-func (s *CategoryService) CreateCategory(name, description, icon string) (*model.Category, error) {
+func (s *CategoryService) CreateCategory(req *model.CreateCategoryRequest) (*model.Category, error) {
 	// 检查名称是否重复
 	var count int64
-	utils.DB.Model(&model.Category{}).Where("name = ?", name).Count(&count)
+	utils.DB.Model(&model.Category{}).Where("name = ?", req.Name).Count(&count)
 	if count > 0 {
 		return nil, errors.New("板块名称已存在")
 	}
 
 	category := &model.Category{
-		Name:        name,
-		Description: description,
-		Icon:        icon,
+		Name:        req.Name,
+		Description: req.Description,
+		Icon:        req.Icon,
 		Status:      1,
 	}
 
@@ -58,16 +58,20 @@ func (s *CategoryService) CreateCategory(name, description, icon string) (*model
 }
 
 // UpdateCategory 更新板块（管理员）
-func (s *CategoryService) UpdateCategory(id uint, name, description, icon string) error {
+func (s *CategoryService) UpdateCategory(id uint, req *model.UpdateCategoryRequest) error {
 	updates := map[string]interface{}{}
-	if name != "" {
-		updates["name"] = name
+	if req.Name != "" {
+		updates["name"] = req.Name
 	}
-	if description != "" {
-		updates["description"] = description
+	if req.Description != "" {
+		updates["description"] = req.Description
 	}
-	if icon != "" {
-		updates["icon"] = icon
+	if req.Icon != "" {
+		updates["icon"] = req.Icon
+	}
+
+	if len(updates) == 0 {
+		return errors.New("没有需要更新的字段")
 	}
 
 	return utils.DB.Model(&model.Category{}).Where("id = ?", id).Updates(updates).Error

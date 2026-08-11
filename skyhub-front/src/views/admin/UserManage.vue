@@ -43,7 +43,7 @@ async function loadUsers() {
   total.value = res.data?.total || 0
 }
 async function handleBan(user) {
-  await banUser(user.id, { ban: user.status === 1 ? 'true' : 'false' })
+  await banUser(user.id, { ban: user.status === 1 })
   ElMessage.success('操作成功')
   loadUsers()
 }

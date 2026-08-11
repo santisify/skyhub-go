@@ -58,7 +58,10 @@ async function handleTabChange() { if (activeTab.value === 'list') loadMessages(
 async function readMsg(msg) { if (!msg.is_read) { await readMessage(msg.id); msg.is_read = true; appStore.fetchUnreadCount() } }
 async function handleSend() { await sendMessage(sendForm); ElMessage.success('发送成功'); sendForm.title = ''; sendForm.content = '' }
 
-onMounted(() => { loadMessages(); readAllMessages() })
+onMounted(async () => {
+  await loadMessages()
+  try { await readAllMessages() } catch (e) { /* 静默 */ }
+})
 </script>
 
 <style scoped lang="scss">

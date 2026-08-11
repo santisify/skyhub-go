@@ -41,3 +41,8 @@ export function getUserLikes(params) {
 export function getPublicProfile(params) {
   return request({ url: '/user/public', method: 'get', params })
 }
+
+// 获取用户最近活动
+export function getUserActivity(params) {
+  return request({ url: '/user/activity', method: 'get', params })
+}

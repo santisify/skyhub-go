@@ -59,3 +59,8 @@ export function getEssencePosts(params) {
 export function searchPosts(params) {
   return request({ url: '/search', method: 'get', params })
 }
+
+// 热门标签
+export function getTrendingTags(params) {
+  return request({ url: '/tags/trending', method: 'get', params })
+}

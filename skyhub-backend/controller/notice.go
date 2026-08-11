@@ -93,6 +93,7 @@ func (ctrl *NoticeController) CreateNotice(c *gin.Context) {
 // @Tags 管理员
 // @Security BearerAuth
 // @Param id path int true "公告ID"
+// @Param data body model.UpdateNoticeRequest true "公告信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/notices/{id} [put]
 func (ctrl *NoticeController) UpdateNotice(c *gin.Context) {
@@ -103,11 +104,13 @@ func (ctrl *NoticeController) UpdateNotice(c *gin.Context) {
 		return
 	}
 
-	title := c.PostForm("title")
-	content := c.PostForm("content")
-	noticeType, _ := strconv.Atoi(c.PostForm("type"))
+	var req model.UpdateNoticeRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误: "+err.Error())
+		return
+	}
 
-	if err := ctrl.noticeService.UpdateNotice(uint(id), title, content, noticeType); err != nil {
+	if err := ctrl.noticeService.UpdateNotice(uint(id), &req); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}

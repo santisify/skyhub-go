@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"errors"
+	"drone-forum/config"
 	"fmt"
 	"io"
 	"mime/multipart"
@@ -24,9 +24,13 @@ func UploadFile(file *multipart.FileHeader, subDir string, allowExts string) (st
 		return "", fmt.Errorf("不支持的文件格式: %s", ext)
 	}
 
-	// 验证文件大小 (MB)
-	if file.Size > 50*1024*1024 {
-		return "", errors.New("文件大小超过限制(最大50MB)")
+	// 验证文件大小 (MB) - 从配置读取
+	maxSizeMB := config.GlobalConfig.Upload.MaxSize
+	if maxSizeMB <= 0 {
+		maxSizeMB = 50
+	}
+	if file.Size > int64(maxSizeMB)*1024*1024 {
+		return "", fmt.Errorf("文件大小超过限制(最大%dMB)", maxSizeMB)
 	}
 
 	// 创建上传目录
