@@ -74,6 +74,7 @@ func (s *MessageService) GetConversation(userID, otherUserID uint, page, pageSiz
 	query.Count(&total)
 
 	err := query.Order("created_at ASC").
+		Preload("Sender").Preload("Receiver").
 		Offset(utils.GetOffset(page, pageSize)).Limit(pageSize).
 		Find(&messages).Error
 

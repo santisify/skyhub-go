@@ -4,19 +4,19 @@ import request from '@/utils/request'
 export function getUsers(params) {
   return request({ url: '/admin/users', method: 'get', params })
 }
-export function updateUserRole(id, params) {
-  return request({ url: `/admin/users/${id}/role`, method: 'put', params })
+export function updateUserRole(id, data) {
+  return request({ url: `/admin/users/${id}/role`, method: 'put', data })
 }
-export function banUser(id, params) {
-  return request({ url: `/admin/users/${id}/ban`, method: 'put', params })
+export function banUser(id, data) {
+  return request({ url: `/admin/users/${id}/ban`, method: 'put', data })
 }
 
 // 板块管理
 export function createCategory(data) {
-  return request({ url: '/admin/categories', method: 'post', data, headers: { 'Content-Type': 'multipart/form-data' } })
+  return request({ url: '/admin/categories', method: 'post', data })
 }
 export function updateCategory(id, data) {
-  return request({ url: `/admin/categories/${id}`, method: 'put', data, headers: { 'Content-Type': 'multipart/form-data' } })
+  return request({ url: `/admin/categories/${id}`, method: 'put', data })
 }
 export function deleteCategory(id) {
   return request({ url: `/admin/categories/${id}`, method: 'delete' })
@@ -37,19 +37,19 @@ export function deleteNotice(id) {
 export function getSensitiveWords(params) {
   return request({ url: '/admin/sensitive-words', method: 'get', params })
 }
-export function createSensitiveWord(params) {
-  return request({ url: '/admin/sensitive-words', method: 'post', params })
+export function createSensitiveWord(data) {
+  return request({ url: '/admin/sensitive-words', method: 'post', data })
 }
 export function deleteSensitiveWord(id) {
   return request({ url: `/admin/sensitive-words/${id}`, method: 'delete' })
 }
 
 // 版主操作
-export function modTopPost(id, params) {
-  return request({ url: `/mod/posts/${id}/top`, method: 'put', params })
+export function modTopPost(id, data) {
+  return request({ url: `/mod/posts/${id}/top`, method: 'put', data })
 }
-export function modEssencePost(id, params) {
-  return request({ url: `/mod/posts/${id}/essence`, method: 'put', params })
+export function modEssencePost(id, data) {
+  return request({ url: `/mod/posts/${id}/essence`, method: 'put', data })
 }
 export function modDeletePost(id) {
   return request({ url: `/mod/posts/${id}`, method: 'delete' })
@@ -57,8 +57,8 @@ export function modDeletePost(id) {
 export function modDeleteComment(id) {
   return request({ url: `/mod/comments/${id}`, method: 'delete' })
 }
-export function modBanUser(id, params) {
-  return request({ url: `/mod/users/${id}/ban`, method: 'put', params })
+export function modBanUser(id, data) {
+  return request({ url: `/mod/users/${id}/ban`, method: 'put', data })
 }
 
 // 全站统计

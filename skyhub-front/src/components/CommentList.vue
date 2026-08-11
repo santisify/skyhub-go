@@ -41,6 +41,9 @@
           <div class="comment-text">{{ item.content }}</div>
           <div class="comment-actions">
             <span class="action-btn" @click="replyTo(item)">回复</span>
+            <span class="action-btn" @click="handleLike(item)">
+              {{ likedComments.has(item.id) ? '❤️ 已赞' : '👍 点赞' }} ({{ item.like_count || 0 }})
+            </span>
             <span class="action-btn action-delete" v-if="canDelete(item)" @click="handleDelete(item.id)">删除</span>
           </div>
           <div class="sub-comments" v-if="item.children?.length">
@@ -71,7 +74,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/pinia/user'
-import { getComments, createComment, deleteComment } from '@/api/comment'
+import { getComments, createComment, deleteComment, likeComment, unlikeComment } from '@/api/comment'
 import { formatTime } from '@/utils/format'
 
 const props = defineProps({ postId: { type: [Number, String], required: true } })
@@ -81,6 +84,7 @@ const total = ref(0)
 const commentContent = ref('')
 const submitting = ref(false)
 const replyData = ref({ parentId: 0, replyId: 0 })
+const likedComments = ref(new Set())
 
 async function loadComments() {
   const res = await getComments(props.postId, { page: 1, page_size: 50 })
@@ -115,6 +119,19 @@ async function handleDelete(id) {
   await deleteComment(id)
   ElMessage.success('删除成功')
   loadComments()
+}
+
+async function handleLike(item) {
+  if (!userStore.isLoggedIn) { ElMessage.warning('请先登录'); return }
+  if (likedComments.value.has(item.id)) {
+    await unlikeComment(item.id)
+    likedComments.value.delete(item.id)
+    item.like_count = Math.max(0, (item.like_count || 0) - 1)
+  } else {
+    await likeComment(item.id)
+    likedComments.value.add(item.id)
+    item.like_count = (item.like_count || 0) + 1
+  }
 }
 
 onMounted(loadComments)

@@ -27,12 +27,13 @@ import { getToken } from '@/utils/auth'
 
 const props = defineProps({
   fileList: { type: Array, default: () => [] },
-  limit: { type: Number, default: 9 }
+  limit: { type: Number, default: 9 },
+  action: { type: String, default: '/api/v1/user/avatar' }
 })
 
 const emit = defineEmits(['update:fileList'])
 
-const uploadUrl = '/api/v1/user/avatar'
+const uploadUrl = props.action
 const headers = computed(() => ({ Authorization: `Bearer ${getToken()}` }))
 
 function beforeUpload(file) {

@@ -22,9 +22,11 @@ type Notice struct {
 	User User `gorm:"foreignKey:UserID" json:"user,omitempty"`
 }
 
-// TableName 指定表名
-func (Notice) TableName() string {
-	return "notices"
+// UpdateNoticeRequest 更新公告请求
+type UpdateNoticeRequest struct {
+	Title   string `json:"title" binding:"omitempty,min=1,max=200"`
+	Content string `json:"content" binding:"omitempty,min=1"`
+	Type    int    `json:"type" binding:"omitempty,oneof=1 2 3"`
 }
 
 // CreateNoticeRequest 创建公告请求结构体

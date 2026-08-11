@@ -75,16 +75,15 @@ const userStore = useUserStore()
 }
 .admin-sidebar {
   width: 220px;
-  background: #fff;
+  background: $bg-card;
   border-right: 1px solid $border-light;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 10;
+  top: 0; bottom: 0; left: 0;
+  z-index: 100;
+  box-shadow: $shadow-sm;
 }
 .sidebar-logo {
   height: 60px;
@@ -94,39 +93,33 @@ const userStore = useUserStore()
   gap: 8px;
   color: $primary-color;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   border-bottom: 1px solid $border-light;
+  letter-spacing: -0.02em;
 }
 .sidebar-nav {
   flex: 1;
-  padding: 12px 8px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
   color: $text-secondary;
   font-size: 14px;
   border-radius: $radius-sm;
   text-decoration: none;
   transition: all $transition;
+  font-weight: 500;
   &:hover { background: $bg-hover; color: $text-primary; }
-  &.active { background: $primary-bg; color: $primary-color; font-weight: 500; }
+  &.active { background: $primary-bg; color: $primary-color; font-weight: 600; }
 }
-.sidebar-footer {
-  padding: 12px;
-  border-top: 1px solid $border-light;
-}
+.sidebar-footer { padding: 12px; border-top: 1px solid $border-light; }
 .back-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 8px 14px;
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; padding: 8px 14px;
   background: none;
   border: 1px solid $border-color;
   border-radius: $radius-sm;
@@ -145,28 +138,18 @@ const userStore = useUserStore()
 }
 .admin-header {
   height: 60px;
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: $bg-card;
   border-bottom: 1px solid $border-light;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  position: sticky; top: 0;
+  z-index: 50;
 }
-.page-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: $text-primary;
-}
-.admin-name {
-  font-size: 13px;
-  color: $text-muted;
-}
+.page-title { font-size: 16px; font-weight: 600; color: $text-primary; }
+.admin-name { font-size: 13px; color: $text-muted; }
 .admin-main {
   flex: 1;
-  padding: 24px 32px;
+  padding: 24px 28px;
   overflow-y: auto;
 }
 </style>

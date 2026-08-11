@@ -216,3 +216,27 @@ func (ctrl *UserController) GetPublicProfile(c *gin.Context) {
 		"created_at":    user.CreatedAt,
 	})
 }
+
+// GetUserActivity 获取用户最近活动
+// @Summary 获取用户最近活动
+// @Tags 用户
+// @Security BearerAuth
+// @Param limit query int false "数量"
+// @Success 200 {object} utils.Response
+// @Router /api/v1/user/activity [get]
+func (ctrl *UserController) GetUserActivity(c *gin.Context) {
+	userID := middleware.GetCurrentUserID(c)
+	limitStr := c.DefaultQuery("limit", "20")
+	limit, _ := strconv.Atoi(limitStr)
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
+
+	activities, err := ctrl.userService.GetUserActivity(userID, limit)
+	if err != nil {
+		utils.Error(c, 500, err.Error())
+		return
+	}
+
+	utils.Success(c, activities)
+}

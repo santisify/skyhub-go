@@ -1,26 +1,27 @@
 // ============================================
-// SkyHub — Global Minimalist Styles
+// SkyHub — Global Styles
 // ============================================
 
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 15px;
   line-height: 1.7;
-  background-color: $bg-page;
   color: $text-primary;
+  background-color: $bg-page;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
   font-variant-numeric: tabular-nums;
 }
 
@@ -32,78 +33,101 @@ a {
 }
 
 img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+input, textarea, select { font-family: inherit; font-size: 14px; }
 
-// Scrollbar — ultra thin
-::-webkit-scrollbar { width: 4px; height: 4px; }
+// Focus visible for keyboard navigation
+*:focus-visible {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+  border-radius: $radius-xs;
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: $text-disabled; border-radius: 4px; &:hover { background: $text-muted; } }
+::-webkit-scrollbar-thumb { background: $text-disabled; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: $text-muted; }
+
+// Selection
+::selection { background: $primary-bg; color: $primary-dark; }
 
 // ============================================
-// Element Plus — Clean Minimalist Override
+// Element Plus Overrides
 // ============================================
 
-// Buttons
 .el-button { border-radius: $radius-sm !important; font-weight: 500; font-size: 14px; }
 .el-button--primary { --el-button-bg-color: #{$primary-color}; --el-button-border-color: #{$primary-color}; }
+.el-button--primary.is-disabled { opacity: 0.55; }
 
-// Inputs
-.el-input__wrapper { border-radius: $radius-sm !important; box-shadow: 0 0 0 1px $border-color inset !important; background: #fff !important; transition: box-shadow $transition !important; &:hover, &.is-focus { box-shadow: 0 0 0 1px $primary-color inset !important; } }
-.el-textarea__inner { border-radius: $radius-sm !important; border: 1px solid $border-color !important; &:focus { border-color: $primary-color !important; } }
-.el-input__inner { color: $text-primary !important; font-size: 14px !important; &::placeholder { color: $text-disabled !important; } }
-.el-textarea__inner { font-size: 14px !important; color: $text-primary !important; }
-
-// Select
+.el-input__wrapper {
+  border-radius: $radius-sm !important;
+  box-shadow: 0 0 0 1px $border-color inset !important;
+  background: #fff !important;
+  transition: box-shadow $transition !important;
+  padding: 1px 11px !important;
+  &:hover, &.is-focus { box-shadow: 0 0 0 1px $primary-color inset !important; }
+}
+.el-input__inner { color: $text-primary !important; font-size: 14px !important; }
+.el-input__inner::placeholder { color: $text-disabled !important; }
+.el-textarea__inner { border-radius: $radius-sm !important; border: 1px solid $border-color !important; font-size: 14px; color: $text-primary; &:focus { border-color: $primary-color !important; } }
 .el-select__wrapper { border-radius: $radius-sm !important; box-shadow: 0 0 0 1px $border-color inset !important; }
 
-// Card — borderless
-.el-card { border: none !important; border-radius: $radius-lg !important; box-shadow: none !important; background: $bg-card !important; }
+.el-card { border: none !important; border-radius: $radius-lg !important; box-shadow: $shadow-sm !important; background: $bg-card !important; }
 
-// Table — clean minimal
-.el-table { --el-table-border-color: #{$border-light}; --el-table-header-bg-color: #{$bg-page}; --el-table-bg-color: #ffffff; --el-table-tr-bg-color: #ffffff; --el-table-row-hover-bg-color: #{$bg-hover}; border-radius: $radius-lg !important; overflow: hidden; }
+.el-table {
+  --el-table-border-color: #{$border-light};
+  --el-table-header-bg-color: #{$bg-page};
+  --el-table-bg-color: #ffffff;
+  --el-table-tr-bg-color: #ffffff;
+  --el-table-row-hover-bg-color: #{$bg-hover};
+  border-radius: $radius-lg !important;
+  overflow: hidden;
+}
 .el-table th.el-table__cell { font-weight: 500; font-size: 13px; color: $text-muted !important; }
 
-// Dialog — clean
 .el-dialog { border-radius: $radius-lg !important; overflow: hidden; }
-.el-dialog__header { border-bottom: 1px solid $border-light; padding: 16px 24px !important; margin-right: 0 !important; }
-.el-dialog__body { padding: 24px !important; }
-.el-dialog__footer { border-top: 1px solid $border-light; padding: 12px 24px !important; }
+.el-dialog__header { border-bottom: 1px solid $border-light; padding: 16px 20px !important; margin-right: 0 !important; }
+.el-dialog__body { padding: 20px !important; }
+.el-dialog__footer { border-top: 1px solid $border-light; padding: 12px 20px !important; }
 
-// Tag — thin subtle
 .el-tag { border-radius: $radius-xs !important; font-weight: 500; border: none !important; font-size: 12px; }
-.el-tag--small { padding: 0 8px !important; height: 22px !important; }
+.el-tag--small { padding: 0 7px !important; height: 22px !important; line-height: 20px !important; }
 
-// Badge — minimal red dot
-.el-badge__content { height: 16px !important; line-height: 16px !important; padding: 0 5px !important; font-size: 11px !important; border: none !important; }
+.el-badge__content { height: 16px !important; line-height: 16px !important; padding: 0 4px !important; font-size: 11px !important; border: none !important; }
 
-// Tabs — clean underline style
-.el-tabs__header { margin-bottom: 24px !important; }
-.el-tabs__item { font-size: 15px !important; color: $text-muted !important; height: 44px !important; line-height: 44px !important; &.is-active { color: $text-primary !important; font-weight: 500; } }
-.el-tabs__active-bar { background-color: $text-primary !important; height: 2px !important; }
+.el-tabs__header { margin-bottom: 20px !important; }
+.el-tabs__item { font-size: 15px !important; color: $text-muted !important; height: 44px !important; line-height: 44px !important; padding: 0 16px !important; transition: color $transition !important; &.is-active { color: $text-primary !important; font-weight: 600; } }
+.el-tabs__active-bar { background-color: $primary-color !important; height: 2px !important; }
+.el-tabs__content { overflow: visible !important; }
 
-// Pagination — minimal
-.el-pagination { --el-pagination-button-disabled-bg-color: transparent; }
+.el-pagination { --el-pagination-button-bg-color: transparent; justify-content: center; }
+.el-pagination.is-background .el-pager li:not(.is-disabled):hover { color: $primary-color; }
+.el-pagination.is-background .el-pager li.active { background-color: $primary-color; color: #fff; }
 
-// Radio button — thin style
-.el-radio-button__inner { border: 1px solid $border-color !important; box-shadow: none !important; color: $text-muted !important; background: #fff !important; }
-.el-radio-button__original-radio:checked + .el-radio-button__inner { background: $text-primary !important; border-color: $text-primary !important; color: #fff !important; }
+.el-radio-button__inner { border: 1px solid $border-color !important; box-shadow: none !important; color: $text-muted !important; background: #fff !important; border-radius: $radius-sm !important; padding: 0 16px !important; }
+.el-radio-button__original-radio:checked + .el-radio-button__inner { background: $primary-color !important; border-color: $primary-color !important; color: #fff !important; }
 
-// Dropdown
-.el-dropdown-menu { border: 1px solid $border-light !important; border-radius: $radius-sm !important; box-shadow: 0 4px 24px rgba(0,0,0,0.06) !important; }
-.el-dropdown-menu__item { font-size: 14px !important; color: $text-secondary !important; &:hover { background: $bg-hover !important; color: $text-primary !important; } }
+.el-dropdown-menu { border: 1px solid $border-light !important; border-radius: $radius !important; box-shadow: $shadow-hover !important; padding: 4px 0 !important; }
+.el-dropdown-menu__item { font-size: 14px !important; color: $text-secondary !important; padding: 8px 16px !important; display: flex; align-items: center; gap: 8px; &:hover { background: $primary-bg !important; color: $primary-color !important; } }
 
-// Progress
-.el-progress-bar__outer { border-radius: $radius-round !important; }
+.el-progress-bar__outer { border-radius: $radius-round !important; background: $bg-hover !important; }
 .el-progress-bar__inner { border-radius: $radius-round !important; }
 
-// Empty
-.el-empty { padding: 60px 0 !important; }
-.el-empty__description p { color: $text-muted !important; }
+.el-empty { padding: 48px 0 !important; }
+.el-empty__description p { color: $text-muted !important; font-size: 14px; }
 
-// Popconfirm
-.el-popconfirm { border-radius: $radius-sm !important; }
+.el-popconfirm { border-radius: $radius !important; }
 
-// Upload
 .el-upload--picture-card { border: 2px dashed $border-color !important; border-radius: $radius-sm !important; &:hover { border-color: $primary-color !important; } }
 
-// Message
-.el-message { border: none !important; border-radius: $radius-sm !important; box-shadow: 0 4px 24px rgba(0,0,0,0.08) !important; }
+.el-message {
+  border: none !important;
+  border-radius: $radius !important;
+  box-shadow: $shadow-hover !important;
+  padding: 10px 16px !important;
+}
+.el-message--success { background: #f0faf3 !important; color: $success-color !important; }
+.el-message--error { background: #fff1f0 !important; color: $danger-color !important; }
+.el-message--warning { background: #fffbe6 !important; color: $warning-color !important; }
+

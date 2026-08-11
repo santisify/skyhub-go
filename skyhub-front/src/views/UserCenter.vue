@@ -97,6 +97,26 @@
           <button class="save-btn" @click="changePwd">修改密码</button>
         </div>
       </el-tab-pane>
+
+      <el-tab-pane label="我的动态" name="activity">
+        <div class="activity-list" v-if="activities.length">
+          <div class="activity-item" v-for="item in activities" :key="item.id">
+            <span class="activity-type" :class="item.type">{{ item.type === 'post' ? '发帖' : '评论' }}</span>
+            <div class="activity-content">
+              <template v-if="item.type === 'post'">
+                <span class="activity-title">{{ item.title }}</span>
+                <span class="activity-meta">在 {{ item.category }} 板块</span>
+              </template>
+              <template v-else>
+                <span class="activity-text">{{ item.content }}</span>
+                <router-link :to="`/post/${item.post_id}`" class="activity-link">查看帖子</router-link>
+              </template>
+            </div>
+            <span class="activity-time">{{ formatTime(item.created_at) }}</span>
+          </div>
+        </div>
+        <div class="empty-state" v-else>暂无活动</div>
+      </el-tab-pane>
     </el-tabs>
 
     <el-dialog v-model="showAddDrone" title="添加机型" width="400">
@@ -121,10 +141,11 @@
 import { ref, reactive, onMounted, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/pinia/user'
-import { getProfile, updateProfile, changePassword, getUserPosts, getUserFavorites, getUserLikes } from '@/api/user'
+import { getProfile, updateProfile, changePassword, getUserPosts, getUserFavorites, getUserLikes, getUserActivity } from '@/api/user'
 import { getToken } from '@/utils/auth'
 import { getUserDrones, addUserDrone, removeUserDrone, searchDroneModels } from '@/api/droneModel'
 import PostCard from '@/components/PostCard.vue'
+import { formatTime } from '@/utils/format'
 
 const userStore = useUserStore()
 const activeTab = ref('profile')
@@ -138,9 +159,15 @@ const showAddDrone = ref(false)
 const droneSearchResults = ref([])
 const droneSearchLoading = ref(false)
 const addDroneForm = reactive({ drone_model_id: null, is_primary: false, notes: '' })
+const activities = ref([])
 const uploadHeaders = computed(() => ({ Authorization: `Bearer ${getToken()}` }))
 
-onMounted(async () => { const res = await getProfile(); Object.assign(profileForm, res.data) })
+onMounted(async () => {
+  try {
+    const res = await getProfile()
+    Object.assign(profileForm, res.data)
+  } catch (e) { /* 忽略 */ }
+})
 
 async function saveProfile() {
   await updateProfile({ nickname: profileForm.nickname, bio: profileForm.bio, drone_model: profileForm.drone_model, flight_hours: profileForm.flight_hours, flight_area: profileForm.flight_area })
@@ -159,6 +186,7 @@ watch(activeTab, async (tab) => {
   else if (tab === 'favorites') { const r = await getUserFavorites({ page: 1, page_size: 20 }); myFavorites.value = r.data?.list || [] }
   else if (tab === 'likes') { const r = await getUserLikes({ page: 1, page_size: 20 }); myLikes.value = r.data?.list || [] }
   else if (tab === 'drones') { const r = await getUserDrones(); myDrones.value = r.data || [] }
+  else if (tab === 'activity') { const r = await getUserActivity({ limit: 20 }); activities.value = r.data || [] }
 })
 
 async function searchDrones(query) {
@@ -246,6 +274,30 @@ async function handleRemoveDrone(id) {
   gap: 16px;
 }
 .empty-state { text-align: center; padding: 48px 0; color: $text-disabled; font-size: 14px; }
+
+.activity-list { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: $bg-hover;
+  border-radius: $radius;
+}
+.activity-type {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: $radius-xs;
+  font-weight: 500;
+  flex-shrink: 0;
+  &.post { background: $primary-bg; color: $primary-color; }
+  &.comment { background: #e6f7ff; color: #0958d9; }
+}
+.activity-content { flex: 1; min-width: 0; }
+.activity-title { font-size: 14px; color: $text-primary; font-weight: 500; }
+.activity-text { font-size: 14px; color: $text-secondary; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.activity-meta { font-size: 12px; color: $text-muted; display: block; margin-top: 2px; }
+.activity-time { font-size: 12px; color: $text-disabled; white-space: nowrap; flex-shrink: 0; }
 
 .drone-section { max-width: 600px; }
 .drone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }

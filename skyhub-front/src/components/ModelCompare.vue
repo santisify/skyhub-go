@@ -45,8 +45,12 @@ watch(visible, v => emit('update:modelValue', v))
 
 watch(() => props.modelIds, async (ids) => {
   if (ids.length < 2) { models.value = []; return }
-  const res = await Promise.all(ids.map(id => getDroneModel(id)))
-  models.value = res.map(r => r.data)
+  try {
+    const res = await Promise.all(ids.map(id => getDroneModel(id)))
+    models.value = res.map(r => r.data)
+  } catch (e) {
+    models.value = []
+  }
 }, { immediate: true })
 
 const rows = [

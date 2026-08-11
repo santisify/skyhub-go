@@ -68,93 +68,103 @@ func (s *CommentService) CreateComment(userID, postID uint, req *model.CreateCom
 
 // GetPostComments 获取帖子评论列表（楼中楼结构）
 func (s *CommentService) GetPostComments(postID uint, page, pageSize int) ([]model.CommentResponse, int64, error) {
-	var comments []model.Comment
-	var total int64
-
-	// 获取一级评论总数
-	query := utils.DB.Model(&model.Comment{}).Where("post_id = ? AND parent_id = 0 AND status = 1", postID)
-	query.Count(&total)
-
-	// 获取一级评论
-	err := query.Preload("User").
+	// 获取所有状态为1的评论（不分页，前端自行处理）
+	var allComments []model.Comment
+	err := utils.DB.Where("post_id = ? AND status = 1", postID).
+		Preload("User").
 		Order("created_at ASC").
-		Offset(utils.GetOffset(page, pageSize)).Limit(pageSize).
-		Find(&comments).Error
+		Find(&allComments).Error
 	if err != nil {
 		return nil, 0, err
 	}
 
-	// 构建响应
-	var responses []model.CommentResponse
-	for _, c := range comments {
-		resp := model.CommentResponse{
-			ID:        c.ID,
-			Content:   c.Content,
-			PostID:    c.PostID,
-			UserID:    c.UserID,
-			ParentID:  c.ParentID,
-			ReplyID:   c.ReplyID,
-			LikeCount: c.LikeCount,
-			CreatedAt: c.CreatedAt,
-			User: model.UserBrief{
-				ID:       c.User.ID,
-				Username: c.User.Username,
-				Nickname: c.User.Nickname,
-				Avatar:   c.User.Avatar,
-			},
-		}
+	// 统计一级评论总数
+	var total int64
+	utils.DB.Model(&model.Comment{}).Where("post_id = ? AND parent_id = 0 AND status = 1", postID).Count(&total)
 
-		// 获取回复的用户信息
-		if c.ReplyID > 0 {
-			var replyUser model.User
-			if err := utils.DB.First(&replyUser, c.ReplyID).Error; err == nil {
-				resp.ReplyUser = &model.UserBrief{
-					ID:       replyUser.ID,
-					Username: replyUser.Username,
-					Nickname: replyUser.Nickname,
-					Avatar:   replyUser.Avatar,
-				}
-			}
-		}
+	// 构建评论映射，方便查找子评论
+	commentsMap := make(map[uint]*model.Comment, len(allComments))
+	childrenMap := make(map[uint][]uint) // parentID -> child IDs
 
-		// 获取子评论（楼中楼）
-		var children []model.Comment
-		utils.DB.Where("parent_id = ? AND status = 1", c.ID).Preload("User").Order("created_at ASC").Limit(3).Find(&children)
-		for _, child := range children {
-			childResp := model.CommentResponse{
-				ID:        child.ID,
-				Content:   child.Content,
-				PostID:    child.PostID,
-				UserID:    child.UserID,
-				ParentID:  child.ParentID,
-				ReplyID:   child.ReplyID,
-				LikeCount: child.LikeCount,
-				CreatedAt: child.CreatedAt,
-				User: model.UserBrief{
-					ID:       child.User.ID,
-					Username: child.User.Username,
-					Nickname: child.User.Nickname,
-					Avatar:   child.User.Avatar,
-				},
-			}
-			if child.ReplyID > 0 {
-				var replyUser model.User
-				if err := utils.DB.First(&replyUser, child.ReplyID).Error; err == nil {
-					childResp.ReplyUser = &model.UserBrief{
-						ID:       replyUser.ID,
-						Username: replyUser.Username,
-						Nickname: replyUser.Nickname,
-						Avatar:   replyUser.Avatar,
-					}
-				}
-			}
-			resp.Children = append(resp.Children, childResp)
+	for i := range allComments {
+		c := &allComments[i]
+		commentsMap[c.ID] = c
+		if c.ParentID > 0 {
+			childrenMap[c.ParentID] = append(childrenMap[c.ParentID], c.ID)
 		}
-
-		responses = append(responses, resp)
 	}
 
-	return responses, total, nil
+	// 收集所有需要预加载的用户ID
+	userIDs := make(map[uint]bool)
+	for _, c := range allComments {
+		userIDs[c.UserID] = true
+		if c.ReplyID > 0 {
+			userIDs[c.ReplyID] = true
+		}
+	}
+
+	// 批量加载用户信息
+	var users []model.User
+	if len(userIDs) > 0 {
+		ids := make([]uint, 0, len(userIDs))
+		for id := range userIDs {
+			ids = append(ids, id)
+		}
+		utils.DB.Find(&users, ids)
+	}
+	userMap := make(map[uint]model.User, len(users))
+	for _, u := range users {
+		userMap[u.ID] = u
+	}
+
+	// 构建响应（只返回一级评论，分页在返回前处理）
+	var allResponses []model.CommentResponse
+	for _, c := range allComments {
+		if c.ParentID != 0 {
+			continue
+		}
+		resp := buildCommentResponse(c, commentsMap, childrenMap, userMap)
+		allResponses = append(allResponses, resp)
+	}
+
+	// 分页
+	offset := utils.GetOffset(page, pageSize)
+	if offset >= len(allResponses) {
+		return []model.CommentResponse{}, total, nil
+	}
+	end := offset + pageSize
+	if end > len(allResponses) {
+		end = len(allResponses)
+	}
+	return allResponses[offset:end], total, nil
+}
+
+func buildCommentResponse(c model.Comment, commentsMap map[uint]*model.Comment, childrenMap map[uint][]uint, userMap map[uint]model.User) model.CommentResponse {
+	resp := model.CommentResponse{
+		ID:        c.ID,
+		Content:   c.Content,
+		PostID:    c.PostID,
+		UserID:    c.UserID,
+		ParentID:  c.ParentID,
+		ReplyID:   c.ReplyID,
+		LikeCount: c.LikeCount,
+		CreatedAt: c.CreatedAt,
+	}
+	if u, ok := userMap[c.UserID]; ok {
+		resp.User = model.UserBrief{ID: u.ID, Username: u.Username, Nickname: u.Nickname, Avatar: u.Avatar}
+	}
+	if c.ReplyID > 0 {
+		if u, ok := userMap[c.ReplyID]; ok {
+			brief := model.UserBrief{ID: u.ID, Username: u.Username, Nickname: u.Nickname, Avatar: u.Avatar}
+			resp.ReplyUser = &brief
+		}
+	}
+	for _, childID := range childrenMap[c.ID] {
+		if child, ok := commentsMap[childID]; ok {
+			resp.Children = append(resp.Children, buildCommentResponse(*child, commentsMap, childrenMap, userMap))
+		}
+	}
+	return resp
 }
 
 // DeleteComment 删除评论
@@ -179,4 +189,51 @@ func (s *CommentService) DeleteComment(userID, commentID uint, role int) error {
 	utils.DB.Model(&model.User{}).Where("id = ?", comment.UserID).UpdateColumn("comment_count", gorm.Expr("comment_count - 1"))
 
 	return nil
+}
+
+// LikeComment 点赞评论
+func (s *CommentService) LikeComment(userID, commentID uint) error {
+	// 检查评论是否存在
+	var comment model.Comment
+	if err := utils.DB.First(&comment, commentID).Error; err != nil {
+		return errors.New("评论不存在")
+	}
+
+	// 检查是否已点赞
+	var count int64
+	utils.DB.Model(&model.CommentLike{}).Where("user_id = ? AND comment_id = ?", userID, commentID).Count(&count)
+	if count > 0 {
+		return errors.New("已点赞")
+	}
+
+	// 创建点赞记录
+	like := &model.CommentLike{
+		UserID:    userID,
+		CommentID: commentID,
+	}
+	if err := utils.DB.Create(like).Error; err != nil {
+		return err
+	}
+
+	// 更新评论点赞数
+	utils.DB.Model(&comment).UpdateColumn("like_count", gorm.Expr("like_count + 1"))
+	return nil
+}
+
+// UnlikeComment 取消点赞评论
+func (s *CommentService) UnlikeComment(userID, commentID uint) error {
+	result := utils.DB.Where("user_id = ? AND comment_id = ?", userID, commentID).Delete(&model.CommentLike{})
+	if result.RowsAffected == 0 {
+		return errors.New("未点赞")
+	}
+
+	utils.DB.Model(&model.Comment{}).Where("id = ?", commentID).UpdateColumn("like_count", gorm.Expr("like_count - 1"))
+	return nil
+}
+
+// IsCommentLiked 检查用户是否已点赞该评论
+func (s *CommentService) IsCommentLiked(userID, commentID uint) bool {
+	var count int64
+	utils.DB.Model(&model.CommentLike{}).Where("user_id = ? AND comment_id = ?", userID, commentID).Count(&count)
+	return count > 0
 }

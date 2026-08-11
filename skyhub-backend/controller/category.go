@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"drone-forum/model"
 	"drone-forum/service"
 	"drone-forum/utils"
 	"strconv"
@@ -61,22 +62,17 @@ func (ctrl *CategoryController) GetCategory(c *gin.Context) {
 // @Summary 创建板块
 // @Tags 管理员
 // @Security BearerAuth
-// @Param name body string true "板块名称"
-// @Param description body string false "板块描述"
-// @Param icon body string false "板块图标"
+// @Param data body model.CreateCategoryRequest true "板块信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/categories [post]
 func (ctrl *CategoryController) CreateCategory(c *gin.Context) {
-	name := c.PostForm("name")
-	description := c.PostForm("description")
-	icon := c.PostForm("icon")
-
-	if name == "" {
-		utils.ErrorBadRequest(c, "板块名称不能为空")
+	var req model.CreateCategoryRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误: "+err.Error())
 		return
 	}
 
-	category, err := ctrl.categoryService.CreateCategory(name, description, icon)
+	category, err := ctrl.categoryService.CreateCategory(&req)
 	if err != nil {
 		utils.Error(c, 400, err.Error())
 		return
@@ -90,6 +86,7 @@ func (ctrl *CategoryController) CreateCategory(c *gin.Context) {
 // @Tags 管理员
 // @Security BearerAuth
 // @Param id path int true "板块ID"
+// @Param data body model.UpdateCategoryRequest true "板块信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/admin/categories/{id} [put]
 func (ctrl *CategoryController) UpdateCategory(c *gin.Context) {
@@ -100,11 +97,13 @@ func (ctrl *CategoryController) UpdateCategory(c *gin.Context) {
 		return
 	}
 
-	name := c.PostForm("name")
-	description := c.PostForm("description")
-	icon := c.PostForm("icon")
+	var req model.UpdateCategoryRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误: "+err.Error())
+		return
+	}
 
-	if err := ctrl.categoryService.UpdateCategory(uint(id), name, description, icon); err != nil {
+	if err := ctrl.categoryService.UpdateCategory(uint(id), &req); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}

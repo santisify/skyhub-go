@@ -130,3 +130,51 @@ func (ctrl *CommentController) ModDeleteComment(c *gin.Context) {
 
 	utils.SuccessWithMessage(c, "删除成功", nil)
 }
+
+// LikeComment 点赞评论
+// @Summary 点赞评论
+// @Tags 评论
+// @Security BearerAuth
+// @Param id path int true "评论ID"
+// @Success 200 {object} utils.Response
+// @Router /api/v1/comments/{id}/like [post]
+func (ctrl *CommentController) LikeComment(c *gin.Context) {
+	userID := middleware.GetCurrentUserID(c)
+	idStr := c.Param("id")
+	id, err := strconv.ParseUint(idStr, 10, 32)
+	if err != nil {
+		utils.ErrorBadRequest(c, "无效的评论ID")
+		return
+	}
+
+	if err := ctrl.commentService.LikeComment(userID, uint(id)); err != nil {
+		utils.Error(c, 400, err.Error())
+		return
+	}
+
+	utils.SuccessWithMessage(c, "点赞成功", nil)
+}
+
+// UnlikeComment 取消点赞评论
+// @Summary 取消点赞评论
+// @Tags 评论
+// @Security BearerAuth
+// @Param id path int true "评论ID"
+// @Success 200 {object} utils.Response
+// @Router /api/v1/comments/{id}/like [delete]
+func (ctrl *CommentController) UnlikeComment(c *gin.Context) {
+	userID := middleware.GetCurrentUserID(c)
+	idStr := c.Param("id")
+	id, err := strconv.ParseUint(idStr, 10, 32)
+	if err != nil {
+		utils.ErrorBadRequest(c, "无效的评论ID")
+		return
+	}
+
+	if err := ctrl.commentService.UnlikeComment(userID, uint(id)); err != nil {
+		utils.Error(c, 400, err.Error())
+		return
+	}
+
+	utils.SuccessWithMessage(c, "取消点赞成功", nil)
+}

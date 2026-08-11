@@ -105,7 +105,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage, ElMessageBox, ElMessage as ElMsg } from 'element-plus'
 import { getDroneModel, getModelUsers, addUserDrone } from '@/api/droneModel'
 
 const route = useRoute()
@@ -139,9 +139,13 @@ async function handleAddDrone() {
 
 onMounted(async () => {
   const id = route.params.id
-  const [modelRes, holdersRes] = await Promise.all([getDroneModel(id), getModelUsers(id, { page: 1, page_size: 20 })])
-  model.value = modelRes.data
-  holders.value = holdersRes.data?.list || []
+  try {
+    const [modelRes, holdersRes] = await Promise.all([getDroneModel(id), getModelUsers(id, { page: 1, page_size: 20 })])
+    model.value = modelRes.data
+    holders.value = holdersRes.data?.list || []
+  } catch (e) {
+    ElMsg.error('机型加载失败')
+  }
 })
 </script>
 

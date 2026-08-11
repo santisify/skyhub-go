@@ -74,9 +74,11 @@ func SetupRouter(mode string) *gin.Engine {
 
 		// 搜索（公开）
 		v1.GET("/search", postCtrl.SearchPosts)
+		v1.GET("/tags/trending", postCtrl.GetTrendingTags)
 
 		// 用户公开资料（公开）
 		v1.GET("/user/public", userCtrl.GetPublicProfile)
+		v1.GET("/user/activity", middleware.JWTAuth(), userCtrl.GetUserActivity)
 
 		// 机型资料库（公开）
 		v1.GET("/drone-models", droneModelCtrl.GetDroneModels)
@@ -104,18 +106,20 @@ func SetupRouter(mode string) *gin.Engine {
 			auth.GET("/user/favorites", userCtrl.GetUserFavorites)
 			auth.GET("/user/likes", userCtrl.GetUserLikes)
 
-			// 帖子操作
-			auth.POST("/posts", middleware.PostLimiter(), postCtrl.CreatePost)
-			auth.PUT("/posts/:id", postCtrl.UpdatePost)
-			auth.DELETE("/posts/:id", postCtrl.DeletePost)
-			auth.POST("/posts/:id/like", postCtrl.LikePost)
-			auth.DELETE("/posts/:id/like", postCtrl.UnlikePost)
-			auth.POST("/posts/:id/favorite", postCtrl.FavoritePost)
-			auth.DELETE("/posts/:id/favorite", postCtrl.UnfavoritePost)
+		// 帖子操作
+		auth.POST("/posts", middleware.PostLimiter(), postCtrl.CreatePost)
+		auth.PUT("/posts/:id", postCtrl.UpdatePost)
+		auth.DELETE("/posts/:id", postCtrl.DeletePost)
+		auth.POST("/posts/:id/like", postCtrl.LikePost)
+		auth.DELETE("/posts/:id/like", postCtrl.UnlikePost)
+		auth.POST("/posts/:id/favorite", postCtrl.FavoritePost)
+		auth.DELETE("/posts/:id/favorite", postCtrl.UnfavoritePost)
 
-			// 评论操作
-			auth.POST("/posts/:id/comments", middleware.CommentLimiter(), commentCtrl.CreateComment)
-			auth.DELETE("/comments/:id", commentCtrl.DeleteComment)
+		// 评论操作
+		auth.POST("/posts/:id/comments", middleware.CommentLimiter(), commentCtrl.CreateComment)
+		auth.DELETE("/comments/:id", commentCtrl.DeleteComment)
+		auth.POST("/comments/:id/like", commentCtrl.LikeComment)
+		auth.DELETE("/comments/:id/like", commentCtrl.UnlikeComment)
 
 			// 消息私信
 			auth.GET("/messages", messageCtrl.GetMessages)

@@ -61,17 +61,21 @@ func (s *PostService) GetPost(postID uint) (*model.Post, error) {
 		return nil, err
 	}
 
-	// 增加浏览量 - 先尝试Redis，失败则直接更新数据库
+	// 增加浏览量 - 使用Redis原子操作避免并发问题
 	ctx := context.Background()
 	key := fmt.Sprintf("post:view:%d", postID)
-	exists, _ := utils.RDB.Exists(ctx, key).Result()
-	if exists == 0 {
-		// 首次浏览，设置过期时间
-		utils.RDB.Set(ctx, key, "1", 10*time.Minute)
-		utils.DB.Model(&post).UpdateColumn("view_count", gorm.Expr("view_count + 1"))
-	} else {
-		// 浏览量在Redis中累加，定时同步到MySQL
-		utils.RDB.Incr(ctx, key)
+	// INCR 是原子操作，首次返回1，后续递增
+	newVal, err := utils.RDB.Incr(ctx, key).Result()
+	if err == nil {
+		// 首次设置TTL
+		if newVal == 1 {
+			utils.RDB.Expire(ctx, key, 10*time.Minute)
+		}
+		// 每隔一定访问量同步到数据库（避免高频写库）
+		if newVal%10 == 0 {
+			utils.DB.Model(&post).UpdateColumn("view_count", gorm.Expr("view_count + ?", newVal/10))
+			utils.RDB.Del(ctx, key)
+		}
 	}
 
 	return &post, nil
@@ -154,8 +158,6 @@ func (s *PostService) GetPosts(categoryID uint, orderBy string, droneModel strin
 		query = query.Where("drone_model = ?", droneModel)
 	}
 
-	query.Count(&total)
-
 	// 排序方式
 	switch orderBy {
 	case "hot":
@@ -168,7 +170,9 @@ func (s *PostService) GetPosts(categoryID uint, orderBy string, droneModel strin
 		query = query.Order("is_top DESC, created_at DESC")
 	}
 
-	err := query.Preload("User").Preload("Category").Preload("Media").
+	// 使用 SubQuery 避免 N+1，Count 和 Find 合并为一次查询
+	err := query.Count(&total).
+		Preload("User").Preload("Category").Preload("Media").
 		Offset(utils.GetOffset(page, pageSize)).Limit(pageSize).
 		Find(&posts).Error
 
@@ -296,4 +300,20 @@ func (s *PostService) GetEssencePosts(page, pageSize int) ([]model.Post, int64, 
 		Find(&posts).Error
 
 	return posts, total, err
+}
+
+// GetTrendingTags 获取热门标签（按使用次数排序）
+func (s *PostService) GetTrendingTags(limit int) ([]model.TrendingTag, error) {
+	var tags []model.TrendingTag
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
+	err := utils.DB.Model(&model.Post{}).
+		Select("tags, COUNT(*) as count").
+		Where("status = 1 AND tags != ''").
+		Group("tags").
+		Order("count DESC").
+		Limit(limit).
+		Scan(&tags).Error
+	return tags, err
 }

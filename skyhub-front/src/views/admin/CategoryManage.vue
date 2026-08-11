@@ -46,9 +46,8 @@ async function loadCategories() { const res = await getCategories(); categories.
 function showAdd() { isEdit.value = false; form.name = ''; form.description = ''; form.icon = ''; dialogVisible.value = true }
 function handleEdit(row) { isEdit.value = true; editId.value = row.id; form.name = row.name; form.description = row.description; form.icon = row.icon; dialogVisible.value = true }
 async function handleSubmit() {
-  const fd = new FormData()
-  fd.append('name', form.name); fd.append('description', form.description); fd.append('icon', form.icon)
-  if (isEdit.value) await updateCategory(editId.value, fd); else await createCategory(fd)
+  if (isEdit.value) await updateCategory(editId.value, form)
+  else await createCategory(form)
   ElMessage.success('操作成功'); dialogVisible.value = false; loadCategories()
 }
 async function handleDelete(id) { await deleteCategory(id); ElMessage.success('删除成功'); loadCategories() }

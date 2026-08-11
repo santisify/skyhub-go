@@ -61,17 +61,22 @@ func (s *NoticeService) CreateNotice(userID uint, req *model.CreateNoticeRequest
 }
 
 // UpdateNotice 更新公告（管理员）
-func (s *NoticeService) UpdateNotice(id uint, title, content string, noticeType int) error {
+func (s *NoticeService) UpdateNotice(id uint, req *model.UpdateNoticeRequest) error {
 	updates := map[string]interface{}{}
-	if title != "" {
-		updates["title"] = title
+	if req.Title != "" {
+		updates["title"] = req.Title
 	}
-	if content != "" {
-		updates["content"] = content
+	if req.Content != "" {
+		updates["content"] = req.Content
 	}
-	if noticeType > 0 {
-		updates["type"] = noticeType
+	if req.Type > 0 {
+		updates["type"] = req.Type
 	}
+
+	if len(updates) == 0 {
+		return errors.New("没有需要更新的字段")
+	}
+
 	return utils.DB.Model(&model.Notice{}).Where("id = ?", id).Updates(updates).Error
 }
 

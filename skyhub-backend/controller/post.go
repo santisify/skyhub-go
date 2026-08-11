@@ -286,7 +286,7 @@ func (ctrl *PostController) UnfavoritePost(c *gin.Context) {
 // @Tags 版主
 // @Security BearerAuth
 // @Param id path int true "帖子ID"
-// @Param is_top query bool true "是否置顶"
+// @Param data body object true "置顶信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/mod/posts/{id}/top [put]
 func (ctrl *PostController) TopPost(c *gin.Context) {
@@ -297,8 +297,15 @@ func (ctrl *PostController) TopPost(c *gin.Context) {
 		return
 	}
 
-	isTop := c.Query("is_top") == "true"
-	if err := ctrl.postService.TopPost(uint(id), isTop); err != nil {
+	var req struct {
+		IsTop bool `json:"is_top" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误")
+		return
+	}
+
+	if err := ctrl.postService.TopPost(uint(id), req.IsTop); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}
@@ -311,7 +318,7 @@ func (ctrl *PostController) TopPost(c *gin.Context) {
 // @Tags 版主
 // @Security BearerAuth
 // @Param id path int true "帖子ID"
-// @Param is_essence query bool true "是否加精"
+// @Param data body object true "加精信息"
 // @Success 200 {object} utils.Response
 // @Router /api/v1/mod/posts/{id}/essence [put]
 func (ctrl *PostController) EssencePost(c *gin.Context) {
@@ -322,8 +329,15 @@ func (ctrl *PostController) EssencePost(c *gin.Context) {
 		return
 	}
 
-	isEssence := c.Query("is_essence") == "true"
-	if err := ctrl.postService.EssencePost(uint(id), isEssence); err != nil {
+	var req struct {
+		IsEssence bool `json:"is_essence" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorBadRequest(c, "参数错误")
+		return
+	}
+
+	if err := ctrl.postService.EssencePost(uint(id), req.IsEssence); err != nil {
 		utils.Error(c, 400, err.Error())
 		return
 	}
@@ -395,4 +409,26 @@ func (ctrl *PostController) ModDeletePost(c *gin.Context) {
 	}
 
 	utils.SuccessWithMessage(c, "删除成功", nil)
+}
+
+// GetTrendingTags 获取热门标签
+// @Summary 获取热门标签
+// @Tags 帖子
+// @Param limit query int false "数量"
+// @Success 200 {object} utils.Response
+// @Router /api/v1/tags/trending [get]
+func (ctrl *PostController) GetTrendingTags(c *gin.Context) {
+	limitStr := c.DefaultQuery("limit", "20")
+	limit, _ := strconv.Atoi(limitStr)
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
+
+	tags, err := ctrl.postService.GetTrendingTags(limit)
+	if err != nil {
+		utils.Error(c, 500, err.Error())
+		return
+	}
+
+	utils.Success(c, tags)
 }

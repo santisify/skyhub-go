@@ -58,3 +58,16 @@ type UserBrief struct {
 	Nickname string `json:"nickname"`
 	Avatar   string `json:"avatar"`
 }
+
+// CommentLike 评论点赞记录
+type CommentLike struct {
+	ID        uint      `gorm:"primaryKey" json:"id"`
+	UserID    uint      `gorm:"not null;index" json:"user_id"`
+	CommentID uint      `gorm:"not null;index" json:"comment_id"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// TableName 指定表名
+func (CommentLike) TableName() string {
+	return "comment_likes"
+}
