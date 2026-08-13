@@ -77,7 +77,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { getDroneModels, getDroneBrands } from '@/api/droneModel'
 import ModelCompare from '@/components/ModelCompare.vue'
 
