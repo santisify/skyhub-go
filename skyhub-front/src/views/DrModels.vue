@@ -91,6 +91,7 @@ const filter = ref('')
 const sortBy = ref('popular')
 const compareList = ref([])
 const compareVisible = ref(false)
+const comparing = ref(false)
 
 const compareModels = computed(() => models.value.filter(m => compareList.value.includes(m.id)))
 
