@@ -20,12 +20,12 @@
 
 <style scoped lang="scss">
 .footer {
-  background: $bg-dark;
-  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  background: $color-surface-alt;
+  border-top: 1px solid rgba(45,106,79,0.1);
   margin-top: auto;
 }
 .footer-inner {
-  max-width: $content-max-width;
+  max-width: $max-width;
   margin: 0 auto;
   padding: 24px 20px;
   display: flex;
@@ -42,13 +42,13 @@
 .footer-logo {
   font-size: 16px;
   font-weight: 800;
-  color: $primary-color;
+  color: $color-primary;
   letter-spacing: -0.3px;
-  text-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+  text-shadow: 0 0 12px rgba(45,106,79,0.3);
 }
 .footer-desc {
   font-size: 12px;
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
 }
 .footer-links {
   display: flex;
@@ -56,14 +56,14 @@
 }
 .footer-links a {
   font-size: 13px;
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
   text-decoration: none;
-  transition: color $transition;
-  &:hover { color: $primary-color; }
+  transition: color $t-base;
+  &:hover { color: $color-primary; }
 }
 .footer-copy {
   font-size: 12px;
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
   width: 100%;
   text-align: center;
   padding-top: 12px;

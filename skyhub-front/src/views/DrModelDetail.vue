@@ -97,29 +97,29 @@ onMounted(async () => {
 .back-row { margin-bottom: 16px; }
 .back-btn {
   display: inline-flex; align-items: center; gap: 4px;
-  font-size: 13px; color: $text-muted; text-decoration: none;
-  padding: 6px 10px; border-radius: $radius-sm;
-  transition: all $transition;
-  &:hover { background: $bg-hover; color: $text-primary; }
+  font-size: 13px; color: $color-text-muted; text-decoration: none;
+  padding: 6px 10px; border-radius: $r-sm;
+  transition: all $t-base;
+  &:hover { background: $color-surface-alt; color: $color-text; }
 }
 .detail-card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   overflow: hidden;
-  border: 1px solid $border-light;
-  box-shadow: $shadow-sm;
+  border: 1px solid $color-border-light;
+  box-shadow: $s-md;
 }
 .detail-hero {
   height: 280px;
   background-size: cover;
   background-position: center;
   position: relative;
-  background: linear-gradient(135deg, $bg-dark, $bg-dark-secondary);
+  background: linear-gradient(135deg, $color-surface-alt, $color-surface-alt);
 }
 .hero-placeholder {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  color: rgba(0, 212, 255, 0.2);
+  color: rgba(45,106,79,0.2);
 }
 .hero-overlay {
   position: absolute; inset: 0;
@@ -131,7 +131,7 @@ onMounted(async () => {
 }
 .hero-brand {
   font-size: 12px;
-  color: $primary-color;
+  color: $color-primary;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -151,17 +151,17 @@ onMounted(async () => {
 .meta-item {
   display: flex; align-items: center; gap: 4px;
   font-size: 13px; color: rgba(255,255,255,0.7);
-  &.price { color: $neon-orange; font-weight: 700; font-size: 16px; }
+  &.price { color: $color-warning; font-weight: 700; font-size: 16px; }
 }
 
 .detail-body { padding: 24px; }
 .detail-body h3 {
   font-size: 16px;
   font-weight: 700;
-  color: $text-primary;
+  color: $color-text;
   margin-bottom: 14px;
   padding-bottom: 8px;
-  border-bottom: 2px solid $primary-bg;
+  border-bottom: 2px solid $color-primary-bg;
 }
 .specs-grid {
   display: grid;
@@ -174,16 +174,16 @@ onMounted(async () => {
   flex-direction: column;
   gap: 4px;
   padding: 12px;
-  background: $bg-page;
-  border-radius: $radius;
-  border-left: 3px solid $primary-color;
+  background: $color-bg;
+  border-radius: $r-md;
+  border-left: 3px solid $color-primary;
 }
-.spec-label { font-size: 11px; color: $text-muted; text-transform: uppercase; letter-spacing: 0.05em; }
-.spec-value { font-size: 14px; color: $text-primary; font-weight: 500; }
+.spec-label { font-size: 11px; color: $color-text-muted; text-transform: uppercase; letter-spacing: 0.05em; }
+.spec-value { font-size: 14px; color: $color-text; font-weight: 500; }
 
 .detail-desc p {
   font-size: 14px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   line-height: 1.8;
   margin-bottom: 24px;
 }
@@ -198,21 +198,21 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   padding: 4px 10px 4px 4px;
-  background: $bg-page;
-  border-radius: $radius-round;
+  background: $color-bg;
+  border-radius: $r-full;
   font-size: 13px;
-  color: $text-secondary;
+  color: $color-text-secondary;
 }
 .chip-avatar {
   width: 22px; height: 22px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   img { width: 100%; height: 100%; object-fit: cover; }
-  div { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
+  div { width: 100%; height: 100%; background: linear-gradient(135deg, $color-primary, ); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
 }
 
 .loading-state { display: flex; flex-direction: column; gap: 16px; }
-.skeleton-hero { height: 280px; background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $radius-lg; }
-.skeleton-block { height: 60px; background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $radius; }
+.skeleton-hero { height: 280px; background: linear-gradient(90deg, $color-surface-alt 25%, $color-bg 50%, $color-surface-alt 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $r-lg; }
+.skeleton-block { height: 60px; background: linear-gradient(90deg, $color-surface-alt 25%, $color-bg 50%, $color-surface-alt 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $r-md; }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 </style>

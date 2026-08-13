@@ -139,19 +139,19 @@ onMounted(async () => {
   justify-content: space-between;
   margin-bottom: 24px;
 }
-.page-header h1 { font-size: 22px; font-weight: 800; color: $text-primary; letter-spacing: -0.5px; }
+.page-header h1 { font-size: 22px; font-weight: 800; color: $color-text; letter-spacing: -0.5px; }
 .compare-btn {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 16px;
-  background: $bg-card;
-  border: 1px solid $border-color;
-  border-radius: $radius-round;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $r-full;
   font-size: 13px; font-weight: 500;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; }
-  &.active { background: $primary-bg; border-color: $primary-color; color: $primary-color; }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &.active { background: $color-primary-bg; border-color: $color-primary; color: $color-primary; }
 }
 
 .filter-bar {
@@ -160,9 +160,9 @@ onMounted(async () => {
   justify-content: space-between;
   margin-bottom: 20px;
   padding: 12px 16px;
-  background: $bg-card;
-  border-radius: $radius;
-  border: 1px solid $border-light;
+  background: $color-surface;
+  border-radius: $r-md;
+  border: 1px solid $color-border-light;
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -170,25 +170,25 @@ onMounted(async () => {
 .filter-tab {
   padding: 5px 14px;
   background: none;
-  border: 1px solid $border-color;
-  border-radius: $radius-round;
+  border: 1px solid $color-border;
+  border-radius: $r-full;
   font-size: 13px;
-  color: $text-muted;
+  color: $color-text-muted;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; }
-  &.active { background: $primary-color; border-color: $primary-color; color: $bg-dark; font-weight: 600; }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &.active { background: $color-primary; border-color: $color-primary; color: $color-surface-alt; font-weight: 600; }
 }
 .sort-select select {
   padding: 5px 10px;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
   font-size: 13px;
-  color: $text-secondary;
-  background: $bg-card;
+  color: $color-text-secondary;
+  background: $color-surface;
   cursor: pointer;
   outline: none;
-  &:focus { border-color: $primary-color; }
+  &:focus { border-color: $color-primary; }
 }
 
 .models-grid {
@@ -197,13 +197,13 @@ onMounted(async () => {
   gap: 16px;
 }
 .model-card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   overflow: hidden;
-  border: 1px solid $border-light;
-  transition: all $transition;
+  border: 1px solid $color-border-light;
+  transition: all $t-base;
   position: relative;
-  &:hover { transform: translateY(-3px); box-shadow: $shadow-hover; border-color: transparent; }
+  &:hover { transform: translateY(-3px); box-shadow: $s-hover; border-color: transparent; }
 }
 .model-rank-badge {
   position: absolute;
@@ -213,13 +213,13 @@ onMounted(async () => {
   align-items: center;
   gap: 2px;
   z-index: 2;
-  .rank-number { font-size: 16px; font-weight: 800; color: $primary-color; text-shadow: 0 0 10px rgba(0,212,255,0.4); }
-  .rank-label { font-size: 9px; padding: 1px 4px; background: $primary-bg; color: $primary-color; border-radius: $radius-xs; font-weight: 600; }
+  .rank-number { font-size: 16px; font-weight: 800; color: $color-primary; text-shadow: 0 0 10px rgba(45,106,79,0.4); }
+  .rank-label { font-size: 9px; padding: 1px 4px; background: $color-primary-bg; color: $color-primary; border-radius: $r-md; font-weight: 600; }
 }
 .model-link { text-decoration: none; display: block; }
 .model-image {
   height: 140px;
-  background: linear-gradient(135deg, $bg-dark, $bg-dark-secondary);
+  background: linear-gradient(135deg, $color-surface-alt, $color-surface-alt);
   background-size: cover;
   background-position: center;
   display: flex;
@@ -227,47 +227,47 @@ onMounted(async () => {
   justify-content: center;
 }
 .model-placeholder {
-  color: rgba(0, 212, 255, 0.3);
+  color: rgba(45,106,79,0.3);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .model-info { padding: 12px 14px; }
-.model-brand { font-size: 11px; color: $primary-color; font-weight: 500; display: block; margin-bottom: 2px; }
-.model-name { font-size: 14px; font-weight: 600; color: $text-primary; display: block; margin-bottom: 4px; }
-.model-category { font-size: 12px; color: $text-muted; display: block; margin-bottom: 6px; }
+.model-brand { font-size: 11px; color: $color-primary; font-weight: 500; display: block; margin-bottom: 2px; }
+.model-name { font-size: 14px; font-weight: 600; color: $color-text; display: block; margin-bottom: 4px; }
+.model-category { font-size: 12px; color: $color-text-muted; display: block; margin-bottom: 6px; }
 .model-tags { display: flex; gap: 4px; flex-wrap: wrap; }
 .model-tag {
   font-size: 11px;
   padding: 1px 6px;
-  background: $bg-hover;
-  color: $text-muted;
-  border-radius: $radius-xs;
+  background: $color-surface-alt;
+  color: $color-text-muted;
+  border-radius: $r-md;
 }
-.model-tag-price { background: $accent-bg; color: $neon-orange; font-weight: 600; }
+.model-tag-price { background: $color-accent-bg; color: $color-warning; font-weight: 600; }
 
 .model-actions { padding: 0 14px 12px; }
 .compare-check {
   width: 28px; height: 28px;
-  border-radius: $radius-round;
-  border: 1px solid $border-color;
-  background: $bg-card;
-  color: $text-disabled;
+  border-radius: $r-full;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text-disabled;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; }
-  &.active { background: $primary-color; border-color: $primary-color; color: $bg-dark; }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &.active { background: $color-primary; border-color: $color-primary; color: $color-surface-alt; }
 }
 
-.empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
+.empty-state { text-align: center; padding: 60px 0; color: $color-text-disabled; font-size: 14px; }
 .loading-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .skeleton-card {
   height: 220px;
-  background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%);
+  background: linear-gradient(90deg, $color-surface-alt 25%, $color-bg 50%, $color-surface-alt 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: $radius-lg;
+  border-radius: $r-lg;
 }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 

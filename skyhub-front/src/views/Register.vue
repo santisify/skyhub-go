@@ -107,7 +107,7 @@ async function handleRegister() {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: $bg-dark;
+  background: $color-surface-alt;
   padding: 20px;
 }
 .register-bg {
@@ -119,8 +119,8 @@ async function handleRegister() {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(45,106,79,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,106,79,0.04) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 .glow-1 {
@@ -129,7 +129,7 @@ async function handleRegister() {
   right: -10%;
   width: 60%;
   height: 60%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(183,110,121,0.12) 0%, transparent 70%);
 }
 .glow-2 {
   position: absolute;
@@ -137,7 +137,7 @@ async function handleRegister() {
   left: -10%;
   width: 60%;
   height: 60%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(45,106,79,0.1) 0%, transparent 70%);
 }
 .register-container {
   position: relative;
@@ -148,7 +148,7 @@ async function handleRegister() {
 .register-card {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
-  border-radius: $radius-lg;
+  border-radius: $r-lg;
   padding: 40px 32px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
@@ -157,22 +157,22 @@ async function handleRegister() {
 .register-logo {
   width: 56px; height: 56px;
   margin: 0 auto 14px;
-  background: linear-gradient(135deg, $neon-purple, $primary-color);
-  border-radius: $radius-lg;
+  background: linear-gradient(135deg, $color-secondary, $color-primary);
+  border-radius: $r-lg;
   display: flex; align-items: center; justify-content: center;
   color: #fff;
-  box-shadow: 0 0 24px rgba(124, 58, 237, 0.3);
+  box-shadow: 0 0 24px rgba(183,110,121,0.3);
 }
 .register-title {
   font-size: 24px;
   font-weight: 800;
-  color: $text-primary;
+  color: $color-text;
   margin-bottom: 6px;
   letter-spacing: -0.5px;
 }
 .register-subtitle {
   font-size: 14px;
-  color: $text-muted;
+  color: $color-text-muted;
 }
 .register-form {
   .el-form-item { margin-bottom: 18px; }
@@ -180,22 +180,22 @@ async function handleRegister() {
 .register-btn {
   width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, $neon-purple, $primary-color);
+  background: linear-gradient(135deg, $color-secondary, $color-primary);
   color: #fff;
   border: none;
-  border-radius: $radius;
+  border-radius: $r-md;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  transition: all $t-base;
+  box-shadow: 0 0 20px rgba(183,110,121,0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   &:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+    box-shadow: 0 0 30px rgba(183,110,121,0.5);
   }
   &:disabled { opacity: 0.7; cursor: not-allowed; }
 }
@@ -205,10 +205,10 @@ async function handleRegister() {
   text-align: center;
   margin-top: 24px;
   font-size: 14px;
-  color: $text-muted;
+  color: $color-text-muted;
 }
 .login-link {
-  color: $neon-purple;
+  color: $color-text-muted;
   font-weight: 600;
   text-decoration: none;
   &:hover { text-decoration: underline; }

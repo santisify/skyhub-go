@@ -109,15 +109,15 @@ onMounted(async () => {
   margin: 0 auto 12px;
   display: flex;
   align-items: center;
-  background: $bg-card;
-  border-radius: $radius-round;
+  background: $color-surface;
+  border-radius: $r-full;
   padding: 4px 4px 4px 16px;
-  border: 2px solid $border-color;
-  transition: border-color $transition, box-shadow $transition;
-  box-shadow: $shadow-sm;
-  &:focus-within { border-color: $primary-color; box-shadow: 0 0 0 3px $primary-bg, $shadow-neon; }
+  border: 2px solid $color-border;
+  transition: border-color $t-base, box-shadow $t-base;
+  box-shadow: $s-md;
+  &:focus-within { border-color: $color-primary; box-shadow: 0 0 0 3px $color-primary-bg, ; }
 }
-.search-icon { color: $text-disabled; flex-shrink: 0; }
+.search-icon { color: $color-text-disabled; flex-shrink: 0; }
 .search-input {
   flex: 1;
   padding: 10px 8px;
@@ -125,22 +125,22 @@ onMounted(async () => {
   outline: none;
   font-size: 15px;
   background: transparent;
-  color: $text-primary;
-  &::placeholder { color: $text-disabled; }
+  color: $color-text;
+  &::placeholder { color: $color-text-disabled; }
 }
 .search-btn {
   padding: 8px 20px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   white-space: nowrap;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
-  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  box-shadow: 0 0 12px rgba(45,106,79,0.2);
+  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(45,106,79,0.4); transform: translateY(-1px); }
   &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 }
 
@@ -152,17 +152,17 @@ onMounted(async () => {
   gap: 8px;
   flex-wrap: wrap;
 }
-.trending-label { font-size: 13px; color: $text-muted; }
+.trending-label { font-size: 13px; color: $color-text-muted; }
 .trending-tag {
   padding: 3px 10px;
-  background: $bg-card;
-  border: 1px solid $border-color;
-  border-radius: $radius-round;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $r-full;
   font-size: 12px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; background: $primary-bg; box-shadow: 0 0 8px rgba(0, 212, 255, 0.15); }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; background: $color-primary-bg; box-shadow: 0 0 8px rgba(45,106,79,0.15); }
 }
 
 .result-header {
@@ -170,17 +170,17 @@ onMounted(async () => {
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
-  color: $text-muted;
+  color: $color-text-muted;
   margin-bottom: 16px;
-  strong { color: $text-primary; }
+  strong { color: $color-text; }
 }
-.clear-btn { font-size: 13px; color: $text-muted; cursor: pointer; text-decoration: underline; }
-.clear-btn:hover { color: $primary-color; }
+.clear-btn { font-size: 13px; color: $color-text-muted; cursor: pointer; text-decoration: underline; }
+.clear-btn:hover { color: $color-primary; }
 
 .post-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 16px;
 }
-.empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
+.empty-state { text-align: center; padding: 60px 0; color: $color-text-disabled; font-size: 14px; }
 </style>

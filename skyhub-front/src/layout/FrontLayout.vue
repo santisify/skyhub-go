@@ -47,24 +47,24 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: $bg-page;
+  background: $color-bg;
 }
 .scroll-progress {
   position: fixed;
-  top: $nav-height;
+  top: $nav-h;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, $primary-color, $neon-purple);
+  background: linear-gradient(90deg, $color-primary, );
   z-index: 999;
   transition: width 0.1s linear;
-  box-shadow: 0 0 10px $primary-color;
+  box-shadow: 0 0 10px $color-primary;
 }
 .main-content {
   flex: 1;
-  max-width: $content-max-width;
+  max-width: $max-width;
   margin: 0 auto;
   width: 100%;
-  padding: calc($nav-height + 16px) 20px 0;
+  padding: calc($nav-h + 16px) 20px 0;
 }
 
 .fade-enter-active, .fade-leave-active { transition: opacity 0.15s ease; }
@@ -76,18 +76,18 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   right: 28px;
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-  transition: all $transition;
+  box-shadow: 0 0 20px rgba(45,106,79,0.3);
+  transition: all $t-base;
   z-index: 900;
-  &:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+  &:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(45,106,79,0.5); }
   &:active { transform: translateY(0); }
 }
 </style>

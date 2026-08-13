@@ -197,19 +197,19 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
 .message-center { padding-top: 8px; }
 .messages-layout {
   display: flex;
-  background: $bg-card;
-  border-radius: $radius-lg;
-  border: 1px solid $border-light;
+  background: $color-surface;
+  border-radius: $r-lg;
+  border: 1px solid $color-border-light;
   overflow: hidden;
   min-height: 500px;
 }
 .contact-list {
   width: 280px;
-  border-right: 1px solid $border-light;
+  border-right: 1px solid $color-border-light;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  transition: all $transition;
+  transition: all $t-base;
   &.hidden { display: none; }
 }
 .contact-header {
@@ -217,24 +217,24 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
 }
-.contact-header h2 { font-size: 16px; font-weight: 700; color: $text-primary; margin: 0; }
+.contact-header h2 { font-size: 16px; font-weight: 700; color: $color-text; margin: 0; }
 .unread-badge {
-  background: $danger-color;
+  background: $color-danger;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
   padding: 1px 6px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
 }
 .contact-search {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border-bottom: 1px solid $border-light;
-  color: $text-disabled;
+  border-bottom: 1px solid $color-border-light;
+  color: $color-text-disabled;
 }
 .contact-search input {
   flex: 1;
@@ -242,8 +242,8 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
   outline: none;
   font-size: 13px;
   background: transparent;
-  color: $text-primary;
-  &::placeholder { color: $text-disabled; }
+  color: $color-text;
+  &::placeholder { color: $color-text-disabled; }
 }
 .contact-items { flex: 1; overflow-y: auto; }
 .contact-item {
@@ -252,33 +252,33 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
   gap: 10px;
   padding: 12px 16px;
   cursor: pointer;
-  transition: background $transition;
-  border-bottom: 1px solid $border-light;
-  &:hover { background: $bg-hover; }
-  &.active { background: $primary-bg; border-left: 3px solid $primary-color; }
+  transition: background $t-base;
+  border-bottom: 1px solid $color-border-light;
+  &:hover { background: $color-surface-alt; }
+  &.active { background: $color-primary-bg; border-left: 3px solid $color-primary; }
 }
 .contact-avatar {
   width: 36px; height: 36px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
-  div { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+  div { width: 100%; height: 100%; background: linear-gradient(135deg, $color-primary, ); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
 }
 .contact-info { flex: 1; min-width: 0; }
-.contact-name { font-size: 14px; font-weight: 500; color: $text-primary; }
-.contact-last { font-size: 12px; color: $text-muted; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-name { font-size: 14px; font-weight: 500; color: $color-text; }
+.contact-last { font-size: 12px; color: $color-text-muted; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contact-meta { text-align: right; flex-shrink: 0; }
-.contact-time { font-size: 11px; color: $text-disabled; display: block; }
+.contact-time { font-size: 11px; color: $color-text-disabled; display: block; }
 .unread-dot {
   width: 8px; height: 8px;
-  background: $danger-color;
+  background: $color-danger;
   border-radius: 50%;
   display: block;
   margin-top: 4px;
   margin-left: auto;
 }
-.empty-contacts { padding: 40px; text-align: center; color: $text-disabled; font-size: 13px; }
+.empty-contacts { padding: 40px; text-align: center; color: $color-text-disabled; font-size: 13px; }
 
 .chat-area {
   flex: 1;
@@ -292,31 +292,31 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
 }
 .back-btn {
   display: flex; align-items: center; gap: 4px;
   background: none; border: none;
-  font-size: 13px; color: $text-muted;
+  font-size: 13px; color: $color-text-muted;
   cursor: pointer; padding: 4px 8px;
-  border-radius: $radius-sm;
-  transition: all $transition;
-  &:hover { background: $bg-hover; color: $text-primary; }
+  border-radius: $r-sm;
+  transition: all $t-base;
+  &:hover { background: $color-surface-alt; color: $color-text; }
 }
 .chat-user { display: flex; align-items: center; gap: 10px; flex: 1; }
 .chat-avatar {
   width: 32px; height: 32px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   img { width: 100%; height: 100%; object-fit: cover; }
-  div { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  div { width: 100%; height: 100%; background: linear-gradient(135deg, $color-primary, ); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
 }
-.chat-name { font-size: 14px; font-weight: 600; color: $text-primary; }
+.chat-name { font-size: 14px; font-weight: 600; color: $color-text; }
 .read-all-btn {
   background: none; border: none;
-  font-size: 12px; color: $primary-color;
+  font-size: 12px; color: $color-primary;
   cursor: pointer; text-decoration: underline;
-  &:hover { color: $primary-dark; }
+  &:hover { color: $color-primary-dark; }
 }
 
 .messages-list {
@@ -335,50 +335,50 @@ onUnmounted(() => { if (refreshTimer) clearInterval(refreshTimer) })
 }
 .msg-avatar {
   width: 28px; height: 28px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
-  div { width: 100%; height: 100%; background: $primary-bg; color: $primary-color; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+  div { width: 100%; height: 100%; background: $color-primary-bg; color: $color-primary; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
 }
 .msg-bubble {
-  background: $bg-page;
+  background: $color-bg;
   padding: 8px 12px;
-  border-radius: $radius;
+  border-radius: $r-md;
   max-width: 100%;
-  &.message-self { background: linear-gradient(135deg, $primary-color, $primary-dark); color: $bg-dark; }
+  &.message-self { background: linear-gradient(135deg, $color-primary, $color-primary-dark); color: $color-surface-alt; }
 }
 .msg-text { font-size: 14px; line-height: 1.5; word-break: break-word; }
-.msg-time { font-size: 11px; color: $text-disabled; margin-top: 4px; text-align: right; }
+.msg-time { font-size: 11px; color: $color-text-disabled; margin-top: 4px; text-align: right; }
 
 .message-input {
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 1px solid $border-light;
+  border-top: 1px solid $color-border-light;
   align-items: flex-end;
 }
 .message-input .el-textarea { flex: 1; }
 .send-btn {
   padding: 8px 20px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
-  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+  transition: all $t-base;
+  box-shadow: 0 0 12px rgba(45,106,79,0.2);
+  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(45,106,79,0.4); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
-.empty-messages { text-align: center; padding: 40px; color: $text-disabled; font-size: 13px; }
+.empty-messages { text-align: center; padding: 40px; color: $color-text-disabled; font-size: 13px; }
 
 @media (max-width: 768px) {
   .contact-list { width: 100%; }
   .chat-area.hidden { display: none; }
-  .chat-area:not(.hidden) { position: absolute; inset: 0; background: $bg-card; z-index: 10; }
+  .chat-area:not(.hidden) { position: absolute; inset: 0; background: $color-surface; z-index: 10; }
 }
 </style>

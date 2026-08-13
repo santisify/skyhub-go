@@ -53,15 +53,15 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
 
 <style scoped lang="scss">
 .post-card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid $border-light;
-  transition: transform $transition, box-shadow $transition, border-color $transition;
+  border: 1px solid $color-border-light;
+  transition: transform $t-base, box-shadow $t-base, border-color $t-base;
   &:hover {
     transform: translateY(-3px);
-    box-shadow: $shadow-hover;
+    box-shadow: $s-hover;
     border-color: transparent;
   }
 }
@@ -69,7 +69,7 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   position: relative;
   height: 170px;
   overflow: hidden;
-  background: $bg-dark;
+  background: $color-surface-alt;
   img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
 }
 .post-card:hover .card-cover img { transform: scale(1.05); }
@@ -78,13 +78,13 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 42px; height: 42px;
-  border-radius: $radius-round;
-  background: rgba(0, 212, 255, 0.3);
+  border-radius: $r-full;
+  background: rgba(45,106,79,0.3);
   backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center;
   opacity: 0.9;
-  transition: opacity $transition;
-  border: 1px solid rgba(0, 212, 255, 0.4);
+  transition: opacity $t-base;
+  border: 1px solid rgba(45,106,79,0.4);
 }
 .post-card:hover .play-icon { opacity: 1; }
 .card-badge {
@@ -96,11 +96,11 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   backdrop-filter: blur(6px);
   color: #ffd700;
   font-size: 11px; font-weight: 600;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   border: 1px solid rgba(255, 215, 0, 0.2);
 }
 .card-badge-top {
-  color: $warning-color;
+  color: $color-warning;
   border-color: rgba(245, 158, 11, 0.2);
 }
 
@@ -108,7 +108,7 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
 .card-title {
   font-size: 15px;
   font-weight: 600;
-  color: $text-primary;
+  color: $color-text;
   line-height: 1.5;
   margin-bottom: 8px;
   display: -webkit-box;
@@ -116,20 +116,20 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   -webkit-box-orient: vertical;
   overflow: hidden;
   letter-spacing: -0.01em;
-  transition: color $transition;
+  transition: color $t-base;
 }
-.post-card:hover .card-title { color: $primary-color; }
+.post-card:hover .card-title { color: $color-primary; }
 
 .card-tags { display: flex; gap: 5px; margin-bottom: 8px; flex-wrap: wrap; }
 .tag {
   font-size: 11px;
   padding: 2px 7px;
-  border-radius: $radius-xs;
+  border-radius: $r-md;
   font-weight: 500;
 }
-.tag-category { background: $bg-hover; color: $text-muted; }
-.tag-model { background: $primary-bg; color: $primary-color; }
-.tag-top { background: $warning-bg; color: $warning-color; }
+.tag-category { background: $color-surface-alt; color: $color-text-muted; }
+.tag-model { background: $color-primary-bg; color: $color-primary; }
+.tag-top { background: $color-warning-bg; color: $color-warning; }
 .tag-essence { background: rgba(255, 215, 0, 0.1); color: #b8860b; }
 
 .card-footer {
@@ -137,14 +137,14 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   align-items: center;
   justify-content: space-between;
   padding-top: 10px;
-  border-top: 1px solid $border-light;
+  border-top: 1px solid $color-border-light;
 }
 .card-author {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: $text-muted;
+  color: $color-text-muted;
   min-width: 0;
 }
 .author-name {
@@ -154,16 +154,16 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   max-width: 80px;
   font-weight: 500;
 }
-.author-time { color: $text-disabled; flex-shrink: 0; }
+.author-time { color: $color-text-disabled; flex-shrink: 0; }
 .avatar-tiny {
   width: 20px; height: 20px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
 }
 .avatar-placeholder {
-  background: linear-gradient(135deg, $primary-color, $neon-purple);
+  background: linear-gradient(135deg, $color-primary, );
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 600;
@@ -178,7 +178,7 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   align-items: center;
   gap: 3px;
   font-size: 12px;
-  color: $text-disabled;
+  color: $color-text-disabled;
   svg { flex-shrink: 0; }
 }
 </style>

@@ -156,20 +156,20 @@ onMounted(async () => {
 <style scoped lang="scss">
 .home-banner {
   background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0a2a4a 70%, #061a2e 100%);
-  border-radius: $radius-lg;
+  border-radius: $r-lg;
   padding: 52px 48px;
   margin-bottom: 40px;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 40px rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(45,106,79,0.15);
+  box-shadow: 0 0 40px rgba(45,106,79,0.08);
 }
 .banner-bg-shapes {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(0, 212, 255, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 10% 90%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(45,106,79,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 90%, rgba(183,110,121,0.08) 0%, transparent 50%);
   pointer-events: none;
 }
 .banner-content {
@@ -182,10 +182,10 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: rgba(0, 212, 255, 0.12);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: $radius-round;
-  color: $primary-color;
+  background: rgba(45,106,79,0.12);
+  border: 1px solid rgba(45,106,79,0.2);
+  border-radius: $r-full;
+  color: $color-primary;
   font-size: 12px;
   font-weight: 500;
   margin-bottom: 18px;
@@ -215,16 +215,16 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   padding: 10px 22px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-  &:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+  transition: all $t-base;
+  box-shadow: 0 0 20px rgba(45,106,79,0.3);
+  &:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(45,106,79,0.5); }
 }
 .banner-btn-secondary {
   display: inline-flex;
@@ -234,11 +234,11 @@ onMounted(async () => {
   background: rgba(255,255,255,0.08);
   color: rgba(255,255,255,0.85);
   border: 1px solid rgba(255,255,255,0.15);
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   backdrop-filter: blur(4px);
   &:hover { background: rgba(255,255,255,0.14); color: #fff; }
 }
@@ -247,7 +247,7 @@ onMounted(async () => {
   gap: 24px;
   color: rgba(255,255,255,0.5);
   font-size: 13px;
-  strong { color: $primary-color; font-size: 18px; font-weight: 700; margin-right: 4px; }
+  strong { color: $color-primary; font-size: 18px; font-weight: 700; margin-right: 4px; }
 }
 
 .section { margin-bottom: 36px; }
@@ -260,17 +260,17 @@ onMounted(async () => {
 .section-title {
   font-size: 18px;
   font-weight: 700;
-  color: $text-primary;
+  color: $color-text;
   letter-spacing: -0.01em;
 }
 .link-more {
   background: none;
   border: none;
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 13px;
   cursor: pointer;
-  transition: color $transition;
-  &:hover { color: $primary-color; }
+  transition: color $t-base;
+  &:hover { color: $color-primary; }
 }
 
 .category-grid {
@@ -279,27 +279,27 @@ onMounted(async () => {
   gap: 12px;
 }
 .category-item {
-  background: $bg-card;
-  border: 1px solid $border-light;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $r-lg;
   padding: 20px 18px;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { transform: translateY(-2px); box-shadow: $shadow-hover; border-color: transparent; }
+  transition: all $t-base;
+  &:hover { transform: translateY(-2px); box-shadow: $s-hover; border-color: transparent; }
 }
 .cat-icon-wrap {
   width: 44px; height: 44px;
   margin: 0 auto 10px;
-  background: $primary-bg;
-  border-radius: $radius;
+  background: $color-primary-bg;
+  border-radius: $r-md;
   display: flex; align-items: center; justify-content: center;
-  color: $primary-color;
+  color: $color-primary;
 }
-.cat-name { font-size: 14px; font-weight: 600; color: $text-primary; margin-bottom: 4px; }
-.cat-desc { font-size: 12px; color: $text-muted; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.cat-count { font-size: 12px; color: $text-disabled; }
+.cat-name { font-size: 14px; font-weight: 600; color: $color-text; margin-bottom: 4px; }
+.cat-desc { font-size: 12px; color: $color-text-muted; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.cat-count { font-size: 12px; color: $color-text-disabled; }
 
 .home-grid {
   display: grid;
@@ -308,10 +308,10 @@ onMounted(async () => {
   margin-bottom: 36px;
 }
 .card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 20px;
-  border: 1px solid $border-light;
+  border: 1px solid $color-border-light;
 }
 .side-card { height: fit-content; }
 
@@ -322,41 +322,41 @@ onMounted(async () => {
   gap: 10px;
   padding: 10px 8px;
   cursor: pointer;
-  transition: background $transition;
-  border-radius: $radius-sm;
-  &:hover { background: $bg-hover; }
-  &:not(:last-child) { border-bottom: 1px solid $border-light; }
+  transition: background $t-base;
+  border-radius: $r-sm;
+  &:hover { background: $color-surface-alt; }
+  &:not(:last-child) { border-bottom: 1px solid $color-border-light; }
 }
 .item-index {
   font-size: 13px;
   font-weight: 700;
-  color: $text-disabled;
+  color: $color-text-disabled;
   width: 22px;
   flex-shrink: 0;
-  &.rank-1 { color: $primary-color; }
-  &.rank-2 { color: $neon-purple; }
-  &.rank-3 { color: $neon-orange; }
+  &.rank-1 { color: $color-primary; }
+  &.rank-2 { color: $color-primary; }
+  &.rank-3 { color: $color-secondary; }
 }
 .item-title {
   flex: 1;
   font-size: 14px;
-  color: $text-primary;
+  color: $color-text;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.item-meta { font-size: 12px; color: $text-disabled; white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+.item-meta { font-size: 12px; color: $color-text-disabled; white-space: nowrap; display: flex; align-items: center; gap: 3px; }
 .notice-type-tag {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: $radius-xs;
+  border-radius: $r-md;
   font-weight: 500;
   flex-shrink: 0;
-  &.type-1 { background: $primary-bg; color: $primary-color; }
-  &.type-2 { background: $warning-bg; color: $warning-color; }
-  &.type-3 { background: $success-bg; color: $success-color; }
+  &.type-1 { background: $color-primary-bg; color: $color-primary; }
+  &.type-2 { background: $color-warning-bg; color: $color-warning; }
+  &.type-3 { background: $color-success-bg; color: $color-success; }
 }
-.empty-inline { padding: 24px; text-align: center; color: $text-disabled; font-size: 13px; }
+.empty-inline { padding: 24px; text-align: center; color: $color-text-disabled; font-size: 13px; }
 
 .post-grid {
   display: grid;
@@ -370,15 +370,15 @@ onMounted(async () => {
   gap: 12px;
 }
 .model-mini {
-  background: $bg-card;
-  border: 1px solid $border-light;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $r-lg;
   padding: 14px;
   text-decoration: none;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   position: relative;
-  &:hover { transform: translateY(-2px); box-shadow: $shadow-hover; border-color: transparent; }
+  &:hover { transform: translateY(-2px); box-shadow: $s-hover; border-color: transparent; }
 }
 .model-rank {
   position: absolute;
@@ -386,16 +386,16 @@ onMounted(async () => {
   font-size: 11px;
   font-weight: 700;
   padding: 1px 6px;
-  border-radius: $radius-xs;
-  &.rank-1 { color: $primary-color; background: $primary-bg; }
-  &.rank-2 { color: $neon-purple; background: $purple-bg; }
-  &.rank-3 { color: $neon-orange; background: $accent-bg; }
-  &:not(.rank-1):not(.rank-2):not(.rank-3) { color: $text-disabled; background: $bg-hover; }
+  border-radius: $r-md;
+  &.rank-1 { color: $color-primary; background: $color-primary-bg; }
+  &.rank-2 { color: $color-primary; background: $color-primary-bg; }
+  &.rank-3 { color: $color-secondary; background: $color-accent-bg; }
+  &:not(.rank-1):not(.rank-2):not(.rank-3) { color: $color-text-disabled; background: $color-surface-alt; }
 }
-.model-mini .model-brand { font-size: 11px; color: $primary-color; font-weight: 500; margin-bottom: 4px; }
-.model-mini .model-name { font-size: 14px; font-weight: 600; color: $text-primary; margin-bottom: 4px; }
-.model-mini .model-meta { font-size: 12px; color: $text-muted; margin-bottom: 6px; }
-.model-mini .model-price { font-size: 15px; font-weight: 700; color: $neon-orange; }
+.model-mini .model-brand { font-size: 11px; color: $color-primary; font-weight: 500; margin-bottom: 4px; }
+.model-mini .model-name { font-size: 14px; font-weight: 600; color: $color-text; margin-bottom: 4px; }
+.model-mini .model-meta { font-size: 12px; color: $color-text-muted; margin-bottom: 6px; }
+.model-mini .model-price { font-size: 15px; font-weight: 700; color: $color-warning; }
 
 @media (max-width: 900px) {
   .home-grid { grid-template-columns: 1fr; }

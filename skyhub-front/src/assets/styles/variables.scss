@@ -1,79 +1,62 @@
-// ============================================
-// SkyHub Forum — Design System Variables
-// Semi-Dark Hybrid Style
-// ============================================
+// SkyHub Forum — Design Tokens
+// Clean, warm, minimal
 
-// Neon accent palette
-$neon-blue: #00d4ff;
-$neon-blue-dark: #00b4d4;
-$neon-purple: #7c3aed;
-$neon-orange: #ff6b35;
-$neon-green: #10b981;
-$neon-red: #ef4444;
+// Colors
+$color-primary: #2d6a4f;
+$color-primary-light: #40916c;
+$color-primary-dark: #1b4332;
+$color-primary-bg: #d8f3dc;
+$color-primary-bg-deep: #b7e4c7;
 
-// Primary palette — electric blue
-$primary-color: #00d4ff;
-$primary-dark: #00b4d4;
-$primary-light: #38d9f5;
-$primary-bg: rgba(0, 212, 255, 0.08);
-$primary-glow: 0 0 20px rgba(0, 212, 255, 0.2);
+$color-secondary: #b76e79;
+$color-secondary-bg: #fce4ec;
 
-// Accent
-$accent-color: #ff6b35;
-$accent-bg: rgba(255, 107, 53, 0.1);
-$purple-bg: rgba(124, 58, 237, 0.1);
+$color-accent: #e76f51;
+$color-accent-bg: #fff0e8;
 
-// Backgrounds
-$bg-body: #0a0f1a;
-$bg-page: #f0f2f5;
-$bg-card: #ffffff;
-$bg-hover: #f8fafc;
-$bg-dark: #0d1321;
-$bg-dark-secondary: #111827;
+// Neutrals
+$color-white: #ffffff;
+$color-bg: #faf9f6;
+$color-surface: #ffffff;
+$color-surface-alt: #f5f4f0;
+$color-border: #e8e6e1;
+$color-border-light: #f0efeb;
 
 // Text
-$text-primary: #0f172a;
-$text-secondary: #475569;
-$text-muted: #94a3b8;
-$text-disabled: #cbd5e1;
-$text-on-dark: #f1f5f9;
-$text-on-dark-muted: #94a3b8;
-
-// Border
-$border-color: #e2e8f0;
-$border-light: #f1f5f9;
-$border-dark: #1e293b;
+$color-text: #1a1a1a;
+$color-text-secondary: #5c5c5c;
+$color-text-muted: #8a8a8a;
+$color-text-disabled: #b0b0b0;
 
 // Status
-$success-color: #10b981;
-$success-bg: rgba(16, 185, 129, 0.1);
-$warning-color: #f59e0b;
-$warning-bg: rgba(245, 158, 11, 0.1);
-$danger-color: #ef4444;
-$danger-bg: rgba(239, 68, 68, 0.1);
-$info-color: #6366f1;
-$info-bg: rgba(99, 102, 241, 0.1);
+$color-success: #2d6a4f;
+$color-success-bg: #d8f3dc;
+$color-warning: #e76f51;
+$color-warning-bg: #fff0e8;
+$color-danger: #c1121f;
+$color-danger-bg: #ffe4e6;
+$color-info: #457b9d;
+$color-info-bg: #e8f4f8;
 
-// Radius
-$radius: 10px;
-$radius-lg: 14px;
-$radius-sm: 8px;
-$radius-xs: 6px;
-$radius-round: 9999px;
+// Radii
+$r-sm: 4px;
+$r-md: 8px;
+$r-lg: 12px;
+$r-xl: 16px;
+$r-full: 9999px;
 
 // Shadows
-$shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-$shadow: 0 2px 8px rgba(0,0,0,0.06);
-$shadow-hover: 0 8px 30px rgba(0,0,0,0.1);
-$shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
-$shadow-neon: 0 0 20px rgba(0, 212, 255, 0.15);
-$shadow-dark: 0 4px 20px rgba(0,0,0,0.3);
+$s-sm: 0 1px 2px rgba(0,0,0,0.04);
+$s-md: 0 2px 8px rgba(0,0,0,0.06);
+$s-lg: 0 4px 20px rgba(0,0,0,0.08);
+$s-hover: 0 8px 30px rgba(0,0,0,0.1);
 
-// Motion
-$transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-$transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+// Transitions
+$t-fast: 0.15s ease;
+$t-base: 0.2s ease;
+$t-slow: 0.3s ease;
 
 // Layout
-$content-max-width: 1200px;
-$nav-height: 60px;
-$sidebar-width: 220px;
+$max-width: 1120px;
+$nav-h: 56px;
+$sidebar-w: 216px;

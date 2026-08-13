@@ -55,15 +55,15 @@ onMounted(async () => {
   margin-bottom: 24px;
   padding: 16px 20px;
   background: linear-gradient(135deg, #0a1628, #0d2137);
-  border-radius: $radius-lg;
-  border: 1px solid rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 24px rgba(0, 212, 255, 0.06);
+  border-radius: $r-lg;
+  border: 1px solid rgba(45,106,79,0.15);
+  box-shadow: 0 0 24px rgba(45,106,79,0.06);
 }
 .back-btn {
   display: flex; align-items: center; gap: 4px;
   font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none;
-  padding: 6px 10px; border-radius: $radius-sm;
-  transition: all $transition;
+  padding: 6px 10px; border-radius: $r-sm;
+  transition: all $t-base;
   &:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
 }
 .notices-header h1 { font-size: 18px; font-weight: 700; color: #fff; margin: 0; }
@@ -74,35 +74,35 @@ onMounted(async () => {
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  background: $bg-card;
-  border-radius: $radius-lg;
-  border: 1px solid $border-light;
+  background: $color-surface;
+  border-radius: $r-lg;
+  border: 1px solid $color-border-light;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { transform: translateX(4px); box-shadow: $shadow-hover; border-color: transparent; }
+  transition: all $t-base;
+  &:hover { transform: translateX(4px); box-shadow: $s-hover; border-color: transparent; }
 }
 .notice-type {
   font-size: 11px;
   padding: 3px 8px;
-  border-radius: $radius-xs;
+  border-radius: $r-md;
   font-weight: 600;
   flex-shrink: 0;
-  &.type-1 { background: $primary-bg; color: $primary-color; }
-  &.type-2 { background: $warning-bg; color: $warning-color; }
-  &.type-3 { background: $success-bg; color: $success-color; }
+  &.type-1 { background: $color-primary-bg; color: $color-primary; }
+  &.type-2 { background: $color-warning-bg; color: $color-warning; }
+  &.type-3 { background: $color-success-bg; color: $color-success; }
 }
 .notice-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.notice-title { font-size: 14px; font-weight: 500; color: $text-primary; }
-.notice-time { font-size: 12px; color: $text-disabled; }
+.notice-title { font-size: 14px; font-weight: 500; color: $color-text; }
+.notice-time { font-size: 12px; color: $color-text-disabled; }
 
-.empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
+.empty-state { text-align: center; padding: 60px 0; color: $color-text-disabled; font-size: 14px; }
 .loading-state { display: flex; flex-direction: column; gap: 12px; }
 .skeleton {
   height: 60px;
-  background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%);
+  background: linear-gradient(90deg, $color-surface-alt 25%, $color-bg 50%, $color-surface-alt 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: $radius-lg;
+  border-radius: $r-lg;
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }

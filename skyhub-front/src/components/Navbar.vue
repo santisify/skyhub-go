@@ -128,18 +128,18 @@ function handleCommand(cmd) {
   background: rgba(10, 15, 26, 0.92);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
-  transition: background $transition-slow, border-color $transition-slow;
+  border-bottom: 1px solid rgba(45,106,79,0.1);
+  transition: background $t-slow, border-color $t-slow;
   &.scrolled {
     background: rgba(10, 15, 26, 0.98);
-    border-bottom-color: rgba(0, 212, 255, 0.2);
+    border-bottom-color: rgba(45,106,79,0.2);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
   }
 }
 .navbar-inner {
-  max-width: $content-max-width;
+  max-width: $max-width;
   margin: 0 auto;
-  height: $nav-height;
+  height: $nav-h;
   display: flex;
   align-items: center;
   padding: 0 20px;
@@ -149,13 +149,13 @@ function handleCommand(cmd) {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: $primary-color;
+  color: $color-primary;
   font-size: 17px;
   font-weight: 800;
   text-decoration: none;
   letter-spacing: -0.3px;
   white-space: nowrap;
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 20px rgba(45,106,79,0.4);
 }
 .logo-icon { flex-shrink: 0; }
 
@@ -164,18 +164,18 @@ function handleCommand(cmd) {
   gap: 4px;
 }
 .nav-link {
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
   padding: 6px 12px;
-  border-radius: $radius-round;
-  transition: all $transition;
+  border-radius: $r-full;
+  transition: all $t-base;
   position: relative;
-  &:hover { color: $text-on-dark; background: rgba(255,255,255,0.06); }
+  &:hover { color: $color-text; background: rgba(255,255,255,0.06); }
   &.router-link-exact-active {
-    color: $primary-color;
-    background: rgba(0, 212, 255, 0.1);
+    color: $color-primary;
+    background: rgba(45,106,79,0.1);
     &::after {
       content: '';
       position: absolute;
@@ -184,9 +184,9 @@ function handleCommand(cmd) {
       transform: translateX(-50%);
       width: 20px;
       height: 2px;
-      background: $primary-color;
+      background: $color-primary;
       border-radius: 2px;
-      box-shadow: 0 0 8px $primary-color;
+      box-shadow: 0 0 8px $color-primary;
     }
   }
 }
@@ -203,18 +203,18 @@ function handleCommand(cmd) {
   align-items: center;
   gap: 5px;
   padding: 7px 16px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
-  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
+  border-radius: $r-full;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  transition: all $transition;
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.3);
+  transition: all $t-base;
+  box-shadow: 0 0 16px rgba(45,106,79,0.3);
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 0 24px rgba(0, 212, 255, 0.5);
-    color: $bg-dark;
+    box-shadow: 0 0 24px rgba(45,106,79,0.5);
+    color: $color-surface-alt;
   }
 }
 
@@ -224,71 +224,71 @@ function handleCommand(cmd) {
   align-items: center;
   justify-content: center;
   width: 36px; height: 36px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   background: none;
   border: none;
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { background: rgba(255,255,255,0.06); color: $text-on-dark; }
+  transition: all $t-base;
+  &:hover { background: rgba(255,255,255,0.06); color: $color-text; }
 }
 .unread-dot {
   position: absolute;
   top: 5px; right: 5px;
   width: 7px; height: 7px;
-  background: $danger-color;
+  background: $color-danger;
   border-radius: 50%;
-  border: 1.5px solid $bg-dark;
-  box-shadow: 0 0 6px $danger-color;
+  border: 1.5px solid $color-surface-alt;
+  box-shadow: 0 0 6px $color-danger;
 }
 
 .user-avatar-wrap {
   cursor: pointer;
   padding: 3px;
-  border-radius: $radius-round;
-  transition: background $transition;
+  border-radius: $r-full;
+  transition: background $t-base;
   &:hover { background: rgba(255,255,255,0.06); }
 }
 .user-avatar-img {
   width: 32px; height: 32px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   object-fit: cover;
-  border: 2px solid rgba(0, 212, 255, 0.3);
+  border: 2px solid rgba(45,106,79,0.3);
 }
 .user-avatar-text {
   width: 32px; height: 32px;
-  border-radius: $radius-round;
-  background: linear-gradient(135deg, $primary-color, $neon-purple);
+  border-radius: $r-full;
+  background: linear-gradient(135deg, $color-primary, );
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 600;
-  border: 2px solid rgba(0, 212, 255, 0.3);
+  border: 2px solid rgba(45,106,79,0.3);
 }
 
 .nav-btn-login {
   padding: 7px 16px;
   background: transparent;
-  color: $text-on-dark;
+  color: $color-text;
   border: 1px solid rgba(255,255,255,0.15);
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   &:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
 }
 .nav-btn-register {
   padding: 7px 16px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: 1px solid transparent;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
-  &:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+  transition: all $t-base;
+  box-shadow: 0 0 12px rgba(45,106,79,0.25);
+  &:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(45,106,79,0.4); }
 }
 
 .mobile-toggle {
@@ -297,11 +297,11 @@ function handleCommand(cmd) {
   width: 36px; height: 36px;
   background: none;
   border: none;
-  border-radius: $radius-sm;
-  color: $text-on-dark-muted;
+  border-radius: $r-sm;
+  color: $color-text-muted;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { background: rgba(255,255,255,0.06); color: $text-on-dark; }
+  transition: all $t-base;
+  &:hover { background: rgba(255,255,255,0.06); color: $color-text; }
 }
 
 .mobile-menu {
@@ -309,7 +309,7 @@ function handleCommand(cmd) {
   flex-direction: column;
   padding: 8px 16px 16px;
   background: rgba(10, 15, 26, 0.98);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  border-bottom: 1px solid rgba(45,106,79,0.15);
   backdrop-filter: blur(20px);
 }
 .mobile-link {
@@ -317,14 +317,14 @@ function handleCommand(cmd) {
   align-items: center;
   gap: 10px;
   padding: 12px 12px;
-  color: $text-on-dark-muted;
+  color: $color-text-muted;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  border-radius: $radius;
-  transition: all $transition;
-  &:hover, &.router-link-exact-active { background: rgba(0, 212, 255, 0.08); color: $primary-color; }
-  &.mobile-create { color: $primary-color; font-weight: 600; }
+  border-radius: $r-md;
+  transition: all $t-base;
+  &:hover, &.router-link-exact-active { background: rgba(45,106,79,0.08); color: $color-primary; }
+  &.mobile-create { color: $color-primary; font-weight: 600; }
 }
 .mobile-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 12px; }
 
@@ -334,6 +334,6 @@ function handleCommand(cmd) {
   .mobile-menu.show { display: flex; }
 }
 
-.slide-down-enter-active, .slide-down-leave-active { transition: all $transition-slow; }
+.slide-down-enter-active, .slide-down-leave-active { transition: all $t-slow; }
 .slide-down-enter-from, .slide-down-leave-to { opacity: 0; transform: translateY(-6px); }
 </style>

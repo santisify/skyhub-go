@@ -67,13 +67,13 @@ onMounted(loadNotices)
 <style scoped lang="scss">
 .add-btn {
   padding: 9px 20px;
-  background: $primary-color;
+  background: $color-primary;
   color: #fff;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: $r-sm;
   font-size: 14px;
   cursor: pointer;
-  transition: background $transition;
-  &:hover { background: $primary-dark; }
+  transition: background $t-base;
+  &:hover { background: $color-primary-dark; }
 }
 </style>

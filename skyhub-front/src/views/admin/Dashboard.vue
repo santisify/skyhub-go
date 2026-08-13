@@ -60,16 +60,16 @@ onMounted(async () => { const res = await getStats(); stats.value = res.data || 
   margin-bottom: 24px;
 }
 .stat-card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 20px 24px;
-  border: 1px solid $border-light;
+  border: 1px solid $color-border-light;
   text-align: center;
-  transition: box-shadow $transition;
-  &:hover { box-shadow: $shadow-hover; }
+  transition: box-shadow $t-base;
+  &:hover { box-shadow: $s-hover; }
 }
-.stat-value { font-size: 32px; font-weight: 800; color: $primary-color; letter-spacing: -0.02em; }
-.stat-label { font-size: 13px; color: $text-muted; margin-top: 4px; }
+.stat-value { font-size: 32px; font-weight: 800; color: $color-primary; letter-spacing: -0.02em; }
+.stat-label { font-size: 13px; color: $color-text-muted; margin-top: 4px; }
 
 .dashboard-grid {
   display: grid;
@@ -77,18 +77,18 @@ onMounted(async () => { const res = await getStats(); stats.value = res.data || 
   gap: 16px;
 }
 .card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 20px;
-  border: 1px solid $border-light;
+  border: 1px solid $color-border-light;
 }
 .card-title {
   font-size: 14px;
   font-weight: 600;
-  color: $text-primary;
+  color: $color-text;
   margin-bottom: 18px;
   padding-bottom: 12px;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
 }
 .bar-chart {
   display: flex;
@@ -99,20 +99,20 @@ onMounted(async () => { const res = await getStats(); stats.value = res.data || 
 }
 .bar-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
 .bar {
-  background: linear-gradient(180deg, $primary-color, $primary-light);
+  background: linear-gradient(180deg, $color-primary, $color-primary-light);
   border-radius: 4px 4px 0 0;
   min-height: 4px;
   width: 100%;
   opacity: 0.85;
-  transition: opacity $transition, transform $transition;
+  transition: opacity $t-base, transform $t-base;
   &:hover { opacity: 1; transform: scaleY(1.03); transform-origin: bottom; }
 }
-.bar-label { font-size: 11px; color: $text-disabled; margin-top: 6px; }
-.bar-value { font-size: 11px; color: $text-muted; margin-bottom: 4px; }
+.bar-label { font-size: 11px; color: $color-text-disabled; margin-top: 6px; }
+.bar-value { font-size: 11px; color: $color-text-muted; margin-bottom: 4px; }
 .cat-stats { display: flex; flex-direction: column; gap: 12px; }
 .cat-item { display: flex; align-items: center; gap: 10px; }
-.cat-name { width: 70px; font-size: 13px; color: $text-secondary; white-space: nowrap; }
-.cat-bar-wrap { flex: 1; height: 6px; background: $bg-page; border-radius: 3px; overflow: hidden; }
-.cat-bar { height: 100%; background: linear-gradient(90deg, $primary-color, $primary-light); border-radius: 3px; transition: width 0.5s ease; }
-.cat-count { font-size: 12px; color: $text-muted; width: 30px; text-align: right; }
+.cat-name { width: 70px; font-size: 13px; color: $color-text-secondary; white-space: nowrap; }
+.cat-bar-wrap { flex: 1; height: 6px; background: $color-bg; border-radius: 3px; overflow: hidden; }
+.cat-bar { height: 100%; background: linear-gradient(90deg, $color-primary, $color-primary-light); border-radius: 3px; transition: width 0.5s ease; }
+.cat-count { font-size: 12px; color: $color-text-muted; width: 30px; text-align: right; }
 </style>

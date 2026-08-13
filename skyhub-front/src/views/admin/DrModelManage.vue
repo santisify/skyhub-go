@@ -154,35 +154,35 @@ onMounted(loadModels)
 .manage-top { display: flex; align-items: center; justify-content: space-between; }
 .add-btn {
   padding: 9px 20px;
-  background: $primary-color;
+  background: $color-primary;
   color: #fff;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: $r-sm;
   font-size: 14px;
   cursor: pointer;
-  transition: background $transition;
-  &:hover { background: $primary-dark; }
+  transition: background $t-base;
+  &:hover { background: $color-primary-dark; }
 }
 .mini-tag {
   font-size: 11px;
   padding: 1px 5px;
   background: #e6ffea;
-  color: $success-color;
-  border-radius: $radius-xs;
+  color: $color-success;
+  border-radius: $r-md;
   margin-right: 3px;
 }
 .model-form { max-height: 60vh; overflow-y: auto; }
 .form-row { display: flex; gap: 16px; .el-form-item { flex: 1; } }
 .cancel-btn, .submit-btn {
   padding: 8px 20px;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
   font-size: 14px;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   background: #fff;
-  color: $text-secondary;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  color: $color-text-secondary;
+  &:hover { border-color: $color-text-muted; color: $color-text; }
 }
-.submit-btn { background: $primary-color; color: #fff; border-color: $primary-color; margin-left: 10px; &:hover { background: $primary-dark; } }
+.submit-btn { background: $color-primary; color: #fff; border-color: $color-primary; margin-left: 10px; &:hover { background: $color-primary-dark; } }
 </style>

@@ -56,7 +56,7 @@ function updateFilter(key, value) {
 <style scoped lang="scss">
 .model-filter {
   background: #fff;
-  border-radius: $radius-lg;
+  border-radius: $r-lg;
   padding: 20px 24px;
   margin-bottom: 24px;
 }
@@ -66,7 +66,7 @@ function updateFilter(key, value) {
 .filter-title {
   font-size: 13px;
   font-weight: 600;
-  color: $text-muted;
+  color: $color-text-muted;
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -79,13 +79,13 @@ function updateFilter(key, value) {
 .filter-tag {
   padding: 5px 14px;
   background: none;
-  border: 1px solid $border-color;
-  border-radius: $radius-round;
+  border: 1px solid $color-border;
+  border-radius: $r-full;
   font-size: 13px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; }
-  &.active { background: $primary-color; border-color: $primary-color; color: #fff; }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; }
+  &.active { background: $color-primary; border-color: $color-primary; color: #fff; }
 }
 </style>

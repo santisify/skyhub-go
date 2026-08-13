@@ -1,295 +1,98 @@
-// ============================================
-// SkyHub — Global Styles (Dark Hybrid)
-// ============================================
-
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
+// SkyHub — Global Reset & Base
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 15px;
-  line-height: 1.7;
-  color: $text-primary;
-  background-color: $bg-page;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $color-text;
+  background: $color-bg;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-variant-numeric: tabular-nums;
 }
-
-a {
-  color: $primary-color;
-  text-decoration: none;
-  transition: color $transition;
-  &:hover { color: $primary-dark; }
-}
-
+a { color: $color-primary; text-decoration: none; transition: color $t-fast; &:hover { color: $color-primary-dark; } }
 img { display: block; max-width: 100%; }
-button { font-family: inherit; }
-input, textarea, select { font-family: inherit; font-size: 14px; }
-
-// Focus visible
-*:focus-visible {
-  outline: 2px solid $primary-color;
-  outline-offset: 2px;
-  border-radius: $radius-xs;
-}
-
-// Scrollbar
-::-webkit-scrollbar { width: 6px; height: 6px; }
+button, input, textarea, select { font-family: inherit; font-size: 14px; }
+*:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; border-radius: $r-sm; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: $text-disabled; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: $text-muted; }
+::-webkit-scrollbar-thumb { background: $color-border; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: $color-text-muted; }
+::selection { background: $color-primary-bg; color: $color-primary-dark; }
 
-// Selection
-::selection { background: $primary-bg; color: $primary-dark; }
-
-// ============================================
-// Element Plus Overrides — Neon Theme
-// ============================================
-
-// Buttons
-.el-button {
-  border-radius: $radius-sm !important;
-  font-weight: 500;
-  font-size: 14px;
-  transition: all $transition !important;
-}
-.el-button--primary {
-  --el-button-bg-color: #{$primary-color} !important;
-  --el-button-border-color: #{$primary-color} !important;
-  --el-button-hover-bg-color: #{$primary-dark} !important;
-  --el-button-hover-border-color: #{$primary-dark} !important;
-  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.25) !important;
-  &:hover { box-shadow: 0 4px 16px rgba(0, 212, 255, 0.35) !important; }
-}
+// Element Plus Overrides
+.el-button { border-radius: $r-md !important; font-weight: 500; transition: all $t-base !important; }
+.el-button--primary { --el-button-bg-color: #{$color-primary} !important; --el-button-border-color: #{$color-primary} !important; --el-button-hover-bg-color: #{$color-primary-light} !important; --el-button-hover-border-color: #{$color-primary-light} !important; }
 .el-button--primary.is-disabled { opacity: 0.55; }
-.el-button--success {
-  --el-button-bg-color: #{$success-color} !important;
-  --el-button-border-color: #{$success-color} !important;
-}
-.el-button--danger {
-  --el-button-bg-color: #{$danger-color} !important;
-  --el-button-border-color: #{$danger-color} !important;
-}
+.el-button--success { --el-button-bg-color: #{$color-success} !important; --el-button-border-color: #{$color-success} !important; }
+.el-button--danger { --el-button-bg-color: #{$color-danger} !important; --el-button-border-color: #{$color-danger} !important; }
+.el-button--warning { --el-button-bg-color: #{$color-warning} !important; --el-button-border-color: #{$color-warning} !important; }
 
-// Inputs
 .el-input__wrapper {
-  border-radius: $radius-sm !important;
-  box-shadow: 0 0 0 1px $border-color inset !important;
-  background: #fff !important;
-  transition: box-shadow $transition !important;
+  border-radius: $r-md !important;
+  box-shadow: 0 0 0 1px $color-border inset !important;
+  background: $color-white !important;
+  transition: box-shadow $t-base !important;
   padding: 1px 11px !important;
-  &:hover, &.is-focus { box-shadow: 0 0 0 1px $primary-color inset !important; }
+  &:hover, &.is-focus { box-shadow: 0 0 0 1px $color-primary inset !important; }
 }
-.el-input__inner {
-  color: $text-primary !important;
-  font-size: 14px !important;
-  &::placeholder { color: $text-disabled !important; }
-}
-.el-textarea__inner {
-  border-radius: $radius-sm !important;
-  border: 1px solid $border-color !important;
-  font-size: 14px;
-  color: $text-primary;
-  background: #fff !important;
-  &:focus { border-color: $primary-color !important; }
-}
-.el-select__wrapper {
-  border-radius: $radius-sm !important;
-  box-shadow: 0 0 0 1px $border-color inset !important;
-}
+.el-input__inner { color: $color-text !important; &::placeholder { color: $color-text-disabled !important; } }
+.el-textarea__inner { border-radius: $r-md !important; border: 1px solid $color-border !important; background: $color-white !important; color: $color-text; &:focus { border-color: $color-primary !important; } }
+.el-select__wrapper { border-radius: $r-md !important; box-shadow: 0 0 0 1px $color-border inset !important; }
 
-// Cards
-.el-card {
-  border: none !important;
-  border-radius: $radius-lg !important;
-  box-shadow: $shadow-sm !important;
-  background: $bg-card !important;
-}
+.el-card { border: 1px solid $color-border !important; border-radius: $r-lg !important; box-shadow: $s-sm !important; background: $color-surface !important; }
 
-// Table
 .el-table {
-  --el-table-border-color: #{$border-light};
-  --el-table-header-bg-color: #{$bg-page};
-  --el-table-bg-color: #ffffff;
-  --el-table-tr-bg-color: #ffffff;
-  --el-table-row-hover-bg-color: #{$bg-hover};
-  border-radius: $radius-lg !important;
+  --el-table-border-color: #{$color-border};
+  --el-table-header-bg-color: #{$color-surface-alt};
+  --el-table-bg-color: #{$color-white};
+  --el-table-row-hover-bg-color: #{$color-primary-bg};
+  border-radius: $r-lg !important;
   overflow: hidden;
 }
-.el-table th.el-table__cell {
-  font-weight: 500;
-  font-size: 13px;
-  color: $text-muted !important;
-}
+.el-table th.el-table__cell { font-weight: 500; font-size: 13px; color: $color-text-muted !important; }
 
-// Dialog
-.el-dialog {
-  border-radius: $radius-lg !important;
-  overflow: hidden;
-  box-shadow: $shadow-dark !important;
-}
-.el-dialog__header {
-  border-bottom: 1px solid $border-light;
-  padding: 16px 20px !important;
-  margin-right: 0 !important;
-}
+.el-dialog { border-radius: $r-lg !important; overflow: hidden; box-shadow: $s-lg !important; }
+.el-dialog__header { border-bottom: 1px solid $color-border-light; padding: 16px 20px !important; margin-right: 0 !important; }
 .el-dialog__body { padding: 20px !important; }
-.el-dialog__footer { border-top: 1px solid $border-light; padding: 12px 20px !important; }
+.el-dialog__footer { border-top: 1px solid $color-border-light; padding: 12px 20px !important; }
 
-// Tags
-.el-tag {
-  border-radius: $radius-xs !important;
-  font-weight: 500;
-  border: none !important;
-  font-size: 12px;
-}
+.el-tag { border-radius: $r-sm !important; font-weight: 500; border: none !important; font-size: 12px; }
 .el-tag--small { padding: 0 7px !important; height: 22px !important; line-height: 20px !important; }
-.el-tag--primary {
-  background: $primary-bg !important;
-  color: $primary-color !important;
-  border: none !important;
-}
+.el-tag--primary { background: $color-primary-bg !important; color: $color-primary !important; border: none !important; }
 
-// Badge
-.el-badge__content {
-  height: 16px !important;
-  line-height: 16px !important;
-  padding: 0 4px !important;
-  font-size: 11px !important;
-  border: none !important;
-  background: $danger-color !important;
-}
+.el-badge__content { height: 16px !important; line-height: 16px !important; padding: 0 4px !important; font-size: 11px !important; border: none !important; background: $color-danger !important; }
 
-// Tabs
 .el-tabs__header { margin-bottom: 20px !important; }
-.el-tabs__item {
-  font-size: 15px !important;
-  color: $text-muted !important;
-  height: 44px !important;
-  line-height: 44px !important;
-  padding: 0 16px !important;
-  transition: color $transition !important;
-  &.is-active {
-    color: $primary-color !important;
-    font-weight: 600;
-  }
-}
-.el-tabs__active-bar {
-  background-color: $primary-color !important;
-  height: 2px !important;
-}
+.el-tabs__item { font-size: 14px !important; color: $color-text-secondary !important; height: 42px !important; line-height: 42px !important; padding: 0 14px !important; transition: color $t-base !important; &.is-active { color: $color-primary !important; font-weight: 600; } }
+.el-tabs__active-bar { background-color: $color-primary !important; height: 2px !important; }
 .el-tabs__content { overflow: visible !important; }
 
-// Pagination
-.el-pagination {
-  --el-pagination-button-bg-color: transparent;
-  justify-content: center;
-}
-.el-pagination.is-background .el-pager li:not(.is-disabled):hover { color: $primary-color; }
-.el-pagination.is-background .el-pager li.active {
-  background-color: $primary-color;
-  color: #fff;
-}
+.el-pagination { --el-pagination-button-bg-color: transparent; justify-content: center; }
+.el-pagination.is-background .el-pager li:not(.is-disabled):hover { color: $color-primary; }
+.el-pagination.is-background .el-pager li.active { background-color: $color-primary; color: #fff; }
 
-// Radio button
-.el-radio-button__inner {
-  border: 1px solid $border-color !important;
-  box-shadow: none !important;
-  color: $text-muted !important;
-  background: #fff !important;
-  border-radius: $radius-sm !important;
-  padding: 0 16px !important;
-}
-.el-radio-button__original-radio:checked + .el-radio-button__inner {
-  background: $primary-color !important;
-  border-color: $primary-color !important;
-  color: #fff !important;
-}
+.el-radio-button__inner { border: 1px solid $color-border !important; box-shadow: none !important; color: $color-text-secondary !important; background: $color-white !important; border-radius: $r-md !important; padding: 0 14px !important; }
+.el-radio-button__original-radio:checked + .el-radio-button__inner { background: $color-primary !important; border-color: $color-primary !important; color: #fff !important; }
 
-// Dropdown
-.el-dropdown-menu {
-  border: 1px solid $border-light !important;
-  border-radius: $radius !important;
-  box-shadow: $shadow-hover !important;
-  padding: 4px 0 !important;
-}
-.el-dropdown-menu__item {
-  font-size: 14px !important;
-  color: $text-secondary !important;
-  padding: 8px 16px !important;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  &:hover {
-    background: $primary-bg !important;
-    color: $primary-color !important;
-  }
-}
+.el-dropdown-menu { border: 1px solid $color-border !important; border-radius: $r-lg !important; box-shadow: $s-md !important; padding: 4px 0 !important; }
+.el-dropdown-menu__item { font-size: 14px !important; color: $color-text-secondary !important; padding: 8px 14px !important; display: flex; align-items: center; gap: 8px; &:hover { background: $color-primary-bg !important; color: $color-primary !important; } }
 
-// Progress
-.el-progress-bar__outer {
-  border-radius: $radius-round !important;
-  background: $bg-hover !important;
-}
-.el-progress-bar__inner { border-radius: $radius-round !important; }
+.el-progress-bar__outer { border-radius: $r-full !important; background: $color-surface-alt !important; }
+.el-progress-bar__inner { border-radius: $r-full !important; }
 
-// Empty
 .el-empty { padding: 48px 0 !important; }
-.el-empty__description p { color: $text-muted !important; font-size: 14px; }
+.el-empty__description p { color: $color-text-muted !important; font-size: 13px; }
 
-// Popconfirm
-.el-popconfirm { border-radius: $radius !important; }
+.el-popconfirm { border-radius: $r-lg !important; }
 
-// Upload
-.el-upload--picture-card {
-  border: 2px dashed $border-color !important;
-  border-radius: $radius-sm !important;
-  &:hover { border-color: $primary-color !important; }
-}
+.el-upload--picture-card { border: 1px dashed $color-border !important; border-radius: $r-md !important; &:hover { border-color: $color-primary !important; } }
 
-// Message
-.el-message {
-  border: none !important;
-  border-radius: $radius !important;
-  box-shadow: $shadow-hover !important;
-  padding: 10px 16px !important;
-}
-.el-message--success {
-  background: $success-bg !important;
-  color: $success-color !important;
-}
-.el-message--error {
-  background: $danger-bg !important;
-  color: $danger-color !important;
-}
-.el-message--warning {
-  background: $warning-bg !important;
-  color: $warning-color !important;
-}
-.el-message--info {
-  background: $info-bg !important;
-  color: $info-color !important;
-}
+.el-message { border: none !important; border-radius: $r-md !important; box-shadow: $s-lg !important; padding: 10px 14px !important; font-size: 13px; }
+.el-message--success { background: $color-success-bg !important; color: $color-success !important; }
+.el-message--error { background: $color-danger-bg !important; color: $color-danger !important; }
+.el-message--warning { background: $color-warning-bg !important; color: $color-warning !important; }
+.el-message--info { background: $color-info-bg !important; color: $color-info !important; }
 
-// Switch
-.el-switch__core {
-  border-radius: $radius-round !important;
-  &.is-checked { background: $primary-color !important; border-color: $primary-color !important; }
-}
-
-// Popover
-.el-popover {
-  border-radius: $radius !important;
-  box-shadow: $shadow-hover !important;
-  border: 1px solid $border-light !important;
-}
+.el-switch__core { border-radius: $r-full !important; &.is-checked { background: $color-primary !important; border-color: $color-primary !important; } }
+.el-popover { border-radius: $r-lg !important; box-shadow: $s-md !important; border: 1px solid $color-border !important; }
+.el-popper__arrow::before { border-color: $color-border; }

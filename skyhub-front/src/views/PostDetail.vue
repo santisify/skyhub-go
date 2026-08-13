@@ -61,11 +61,11 @@
       <!-- Actions -->
       <div class="post-actions">
         <button class="action-btn" :class="{ active: isLiked }" @click="handleLike" :disabled="!userStore.isLoggedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" :stroke="isLiked ? '#00d4ff' : 'currentColor'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" :stroke="isLiked ? '$color-primary' : 'currentColor'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           {{ isLiked ? '已赞' : '点赞' }} ({{ post.like_count || 0 }})
         </button>
         <button class="action-btn" :class="{ active: isFavorited }" @click="handleFavorite" :disabled="!userStore.isLoggedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" :fill="isFavorited ? '#ff6b35' : 'none'" :stroke="isFavorited ? '#ff6b35' : 'currentColor'" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" :fill="isFavorited ? '$color-accent' : 'none'" :stroke="isFavorited ? '$color-accent' : 'currentColor'" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           {{ isFavorited ? '已收藏' : '收藏' }}
         </button>
         <button class="action-btn" v-if="post.user?.id === userStore.userInfo?.id || userStore.userInfo?.role >= 2" @click="$router.push(`/edit-post/${post.id}`)">
@@ -151,25 +151,25 @@ onMounted(loadPost)
 
 <style scoped lang="scss">
 .post-main {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 32px 36px;
   margin-bottom: 20px;
-  border: 1px solid $border-light;
-  box-shadow: $shadow-sm;
+  border: 1px solid $color-border-light;
+  box-shadow: $s-md;
 }
 .post-tags { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-.tag { font-size: 11px; padding: 2px 8px; border-radius: $radius-xs; font-weight: 500; }
-.tag-category { background: $bg-hover; color: $text-muted; }
-.tag-model { background: $primary-bg; color: $primary-color; }
-.tag-top { background: $warning-bg; color: $warning-color; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: $r-md; font-weight: 500; }
+.tag-category { background: $color-surface-alt; color: $color-text-muted; }
+.tag-model { background: $color-primary-bg; color: $color-primary; }
+.tag-top { background: $color-warning-bg; color: $color-warning; }
 .tag-essence { background: rgba(255, 215, 0, 0.1); color: #b8860b; }
-.tag-tag { background: $bg-hover; color: $text-muted; margin-right: 4px; }
+.tag-tag { background: $color-surface-alt; color: $color-text-muted; margin-right: 4px; }
 
 h1 {
   font-size: 26px;
   font-weight: 800;
-  color: $text-primary;
+  color: $color-text;
   margin-bottom: 18px;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -180,7 +180,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 18px;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
   margin-bottom: 20px;
 }
 .author-info {
@@ -189,50 +189,50 @@ h1 {
   gap: 10px;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: $radius-sm;
-  transition: background $transition;
-  &:hover { background: $bg-hover; }
+  border-radius: $r-sm;
+  transition: background $t-base;
+  &:hover { background: $color-surface-alt; }
 }
 .author-avatar {
   width: 36px; height: 36px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
   .avatar-fallback {
     width: 100%; height: 100%;
-    background: linear-gradient(135deg, $primary-color, $neon-purple);
+    background: linear-gradient(135deg, $color-primary, );
     color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 600;
   }
 }
 .author-meta { display: flex; flex-direction: column; gap: 2px; }
-.author-name { font-size: 14px; font-weight: 600; color: $text-primary; }
-.author-time { font-size: 12px; color: $text-disabled; }
+.author-name { font-size: 14px; font-weight: 600; color: $color-text; }
+.author-time { font-size: 12px; color: $color-text-disabled; }
 .meta-stats {
   display: flex;
   gap: 14px;
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 13px;
   span { display: flex; align-items: center; gap: 4px; }
 }
 
 .post-cover {
   margin-bottom: 20px;
-  border-radius: $radius;
+  border-radius: $r-md;
   overflow: hidden;
   img { width: 100%; height: auto; max-height: 480px; object-fit: cover; }
 }
 
 .post-content {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 15px;
   line-height: 1.85;
   margin-bottom: 24px;
   word-break: break-word;
   letter-spacing: 0.01em;
-  img { border-radius: $radius; margin: 12px 0; }
+  img { border-radius: $r-md; margin: 12px 0; }
 }
 .post-media { margin-bottom: 24px; }
 .media-grid {
@@ -241,10 +241,10 @@ h1 {
   gap: 10px;
 }
 .media-item {
-  border-radius: $radius;
+  border-radius: $r-md;
   overflow: hidden;
   cursor: pointer;
-  transition: transform $transition;
+  transition: transform $t-base;
   &:hover { transform: scale(1.02); }
   &.image img { width: 100%; height: 200px; object-fit: cover; display: block; }
   &.video video { width: 100%; height: 200px; display: block; }
@@ -256,7 +256,7 @@ h1 {
   gap: 5px;
   margin-bottom: 20px;
   padding-bottom: 20px;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
 }
 
 .post-actions {
@@ -269,24 +269,24 @@ h1 {
   align-items: center;
   gap: 6px;
   padding: 8px 18px;
-  background: $bg-page;
-  border: 1px solid $border-color;
-  border-radius: $radius-round;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $r-full;
   font-size: 13px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover:not(:disabled) { background: $primary-bg; color: $primary-color; border-color: $primary-color; }
+  transition: all $t-base;
+  &:hover:not(:disabled) { background: $color-primary-bg; color: $color-primary; border-color: $color-primary; }
   &:active:not(:disabled) { transform: scale(0.97); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
-  &.active { background: $primary-bg; color: $primary-color; border-color: $primary-color; box-shadow: 0 0 12px rgba(0, 212, 255, 0.15); }
+  &.active { background: $color-primary-bg; color: $color-primary; border-color: $color-primary; box-shadow: 0 0 12px rgba(45,106,79,0.15); }
 }
 
 .comment-wrapper {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 24px 28px;
-  border: 1px solid $border-light;
-  box-shadow: $shadow-sm;
+  border: 1px solid $color-border-light;
+  box-shadow: $s-md;
 }
 </style>

@@ -88,18 +88,18 @@ function handleClose() { visible.value = false }
 .compare-table { min-width: 100%; }
 .compare-row {
   display: flex;
-  &:not(:last-child) { border-bottom: 1px solid $border-light; }
-  &.header-row { background: $bg-page; border-radius: $radius-sm $radius-sm 0 0; }
+  &:not(:last-child) { border-bottom: 1px solid $color-border-light; }
+  &.header-row { background: $color-bg; border-radius: $r-sm $r-sm 0 0; }
 }
 .compare-cell {
   padding: 10px 14px;
   font-size: 13px;
-  color: $text-primary;
+  color: $color-text;
 }
 .label-cell {
   width: 120px;
   min-width: 120px;
-  color: $text-muted;
+  color: $color-text-muted;
   font-weight: 500;
 }
 .model-cell {
@@ -108,21 +108,21 @@ function handleClose() { visible.value = false }
   text-align: center;
 }
 .model-header { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.model-brand { font-size: 11px; color: $text-muted; }
-.model-name { font-size: 14px; font-weight: 600; color: $text-primary; }
-.best { color: $primary-color; font-weight: 600; }
-.empty-compare { text-align: center; padding: 40px; color: $text-disabled; }
+.model-brand { font-size: 11px; color: $color-text-muted; }
+.model-name { font-size: 14px; font-weight: 600; color: $color-text; }
+.best { color: $color-primary; font-weight: 600; }
+.empty-compare { text-align: center; padding: 40px; color: $color-text-disabled; }
 
 .clear-btn, .close-btn {
   padding: 8px 18px;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
   font-size: 14px;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   background: #fff;
-  color: $text-secondary;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  color: $color-text-secondary;
+  &:hover { border-color: $color-text-muted; color: $color-text; }
 }
-.close-btn { background: $primary-color; color: #fff; border-color: $primary-color; margin-left: 10px; &:hover { background: $primary-dark; } }
+.close-btn { background: $color-primary; color: #fff; border-color: $color-primary; margin-left: 10px; &:hover { background: $color-primary-dark; } }
 </style>

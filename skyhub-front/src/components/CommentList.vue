@@ -153,52 +153,52 @@ defineExpose({ loadComments })
 
 <style scoped lang="scss">
 .section-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 20px; }
-.section-title { font-size: 16px; font-weight: 600; color: $text-primary; }
-.section-count { font-size: 13px; color: $text-disabled; }
+.section-title { font-size: 16px; font-weight: 600; color: $color-text; }
+.section-count { font-size: 13px; color: $color-text-disabled; }
 
 .comment-input { margin-bottom: 28px; }
 .input-wrapper { margin-bottom: 10px; }
 .input-actions { display: flex; justify-content: flex-end; }
 .btn-submit {
   padding: 7px 20px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
-  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  transition: all $t-base;
+  box-shadow: 0 0 12px rgba(45,106,79,0.2);
+  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(45,106,79,0.4); transform: translateY(-1px); }
   &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 
 .login-tip {
-  color: $text-muted;
+  color: $color-text-muted;
   margin-bottom: 20px;
   font-size: 14px;
-  a { color: $primary-color; }
+  a { color: $color-primary; }
 }
 
 .comment-item {
   display: flex;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid $color-border-light;
   &:last-child { border-bottom: none; }
 }
 .comment-avatar {
   width: 36px;
   height: 36px;
-  border-radius: $radius-round;
+  border-radius: $r-full;
   overflow: hidden;
   flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
   .avatar-text {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, $primary-color, $neon-purple);
+    background: linear-gradient(135deg, $color-primary, );
     color: #fff;
     display: flex;
     align-items: center;
@@ -209,39 +209,39 @@ defineExpose({ loadComments })
 }
 .comment-body { flex: 1; min-width: 0; }
 .comment-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.comment-author { color: $text-primary; font-size: 14px; font-weight: 500; }
-.comment-time { color: $text-disabled; font-size: 12px; }
-.comment-text { color: $text-secondary; font-size: 14px; line-height: 1.7; margin-bottom: 6px; word-break: break-word; }
+.comment-author { color: $color-text; font-size: 14px; font-weight: 500; }
+.comment-time { color: $color-text-disabled; font-size: 12px; }
+.comment-text { color: $color-text-secondary; font-size: 14px; line-height: 1.7; margin-bottom: 6px; word-break: break-word; }
 .comment-actions { display: flex; gap: 16px; }
 .action-btn {
   font-size: 12px;
-  color: $text-disabled;
+  color: $color-text-disabled;
   cursor: pointer;
-  transition: color $transition;
-  &:hover { color: $primary-color; }
-  &.liked { color: $neon-red; }
+  transition: color $t-base;
+  &:hover { color: $color-primary; }
+  &.liked { color: $color-secondary; }
 }
-.action-delete:hover { color: $danger-color; }
+.action-delete:hover { color: $color-danger; }
 
 .sub-comments {
   margin-top: 12px;
   padding: 12px;
-  background: $bg-page;
-  border-radius: $radius-sm;
-  border-left: 2px solid $primary-color;
+  background: $color-bg;
+  border-radius: $r-sm;
+  border-left: 2px solid $color-primary;
 }
 .sub-comment { display: flex; gap: 8px; margin-bottom: 8px; &:last-child { margin-bottom: 0; } }
 .sub-avatar {
-  width: 24px; height: 24px; border-radius: $radius-round; overflow: hidden; flex-shrink: 0;
+  width: 24px; height: 24px; border-radius: $r-full; overflow: hidden; flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
-  .sub-avatar-text { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
+  .sub-avatar-text { width: 100%; height: 100%; background: linear-gradient(135deg, $color-primary, ); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
 }
 .sub-body { flex: 1; font-size: 13px; line-height: 1.6; }
-.sub-author { color: $primary-color; font-weight: 500; }
-.sub-reply-to { color: $text-muted; }
-.reply-target { color: $primary-color; font-weight: 500; }
-.sub-text { color: $text-secondary; }
-.sub-meta { display: flex; gap: 12px; margin-top: 4px; color: $text-disabled; font-size: 12px; }
+.sub-author { color: $color-primary; font-weight: 500; }
+.sub-reply-to { color: $color-text-muted; }
+.reply-target { color: $color-primary; font-weight: 500; }
+.sub-text { color: $color-text-secondary; }
+.sub-meta { display: flex; gap: 12px; margin-top: 4px; color: $color-text-disabled; font-size: 12px; }
 
-.empty-state { text-align: center; padding: 40px 0; color: $text-disabled; font-size: 14px; }
+.empty-state { text-align: center; padding: 40px 0; color: $color-text-disabled; font-size: 14px; }
 </style>

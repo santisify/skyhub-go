@@ -156,31 +156,31 @@ async function handleSubmit() {
   margin-bottom: 24px;
   padding: 16px 20px;
   background: linear-gradient(135deg, #0a1628, #0d2137);
-  border-radius: $radius-lg;
-  border: 1px solid rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 24px rgba(0, 212, 255, 0.06);
+  border-radius: $r-lg;
+  border: 1px solid rgba(45,106,79,0.15);
+  box-shadow: 0 0 24px rgba(45,106,79,0.06);
 }
 .back-btn {
   display: flex; align-items: center; gap: 4px;
   font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none;
-  padding: 6px 10px; border-radius: $radius-sm;
-  transition: all $transition;
+  padding: 6px 10px; border-radius: $r-sm;
+  transition: all $t-base;
   &:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
 }
 .page-header h1 { font-size: 18px; font-weight: 700; color: #fff; margin: 0; }
 
 .post-form-card {
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 28px;
-  border: 1px solid $border-light;
-  box-shadow: $shadow-sm;
+  border: 1px solid $color-border-light;
+  box-shadow: $s-md;
 }
 .post-form {
   .el-form-item { margin-bottom: 20px; }
   :deep(.el-form-item__label) {
     font-size: 13px;
-    color: $text-muted;
+    color: $color-text-muted;
     font-weight: 500;
     margin-bottom: 6px;
   }
@@ -193,28 +193,28 @@ async function handleSubmit() {
 }
 .cancel-btn {
   padding: 9px 24px;
-  background: $bg-page;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
   font-size: 14px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  transition: all $t-base;
+  &:hover { border-color: $color-text-muted; color: $color-text; }
 }
 .submit-btn {
   padding: 9px 28px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: $r-sm;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all $transition;
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.25);
+  transition: all $t-base;
+  box-shadow: 0 0 16px rgba(45,106,79,0.25);
   display: flex; align-items: center; gap: 6px;
-  &:hover:not(:disabled) { box-shadow: 0 0 24px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  &:hover:not(:disabled) { box-shadow: 0 0 24px rgba(45,106,79,0.4); transform: translateY(-1px); }
   &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 }
 .spin { animation: spin 1s linear infinite; }

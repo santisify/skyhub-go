@@ -228,11 +228,11 @@ async function handleRemoveDrone(id) {
 .user-center {
   max-width: 800px;
   margin: 0 auto;
-  background: $bg-card;
-  border-radius: $radius-lg;
+  background: $color-surface;
+  border-radius: $r-lg;
   padding: 24px;
-  border: 1px solid $border-light;
-  box-shadow: $shadow-sm;
+  border: 1px solid $color-border-light;
+  box-shadow: $s-md;
 }
 .profile-card { max-width: 520px; }
 .avatar-section {
@@ -242,12 +242,12 @@ async function handleRemoveDrone(id) {
   margin-bottom: 24px;
 }
 .avatar-large {
-  width: 80px; height: 80px; border-radius: $radius-round; overflow: hidden;
+  width: 80px; height: 80px; border-radius: $r-full; overflow: hidden;
   img { width: 100%; height: 100%; object-fit: cover; }
 }
 .avatar-fallback-lg {
   width: 100%; height: 100%;
-  background: linear-gradient(135deg, $primary-color, $neon-purple);
+  background: linear-gradient(135deg, $color-primary, );
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 28px; font-weight: 600;
@@ -255,32 +255,32 @@ async function handleRemoveDrone(id) {
 .upload-btn {
   padding: 6px 14px;
   background: none;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
-  color: $text-secondary;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
+  color: $color-text-secondary;
   font-size: 13px;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; }
+  transition: all $t-base;
+  &:hover { border-color: $color-primary; color: $color-primary; }
 }
 .field {
   margin-bottom: 16px;
-  label { display: block; font-size: 13px; color: $text-muted; margin-bottom: 6px; font-weight: 500; }
+  label { display: block; font-size: 13px; color: $color-text-muted; margin-bottom: 6px; font-weight: 500; }
 }
 .field-row { display: flex; gap: 16px; .field { flex: 1; } }
 .save-btn {
   padding: 9px 24px;
-  background: linear-gradient(135deg, $primary-color, $primary-dark);
-  color: $bg-dark;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: $r-sm;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   margin-top: 8px;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
-  &:hover { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  box-shadow: 0 0 12px rgba(45,106,79,0.2);
+  &:hover { box-shadow: 0 0 20px rgba(45,106,79,0.4); transform: translateY(-1px); }
 }
 .password-card { max-width: 400px; }
 .post-list {
@@ -288,7 +288,7 @@ async function handleRemoveDrone(id) {
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 16px;
 }
-.empty-state { text-align: center; padding: 48px 0; color: $text-disabled; font-size: 14px; }
+.empty-state { text-align: center; padding: 48px 0; color: $color-text-disabled; font-size: 14px; }
 
 .activity-list { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
 .activity-item {
@@ -296,40 +296,40 @@ async function handleRemoveDrone(id) {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
-  background: $bg-page;
-  border-radius: $radius;
-  border-left: 3px solid $primary-color;
+  background: $color-bg;
+  border-radius: $r-md;
+  border-left: 3px solid $color-primary;
 }
 .activity-type {
   font-size: 11px;
   padding: 2px 8px;
-  border-radius: $radius-xs;
+  border-radius: $r-md;
   font-weight: 500;
   flex-shrink: 0;
-  &.post { background: $primary-bg; color: $primary-color; }
-  &.comment { background: $purple-bg; color: $neon-purple; }
+  &.post { background: $color-primary-bg; color: $color-primary; }
+  &.comment { background: $color-primary-bg; color: $color-primary; }
 }
 .activity-content { flex: 1; min-width: 0; }
-.activity-title { font-size: 14px; color: $text-primary; font-weight: 500; display: block; }
-.activity-text { font-size: 14px; color: $text-secondary; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
-.activity-meta { font-size: 12px; color: $text-muted; display: block; margin-top: 2px; }
-.activity-link { color: $primary-color; text-decoration: none; font-size: 12px; }
-.activity-time { font-size: 12px; color: $text-disabled; white-space: nowrap; flex-shrink: 0; }
+.activity-title { font-size: 14px; color: $color-text; font-weight: 500; display: block; }
+.activity-text { font-size: 14px; color: $color-text-secondary; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.activity-meta { font-size: 12px; color: $color-text-muted; display: block; margin-top: 2px; }
+.activity-link { color: $color-primary; text-decoration: none; font-size: 12px; }
+.activity-time { font-size: 12px; color: $color-text-disabled; white-space: nowrap; flex-shrink: 0; }
 
 .drone-section { max-width: 600px; }
 .drone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.drone-count { font-size: 13px; color: $text-muted; }
+.drone-count { font-size: 13px; color: $color-text-muted; }
 .add-drone-btn {
   padding: 6px 14px;
-  background: $primary-color;
-  color: $bg-dark;
+  background: $color-primary;
+  color: $color-surface-alt;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: $r-sm;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { box-shadow: 0 0 12px rgba(0, 212, 255, 0.3); }
+  transition: all $t-base;
+  &:hover { box-shadow: 0 0 12px rgba(45,106,79,0.3); }
 }
 .drone-list { display: flex; flex-direction: column; gap: 8px; }
 .drone-item {
@@ -337,35 +337,35 @@ async function handleRemoveDrone(id) {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  background: $bg-page;
-  border-radius: $radius;
+  background: $color-bg;
+  border-radius: $r-md;
 }
 .drone-info { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.drone-name { font-size: 14px; font-weight: 500; color: $text-primary; }
-.drone-brand { font-size: 12px; color: $text-muted; }
-.primary-tag { font-size: 11px; padding: 1px 6px; background: $accent-bg; color: $neon-orange; border-radius: $radius-xs; }
-.drone-meta { font-size: 12px; color: $text-muted; }
+.drone-name { font-size: 14px; font-weight: 500; color: $color-text; }
+.drone-brand { font-size: 12px; color: $color-text-muted; }
+.primary-tag { font-size: 11px; padding: 1px 6px; background: $color-accent-bg; color: $color-warning; border-radius: $r-md; }
+.drone-meta { font-size: 12px; color: $color-text-muted; }
 .remove-btn {
   padding: 4px 10px;
   background: none;
-  border: 1px solid $border-color;
-  border-radius: $radius-xs;
-  color: $text-muted;
+  border: 1px solid $color-border;
+  border-radius: $r-md;
+  color: $color-text-muted;
   font-size: 12px;
   cursor: pointer;
-  transition: all $transition;
+  transition: all $t-base;
   flex-shrink: 0;
-  &:hover { border-color: $danger-color; color: $danger-color; }
+  &:hover { border-color: $color-danger; color: $color-danger; }
 }
 .cancel-btn {
   padding: 8px 18px;
-  background: $bg-card;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $r-sm;
   font-size: 14px;
-  color: $text-secondary;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all $transition;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  transition: all $t-base;
+  &:hover { border-color: $color-text-muted; color: $color-text; }
 }
 </style>
