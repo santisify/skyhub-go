@@ -1,288 +1,218 @@
 <template>
-  <div class="model-detail-page" v-if="model">
-    <div class="detail-header">
-      <button class="back-btn" @click="$router.back()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        返回
-      </button>
-      <div class="header-main">
-        <div class="header-info">
-          <div class="brand-tag">{{ model.brand }}</div>
+  <div class="dr-model-detail">
+    <div class="back-row">
+      <router-link to="/dr-models" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        返回机型库
+      </router-link>
+    </div>
+
+    <div class="detail-card" v-if="model">
+      <div class="detail-hero" :style="model.image ? `background-image:url(${model.image})` : ''">
+        <div class="hero-placeholder" v-if="!model.image">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-info">
+          <span class="hero-brand">{{ model.brand }}</span>
           <h1>{{ model.name }}</h1>
-          <div class="header-meta">
-            <span class="tag">{{ model.category }}</span>
-            <span class="tag">{{ model.grade }}</span>
-            <span class="price">{{ formatPrice(model.price) }}</span>
+          <div class="hero-meta">
+            <span class="meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>{{ model.category }}</span>
+            <span class="meta-item" v-if="model.grade"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{{ model.grade }}</span>
+            <span class="meta-item price" v-if="model.price">¥{{ Number(model.price).toLocaleString() }}</span>
           </div>
         </div>
-        <div class="header-actions">
-          <button class="action-btn primary" @click="handleAddDrone">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            我有这台
-          </button>
-        </div>
       </div>
-    </div>
 
-    <!-- Specs Grid -->
-    <div class="specs-grid">
-      <div class="spec-card" v-for="s in specItems" :key="s.label">
-        <div class="spec-icon" v-html="s.icon"></div>
-        <div class="spec-value">{{ s.value }}</div>
-        <div class="spec-label">{{ s.label }}</div>
-      </div>
-    </div>
-
-    <!-- Features -->
-    <div class="feature-row" v-if="model.gps || model.obstacle_avoid || model.foldable || model.waterproof">
-      <div class="feature-item" v-if="model.gps">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-        GPS定位
-      </div>
-      <div class="feature-item" v-if="model.obstacle_avoid">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        避障系统
-      </div>
-      <div class="feature-item" v-if="model.foldable">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        可折叠
-      </div>
-      <div class="feature-item" v-if="model.waterproof">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-        防水
-      </div>
-    </div>
-
-    <!-- Camera & Sensor -->
-    <div class="info-section" v-if="model.camera || model.sensor">
-      <h2>相机与传感器</h2>
-      <div class="info-grid">
-        <div class="info-item" v-if="model.camera">
-          <span class="info-label">相机</span>
-          <span class="info-value">{{ model.camera }}</span>
-        </div>
-        <div class="info-item" v-if="model.sensor">
-          <span class="info-label">传感器</span>
-          <span class="info-value">{{ model.sensor }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Description -->
-    <div class="info-section" v-if="model.description">
-      <h2>详细描述</h2>
-      <p class="desc-text">{{ model.description }}</p>
-    </div>
-
-    <!-- Tags -->
-    <div class="info-section" v-if="model.tags">
-      <h2>标签</h2>
-      <div class="tag-list">
-        <span class="tag" v-for="t in model.tags.split(',')" :key="t">{{ t.trim() }}</span>
-      </div>
-    </div>
-
-    <!-- Holders -->
-    <div class="info-section" v-if="holders.length">
-      <h2>持有用户 ({{ model.user_count || 0 }})</h2>
-      <div class="holder-list">
-        <div class="holder-item" v-for="h in holders" :key="h.id">
-          <div class="holder-avatar">
-            <img v-if="h.user?.avatar" :src="h.user.avatar" />
-            <div v-else class="avatar-fallback">{{ h.user?.nickname?.charAt(0) || '?' }}</div>
+      <div class="detail-body">
+        <div class="detail-specs">
+          <h3>规格参数</h3>
+          <div class="specs-grid">
+            <div class="spec-item" v-if="model.weight"><span class="spec-label">重量</span><span class="spec-value">{{ model.weight }}</span></div>
+            <div class="spec-item" v-if="model.max_flight_time"><span class="spec-label">飞行时间</span><span class="spec-value">{{ model.max_flight_time }}</span></div>
+            <div class="spec-item" v-if="model.max_range"><span class="spec-label">控制距离</span><span class="spec-value">{{ model.max_range }}</span></div>
+            <div class="spec-item" v-if="model.max_altitude"><span class="spec-label">最大高度</span><span class="spec-value">{{ model.max_altitude }}</span></div>
+            <div class="spec-item" v-if="model.camera"><span class="spec-label">相机</span><span class="spec-value">{{ model.camera }}</span></div>
+            <div class="spec-item" v-if="model.features"><span class="spec-label">特点</span><span class="spec-value">{{ model.features }}</span></div>
           </div>
-          <div class="holder-info">
-            <span class="holder-name">{{ h.user?.nickname || '匿名' }}</span>
-            <span class="holder-meta" v-if="h.notes">{{ h.notes }}</span>
+        </div>
+
+        <div class="detail-desc" v-if="model.description">
+          <h3>简介</h3>
+          <p>{{ model.description }}</p>
+        </div>
+
+        <div class="detail-users" v-if="modelUsers.length">
+          <h3>持有者 ({{ modelUsers.length }})</h3>
+          <div class="users-list">
+            <div class="user-chip" v-for="u in modelUsers" :key="u.id">
+              <div class="chip-avatar">
+                <img v-if="u.avatar" :src="u.avatar" />
+                <div v-else>{{ u.nickname?.charAt(0) }}</div>
+              </div>
+              <span>{{ u.nickname }}</span>
+            </div>
           </div>
-          <span v-if="h.is_primary" class="primary-badge">主力机</span>
         </div>
       </div>
+    </div>
+
+    <div class="loading-state" v-if="loading">
+      <div class="skeleton-hero"></div>
+      <div class="skeleton-block"></div>
+      <div class="skeleton-block"></div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ElMessage, ElMessageBox, ElMessage as ElMsg } from 'element-plus'
-import { getDroneModel, getModelUsers, addUserDrone } from '@/api/droneModel'
+import { getDroneModel, getModelUsers } from '@/api/droneModel'
 
 const route = useRoute()
+const modelId = route.params.id
 const model = ref(null)
-const holders = ref([])
-
-function formatPrice(p) {
-  if (!p) return '未定价'
-  return '¥' + Number(p).toLocaleString()
-}
-
-const specItems = computed(() => {
-  if (!model.value) return []
-  const m = model.value
-  return [
-    { label: '续航时间', value: m.max_flight_time ? m.max_flight_time + ' 分钟' : '-', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
-    { label: '起飞重量', value: m.weight ? m.weight + ' g' : '-', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18"/><path d="M8 8l4-5 4 5"/></svg>' },
-    { label: '最大速度', value: m.max_speed ? m.max_speed + ' km/h' : '-', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>' },
-    { label: '遥控距离', value: m.max_range ? m.max_range + ' km' : '-', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>' },
-    { label: '最大高度', value: m.max_height ? m.max_height + ' m' : '-', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>' }
-  ]
-})
-
-async function handleAddDrone() {
-  try {
-    await ElMessageBox.confirm(`确定要将 ${model.value.name} 添加到你的机型列表吗？`, '添加机型', { confirmButtonText: '确定', cancelButtonText: '取消', type: 'info' })
-    await addUserDrone({ drone_model_id: model.value.id, is_primary: false })
-    ElMessage.success('添加成功')
-  } catch (e) { /* cancelled */ }
-}
+const modelUsers = ref([])
+const loading = ref(true)
 
 onMounted(async () => {
-  const id = route.params.id
   try {
-    const [modelRes, holdersRes] = await Promise.all([getDroneModel(id), getModelUsers(id, { page: 1, page_size: 20 })])
+    const [modelRes, usersRes] = await Promise.all([
+      getDroneModel(modelId),
+      getModelUsers(modelId).catch(() => ({ data: [] }))
+    ])
     model.value = modelRes.data
-    holders.value = holdersRes.data?.list || []
+    modelUsers.value = usersRes.data || []
   } catch (e) {
-    ElMsg.error('机型加载失败')
+    // error handled
+  } finally {
+    loading.value = false
   }
 })
 </script>
 
 <style scoped lang="scss">
-.detail-header { margin-bottom: 28px; }
+.dr-model-detail { padding-top: 8px; }
+.back-row { margin-bottom: 16px; }
 .back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: none;
-  border: 1px solid $border-color;
-  border-radius: $radius-sm;
-  color: $text-muted;
-  font-size: 13px;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; color: $text-muted; text-decoration: none;
+  padding: 6px 10px; border-radius: $radius-sm;
   transition: all $transition;
-  margin-bottom: 20px;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  &:hover { background: $bg-hover; color: $text-primary; }
 }
-.header-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-.brand-tag {
-  display: inline-block;
-  font-size: 12px;
-  padding: 2px 10px;
-  background: $primary-bg;
-  color: $primary-color;
-  border-radius: $radius-round;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-.header-main h1 { font-size: 28px; font-weight: 700; color: $text-primary; margin-bottom: 8px; letter-spacing: -0.02em; }
-.header-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag {
-  font-size: 12px;
-  padding: 2px 8px;
-  background: $bg-hover;
-  color: $text-muted;
-  border-radius: $radius-xs;
-}
-.price { font-size: 22px; font-weight: 700; color: $primary-color; }
-.action-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border: none;
-  border-radius: $radius-sm;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all $transition;
-  white-space: nowrap;
-  &.primary { background: $primary-color; color: #fff; &:hover { background: $primary-dark; } }
-}
-
-.specs-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.spec-card {
-  background: #fff;
+.detail-card {
+  background: $bg-card;
   border-radius: $radius-lg;
-  padding: 20px 16px;
-  text-align: center;
+  overflow: hidden;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
 }
-.spec-icon { color: $primary-color; margin-bottom: 8px; display: flex; justify-content: center; }
-.spec-value { font-size: 16px; font-weight: 700; color: $text-primary; margin-bottom: 4px; }
-.spec-label { font-size: 12px; color: $text-muted; }
-
-.feature-row {
+.detail-hero {
+  height: 280px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  background: linear-gradient(135deg, $bg-dark, $bg-dark-secondary);
+}
+.hero-placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(0, 212, 255, 0.2);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10, 22, 40, 0.9) 0%, transparent 60%);
+}
+.hero-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 24px;
+}
+.hero-brand {
+  font-size: 12px;
+  color: $primary-color;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hero-info h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin: 4px 0 12px;
+  letter-spacing: -0.5px;
+}
+.hero-meta {
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 16px;
   flex-wrap: wrap;
 }
-.feature-item {
+.meta-item {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: rgba(255,255,255,0.7);
+  &.price { color: $neon-orange; font-weight: 700; font-size: 16px; }
+}
+
+.detail-body { padding: 24px; }
+.detail-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid $primary-bg;
+}
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: $bg-page;
+  border-radius: $radius;
+  border-left: 3px solid $primary-color;
+}
+.spec-label { font-size: 11px; color: $text-muted; text-transform: uppercase; letter-spacing: 0.05em; }
+.spec-value { font-size: 14px; color: $text-primary; font-weight: 500; }
+
+.detail-desc p {
+  font-size: 14px;
+  color: $text-secondary;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.users-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.user-chip {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 18px;
-  background: #fff;
-  border-radius: $radius;
-  font-size: 14px;
+  padding: 4px 10px 4px 4px;
+  background: $bg-page;
+  border-radius: $radius-round;
+  font-size: 13px;
   color: $text-secondary;
-  font-weight: 500;
 }
-
-.info-section {
-  background: #fff;
-  border-radius: $radius-lg;
-  padding: 24px;
-  margin-bottom: 16px;
-  h2 { font-size: 16px; font-weight: 600; color: $text-primary; margin-bottom: 14px; }
-}
-.info-grid { display: flex; flex-direction: column; gap: 10px; }
-.info-item { display: flex; gap: 12px; }
-.info-label { font-size: 13px; color: $text-muted; min-width: 60px; flex-shrink: 0; }
-.info-value { font-size: 14px; color: $text-primary; }
-.desc-text { font-size: 14px; color: $text-secondary; line-height: 1.8; }
-.tag-list { display: flex; gap: 6px; flex-wrap: wrap; }
-
-.holder-list { display: flex; flex-direction: column; gap: 10px; }
-.holder-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  &:not(:last-child) { border-bottom: 1px solid $border-light; }
-}
-.holder-avatar {
-  width: 36px; height: 36px; border-radius: $radius-round; overflow: hidden; flex-shrink: 0;
+.chip-avatar {
+  width: 22px; height: 22px;
+  border-radius: $radius-round;
+  overflow: hidden;
   img { width: 100%; height: 100%; object-fit: cover; }
-}
-.avatar-fallback {
-  width: 100%; height: 100%;
-  background: $primary-bg; color: $primary-color;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: 600;
-}
-.holder-info { flex: 1; min-width: 0; }
-.holder-name { font-size: 14px; font-weight: 500; color: $text-primary; }
-.holder-meta { font-size: 12px; color: $text-muted; display: block; margin-top: 2px; }
-.primary-badge {
-  font-size: 11px;
-  padding: 2px 8px;
-  background: #fff7e6;
-  color: $warning-color;
-  border-radius: $radius-xs;
-  font-weight: 500;
-  flex-shrink: 0;
+  div { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
 }
 
-@media (max-width: 768px) {
-  .specs-grid { grid-template-columns: repeat(3, 1fr); }
-  .header-main { flex-direction: column; }
-}
+.loading-state { display: flex; flex-direction: column; gap: 16px; }
+.skeleton-hero { height: 280px; background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $radius-lg; }
+.skeleton-block { height: 60px; background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: $radius; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 </style>

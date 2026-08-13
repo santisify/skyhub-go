@@ -61,11 +61,11 @@
       <!-- Actions -->
       <div class="post-actions">
         <button class="action-btn" :class="{ active: isLiked }" @click="handleLike" :disabled="!userStore.isLoggedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" :stroke="isLiked ? '#1677ff' : 'currentColor'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" :stroke="isLiked ? '#00d4ff' : 'currentColor'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           {{ isLiked ? '已赞' : '点赞' }} ({{ post.like_count || 0 }})
         </button>
         <button class="action-btn" :class="{ active: isFavorited }" @click="handleFavorite" :disabled="!userStore.isLoggedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" :fill="isFavorited ? '#ff7d00' : 'none'" :stroke="isFavorited ? '#ff7d00' : 'currentColor'" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" :fill="isFavorited ? '#ff6b35' : 'none'" :stroke="isFavorited ? '#ff6b35' : 'currentColor'" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           {{ isFavorited ? '已收藏' : '收藏' }}
         </button>
         <button class="action-btn" v-if="post.user?.id === userStore.userInfo?.id || userStore.userInfo?.role >= 2" @click="$router.push(`/edit-post/${post.id}`)">
@@ -107,7 +107,6 @@ async function loadPost() {
   try {
     const res = await getPost(postId)
     post.value = res.data
-    // 初始化点赞/收藏状态
     isLiked.value = false
     isFavorited.value = false
   } catch (e) {
@@ -157,13 +156,14 @@ onMounted(loadPost)
   padding: 32px 36px;
   margin-bottom: 20px;
   border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
 }
 .post-tags { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
 .tag { font-size: 11px; padding: 2px 8px; border-radius: $radius-xs; font-weight: 500; }
 .tag-category { background: $bg-hover; color: $text-muted; }
 .tag-model { background: $primary-bg; color: $primary-color; }
-.tag-top { background: $accent-bg; color: $warning-color; }
-.tag-essence { background: #e6ffea; color: $success-color; }
+.tag-top { background: $warning-bg; color: $warning-color; }
+.tag-essence { background: rgba(255, 215, 0, 0.1); color: #b8860b; }
 .tag-tag { background: $bg-hover; color: $text-muted; margin-right: 4px; }
 
 h1 {
@@ -201,7 +201,7 @@ h1 {
   img { width: 100%; height: 100%; object-fit: cover; }
   .avatar-fallback {
     width: 100%; height: 100%;
-    background: linear-gradient(135deg, $primary-color, $primary-light);
+    background: linear-gradient(135deg, $primary-color, $neon-purple);
     color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 600;
@@ -276,10 +276,10 @@ h1 {
   color: $text-secondary;
   cursor: pointer;
   transition: all $transition;
-  &:hover:not(:disabled) { background: $bg-hover; color: $text-primary; border-color: $text-muted; }
+  &:hover:not(:disabled) { background: $primary-bg; color: $primary-color; border-color: $primary-color; }
   &:active:not(:disabled) { transform: scale(0.97); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
-  &.active { background: $primary-bg; color: $primary-color; border-color: $primary-color; }
+  &.active { background: $primary-bg; color: $primary-color; border-color: $primary-color; box-shadow: 0 0 12px rgba(0, 212, 255, 0.15); }
 }
 
 .comment-wrapper {
@@ -287,5 +287,6 @@ h1 {
   border-radius: $radius-lg;
   padding: 24px 28px;
   border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
 }
 </style>

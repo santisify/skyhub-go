@@ -166,27 +166,33 @@ onMounted(async () => {
   try {
     const res = await getProfile()
     Object.assign(profileForm, res.data)
-  } catch (e) { /* 忽略 */ }
+  } catch (e) { /* ignore */ }
 })
 
 async function saveProfile() {
-  await updateProfile({ nickname: profileForm.nickname, bio: profileForm.bio, drone_model: profileForm.drone_model, flight_hours: profileForm.flight_hours, flight_area: profileForm.flight_area })
-  await userStore.fetchProfile()
-  ElMessage.success('保存成功')
+  try {
+    await updateProfile({ nickname: profileForm.nickname, bio: profileForm.bio, drone_model: profileForm.drone_model, flight_hours: profileForm.flight_hours, flight_area: profileForm.flight_area })
+    await userStore.fetchProfile()
+    ElMessage.success('保存成功')
+  } catch (e) { ElMessage.error('保存失败') }
 }
 function handleAvatarSuccess(res) { if (res.code === 200) { profileForm.avatar = res.data?.avatar; userStore.fetchProfile() } }
 async function changePwd() {
-  await changePassword(pwdForm)
-  ElMessage.success('密码修改成功')
-  pwdForm.old_password = ''; pwdForm.new_password = ''
+  try {
+    await changePassword(pwdForm)
+    ElMessage.success('密码修改成功')
+    pwdForm.old_password = ''; pwdForm.new_password = ''
+  } catch (e) { ElMessage.error('修改失败') }
 }
 
 watch(activeTab, async (tab) => {
-  if (tab === 'posts') { const r = await getUserPosts({ page: 1, page_size: 20 }); myPosts.value = r.data?.list || [] }
-  else if (tab === 'favorites') { const r = await getUserFavorites({ page: 1, page_size: 20 }); myFavorites.value = r.data?.list || [] }
-  else if (tab === 'likes') { const r = await getUserLikes({ page: 1, page_size: 20 }); myLikes.value = r.data?.list || [] }
-  else if (tab === 'drones') { const r = await getUserDrones(); myDrones.value = r.data || [] }
-  else if (tab === 'activity') { const r = await getUserActivity({ limit: 20 }); activities.value = r.data || [] }
+  try {
+    if (tab === 'posts') { const r = await getUserPosts({ page: 1, page_size: 20 }); myPosts.value = r.data?.list || [] }
+    else if (tab === 'favorites') { const r = await getUserFavorites({ page: 1, page_size: 20 }); myFavorites.value = r.data?.list || [] }
+    else if (tab === 'likes') { const r = await getUserLikes({ page: 1, page_size: 20 }); myLikes.value = r.data?.list || [] }
+    else if (tab === 'drones') { const r = await getUserDrones(); myDrones.value = r.data || [] }
+    else if (tab === 'activity') { const r = await getUserActivity({ limit: 20 }); activities.value = r.data || [] }
+  } catch (e) { /* silent */ }
 })
 
 async function searchDrones(query) {
@@ -200,17 +206,21 @@ async function searchDrones(query) {
 
 async function handleAddDrone() {
   if (!addDroneForm.drone_model_id) { ElMessage.warning('请选择机型'); return }
-  await addUserDrone(addDroneForm)
-  ElMessage.success('添加成功')
-  showAddDrone.value = false
-  addDroneForm.drone_model_id = null; addDroneForm.is_primary = false; addDroneForm.notes = ''
-  const r = await getUserDrones(); myDrones.value = r.data || []
+  try {
+    await addUserDrone(addDroneForm)
+    ElMessage.success('添加成功')
+    showAddDrone.value = false
+    addDroneForm.drone_model_id = null; addDroneForm.is_primary = false; addDroneForm.notes = ''
+    const r = await getUserDrones(); myDrones.value = r.data || []
+  } catch (e) { ElMessage.error('添加失败') }
 }
 
 async function handleRemoveDrone(id) {
-  await removeUserDrone(id)
-  ElMessage.success('已移除')
-  myDrones.value = myDrones.value.filter(d => d.id !== id)
+  try {
+    await removeUserDrone(id)
+    ElMessage.success('已移除')
+    myDrones.value = myDrones.value.filter(d => d.id !== id)
+  } catch (e) { ElMessage.error('移除失败') }
 }
 </script>
 
@@ -218,9 +228,11 @@ async function handleRemoveDrone(id) {
 .user-center {
   max-width: 800px;
   margin: 0 auto;
-  background: #fff;
+  background: $bg-card;
   border-radius: $radius-lg;
   padding: 24px;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
 }
 .profile-card { max-width: 520px; }
 .avatar-section {
@@ -235,7 +247,8 @@ async function handleRemoveDrone(id) {
 }
 .avatar-fallback-lg {
   width: 100%; height: 100%;
-  background: $primary-bg; color: $primary-color;
+  background: linear-gradient(135deg, $primary-color, $neon-purple);
+  color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 28px; font-weight: 600;
 }
@@ -257,15 +270,17 @@ async function handleRemoveDrone(id) {
 .field-row { display: flex; gap: 16px; .field { flex: 1; } }
 .save-btn {
   padding: 9px 24px;
-  background: $primary-color;
-  color: #fff;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border: none;
   border-radius: $radius-sm;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background $transition;
+  transition: all $transition;
   margin-top: 8px;
-  &:hover { background: $primary-dark; }
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  &:hover { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
 }
 .password-card { max-width: 400px; }
 .post-list {
@@ -281,8 +296,9 @@ async function handleRemoveDrone(id) {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
-  background: $bg-hover;
+  background: $bg-page;
   border-radius: $radius;
+  border-left: 3px solid $primary-color;
 }
 .activity-type {
   font-size: 11px;
@@ -291,12 +307,13 @@ async function handleRemoveDrone(id) {
   font-weight: 500;
   flex-shrink: 0;
   &.post { background: $primary-bg; color: $primary-color; }
-  &.comment { background: #e6f7ff; color: #0958d9; }
+  &.comment { background: $purple-bg; color: $neon-purple; }
 }
 .activity-content { flex: 1; min-width: 0; }
-.activity-title { font-size: 14px; color: $text-primary; font-weight: 500; }
+.activity-title { font-size: 14px; color: $text-primary; font-weight: 500; display: block; }
 .activity-text { font-size: 14px; color: $text-secondary; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .activity-meta { font-size: 12px; color: $text-muted; display: block; margin-top: 2px; }
+.activity-link { color: $primary-color; text-decoration: none; font-size: 12px; }
 .activity-time { font-size: 12px; color: $text-disabled; white-space: nowrap; flex-shrink: 0; }
 
 .drone-section { max-width: 600px; }
@@ -305,13 +322,14 @@ async function handleRemoveDrone(id) {
 .add-drone-btn {
   padding: 6px 14px;
   background: $primary-color;
-  color: #fff;
+  color: $bg-dark;
   border: none;
   border-radius: $radius-sm;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background $transition;
-  &:hover { background: $primary-dark; }
+  transition: all $transition;
+  &:hover { box-shadow: 0 0 12px rgba(0, 212, 255, 0.3); }
 }
 .drone-list { display: flex; flex-direction: column; gap: 8px; }
 .drone-item {
@@ -319,13 +337,13 @@ async function handleRemoveDrone(id) {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  background: $bg-hover;
+  background: $bg-page;
   border-radius: $radius;
 }
 .drone-info { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .drone-name { font-size: 14px; font-weight: 500; color: $text-primary; }
 .drone-brand { font-size: 12px; color: $text-muted; }
-.primary-tag { font-size: 11px; padding: 1px 6px; background: #fff7e6; color: $warning-color; border-radius: $radius-xs; }
+.primary-tag { font-size: 11px; padding: 1px 6px; background: $accent-bg; color: $neon-orange; border-radius: $radius-xs; }
 .drone-meta { font-size: 12px; color: $text-muted; }
 .remove-btn {
   padding: 4px 10px;
@@ -341,7 +359,7 @@ async function handleRemoveDrone(id) {
 }
 .cancel-btn {
   padding: 8px 18px;
-  background: #fff;
+  background: $bg-card;
   border: 1px solid $border-color;
   border-radius: $radius-sm;
   font-size: 14px;

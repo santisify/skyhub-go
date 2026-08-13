@@ -62,6 +62,9 @@ async function handleSearch() {
     const res = await searchPosts({ keyword: keyword.value, page: 1, page_size: 20 })
     posts.value = res.data?.list || []
     total.value = res.data?.total || 0
+  } catch (e) {
+    posts.value = []
+    total.value = 0
   } finally {
     loading.value = false
   }
@@ -83,20 +86,23 @@ function handlePage(p) {
   page.value = p
   if (keyword.value.trim()) {
     loading.value = true
-    searchPosts({ keyword: keyword.value, page: p, page_size: 20 }).then(res => {
-      posts.value = res.data?.list || []
-      total.value = res.data?.total || 0
-    }).finally(() => { loading.value = false })
+    searchPosts({ keyword: keyword.value, page: p, page_size: 20 })
+      .then(res => { posts.value = res.data?.list || []; total.value = res.data?.total || 0 })
+      .catch(() => { posts.value = []; total.value = 0 })
+      .finally(() => { loading.value = false })
   }
 }
 
 onMounted(async () => {
-  const res = await getTrendingTags({ limit: 15 })
-  trendingTags.value = res.data || []
+  try {
+    const res = await getTrendingTags({ limit: 15 })
+    trendingTags.value = res.data || []
+  } catch (e) { /* silent */ }
 })
 </script>
 
 <style scoped lang="scss">
+.search-page { padding-top: 8px; }
 .search-box { margin-bottom: 28px; }
 .search-input-wrap {
   max-width: 640px;
@@ -109,7 +115,7 @@ onMounted(async () => {
   border: 2px solid $border-color;
   transition: border-color $transition, box-shadow $transition;
   box-shadow: $shadow-sm;
-  &:focus-within { border-color: $primary-color; box-shadow: 0 0 0 3px $primary-bg; }
+  &:focus-within { border-color: $primary-color; box-shadow: 0 0 0 3px $primary-bg, $shadow-neon; }
 }
 .search-icon { color: $text-disabled; flex-shrink: 0; }
 .search-input {
@@ -124,17 +130,18 @@ onMounted(async () => {
 }
 .search-btn {
   padding: 8px 20px;
-  background: $primary-color;
-  color: #fff;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border: none;
   border-radius: $radius-round;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background $transition;
+  transition: all $transition;
   white-space: nowrap;
-  &:hover:not(:disabled) { background: $primary-dark; }
-  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 }
 
 .trending-tags {
@@ -155,7 +162,7 @@ onMounted(async () => {
   color: $text-secondary;
   cursor: pointer;
   transition: all $transition;
-  &:hover { border-color: $primary-color; color: $primary-color; background: $primary-bg; }
+  &:hover { border-color: $primary-color; color: $primary-color; background: $primary-bg; box-shadow: 0 0 8px rgba(0, 212, 255, 0.15); }
 }
 
 .result-header {

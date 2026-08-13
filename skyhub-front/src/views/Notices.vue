@@ -1,34 +1,28 @@
 <template>
   <div class="notices-page">
-    <!-- Header -->
-    <div class="page-header">
-      <div class="header-back">
-        <router-link to="/" class="back-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-          返回
-        </router-link>
-      </div>
-      <h1>公告通知</h1>
+    <div class="notices-header">
+      <router-link to="/" class="back-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        返回
+      </router-link>
+      <h1>公告</h1>
     </div>
 
-    <!-- Notice list -->
-    <div class="notice-list">
-      <div class="notice-item" v-for="notice in notices" :key="notice.id">
-        <div class="notice-header">
-          <div class="notice-meta">
-            <span class="notice-type-tag" :class="'type-' + notice.type">{{ notice.type === 1 ? '官方公告' : notice.type === 2 ? '新规通知' : '安全提醒' }}</span>
-            <span class="notice-time">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              {{ formatTime(notice.created_at) }}
-            </span>
-          </div>
-          <span class="notice-author">{{ notice.user?.nickname }}</span>
+    <div class="notices-list" v-if="notices.length">
+      <div class="notice-card" v-for="notice in notices" :key="notice.id" @click="$router.push(`/post/${notice.id}`)">
+        <div class="notice-type" :class="'type-' + notice.type">
+          {{ notice.type === 1 ? '公告' : notice.type === 2 ? '新规' : '安全' }}
         </div>
-        <h3>{{ notice.title }}</h3>
-        <div class="notice-content" v-html="notice.content"></div>
+        <div class="notice-content">
+          <span class="notice-title">{{ notice.title }}</span>
+          <span class="notice-time">{{ formatTime(notice.created_at) }}</span>
+        </div>
       </div>
     </div>
-    <div class="empty-state" v-if="!notices.length">暂无公告</div>
+    <div class="empty-state" v-else-if="!loading">暂无公告</div>
+    <div class="loading-state" v-if="loading">
+      <div class="skeleton" v-for="i in 3" :key="i"></div>
+    </div>
   </div>
 </template>
 
@@ -38,48 +32,80 @@ import { getNotices } from '@/api/notice'
 import { formatTime } from '@/utils/format'
 
 const notices = ref([])
-onMounted(async () => { const res = await getNotices({ page: 1, page_size: 20 }); notices.value = res.data?.list || [] })
+const loading = ref(true)
+
+onMounted(async () => {
+  try {
+    const res = await getNotices({ page: 1, page_size: 20 })
+    notices.value = res.data?.list || []
+  } catch (e) {
+    notices.value = []
+  } finally {
+    loading.value = false
+  }
+})
 </script>
 
 <style scoped lang="scss">
-.notices-page { max-width: 800px; }
-
-.page-header {
+.notices-page { padding-top: 8px; }
+.notices-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   margin-bottom: 24px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0a1628, #0d2137);
+  border-radius: $radius-lg;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.06);
 }
-.header-back { flex-shrink: 0; }
 .back-btn {
   display: flex; align-items: center; gap: 4px;
-  font-size: 13px; color: $text-muted; text-decoration: none;
+  font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none;
   padding: 6px 10px; border-radius: $radius-sm;
   transition: all $transition;
-  &:hover { background: $bg-hover; color: $text-primary; }
+  &:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
 }
-.page-header h1 { font-size: 22px; font-weight: 700; color: $text-primary; letter-spacing: -0.01em; }
+.notices-header h1 { font-size: 18px; font-weight: 700; color: #fff; margin: 0; }
 
-.notice-list { display: flex; flex-direction: column; gap: 14px; }
-.notice-item {
+.notices-list { display: flex; flex-direction: column; gap: 12px; }
+.notice-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
   background: $bg-card;
   border-radius: $radius-lg;
-  padding: 24px;
   border: 1px solid $border-light;
-  transition: box-shadow $transition;
-  &:hover { box-shadow: $shadow-hover; }
+  cursor: pointer;
+  transition: all $transition;
+  &:hover { transform: translateX(4px); box-shadow: $shadow-hover; border-color: transparent; }
 }
-.notice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.notice-meta { display: flex; align-items: center; gap: 10px; }
-.notice-type-tag {
-  font-size: 11px; padding: 2px 8px; border-radius: $radius-xs; font-weight: 600;
+.notice-type {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: $radius-xs;
+  font-weight: 600;
+  flex-shrink: 0;
   &.type-1 { background: $primary-bg; color: $primary-color; }
-  &.type-2 { background: $accent-bg; color: $warning-color; }
-  &.type-3 { background: #e6ffea; color: $success-color; }
+  &.type-2 { background: $warning-bg; color: $warning-color; }
+  &.type-3 { background: $success-bg; color: $success-color; }
 }
-.notice-time { font-size: 12px; color: $text-disabled; display: flex; align-items: center; gap: 4px; }
-.notice-author { font-size: 12px; color: $text-muted; }
-.notice-item h3 { font-size: 17px; font-weight: 600; color: $text-primary; margin-bottom: 12px; letter-spacing: -0.01em; }
-.notice-content { color: $text-secondary; font-size: 14px; line-height: 1.85; white-space: pre-wrap; }
+.notice-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.notice-title { font-size: 14px; font-weight: 500; color: $text-primary; }
+.notice-time { font-size: 12px; color: $text-disabled; }
+
 .empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
+.loading-state { display: flex; flex-direction: column; gap: 12px; }
+.skeleton {
+  height: 60px;
+  background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: $radius-lg;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
 </style>

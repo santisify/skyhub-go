@@ -1,70 +1,67 @@
 <template>
   <div class="dr-models-page">
-    <!-- Header -->
     <div class="page-header">
-      <div class="header-left">
-        <h1>机型资料库</h1>
-        <p>探索主流无人机参数配置，找到最适合你的飞行伙伴</p>
+      <h1>机型资料库</h1>
+      <div class="header-actions">
+        <button class="compare-btn" :class="{ active: comparing }" @click="comparing = !comparing">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          对比
+        </button>
       </div>
-      <button class="compare-btn" @click="showCompare = true" :disabled="compareList.length < 2">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
-        对比 ({{ compareList.length }})
-      </button>
     </div>
 
-    <!-- Hot Models -->
-    <section class="section" v-if="hotModels.length">
-      <h2 class="section-title">热门机型</h2>
-      <div class="hot-grid">
-        <router-link class="hot-card" v-for="m in hotModels" :key="m.id" :to="`/dr-models/${m.id}`">
-          <div class="hot-rank">#{{ hotModels.indexOf(m) + 1 }}</div>
-          <div class="hot-info">
-            <div class="hot-name">{{ m.name }}</div>
-            <div class="hot-meta">{{ m.brand }} · {{ m.category }}</div>
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab" :class="{ active: filter === '' }" @click="filter = ''; loadModels()">全部</button>
+        <button class="filter-tab" v-for="brand in brands" :key="brand" :class="{ active: filter === brand }" @click="filter = brand; loadModels()">{{ brand }}</button>
+      </div>
+      <div class="sort-select">
+        <select v-model="sortBy" @change="loadModels()">
+          <option value="popular">热门排序</option>
+          <option value="newest">最新上架</option>
+          <option value="price_asc">价格从低到高</option>
+          <option value="price_desc">价格从高到低</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Models grid -->
+    <div class="models-grid" v-if="!loading && models.length">
+      <div class="model-card" v-for="model in models" :key="model.id">
+        <div class="model-rank-badge" v-if="model.rank">
+          <span class="rank-number">#{{ model.rank }}</span>
+          <span class="rank-label">热门</span>
+        </div>
+        <router-link :to="`/dr-models/${model.id}`" class="model-link">
+          <div class="model-image" :style="model.image ? `background-image:url(${model.image})` : ''">
+            <div class="model-placeholder" v-if="!model.image">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
           </div>
-          <div class="hot-stats">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>{{ m.user_count || 0 }}人持有</span>
+          <div class="model-info">
+            <span class="model-brand">{{ model.brand }}</span>
+            <span class="model-name">{{ model.name }}</span>
+            <span class="model-category">{{ model.category }}</span>
+            <div class="model-tags">
+              <span class="model-tag" v-if="model.grade">{{ model.grade }}</span>
+              <span class="model-tag model-tag-price" v-if="model.price">¥{{ Number(model.price).toLocaleString() }}</span>
+            </div>
           </div>
         </router-link>
-      </div>
-    </section>
-
-    <!-- Filter -->
-    <ModelFilter v-model="filter" :brands="brands" />
-
-    <!-- Model Grid -->
-    <div class="model-grid">
-      <div class="model-card" v-for="m in models" :key="m.id">
-        <div class="card-top">
-          <div class="card-brand-tag">{{ m.brand }}</div>
-          <button class="compare-toggle" :class="{ selected: compareList.includes(m.id) }" @click.stop="toggleCompare(m.id)" :title="compareList.includes(m.id) ? '取消对比' : '加入对比'" aria-label="加入对比">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+        <div class="model-actions" v-if="comparing">
+          <button class="compare-check" :class="{ active: compareList.includes(model.id) }" @click.stop="toggleCompare(model.id)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
-        </div>
-        <div class="card-body" @click="$router.push(`/dr-models/${m.id}`)">
-          <h3 class="card-name">{{ m.name }}</h3>
-          <div class="card-tags">
-            <span class="tag">{{ m.category }}</span>
-            <span class="tag">{{ m.grade }}</span>
-          </div>
-          <div class="card-price">{{ formatPrice(m.price) }}</div>
-          <div class="card-specs">
-            <div class="spec"><span class="spec-val">{{ m.max_flight_time || '-' }}</span><span class="spec-label">续航(分)</span></div>
-            <div class="spec"><span class="spec-val">{{ m.weight || '-' }}</span><span class="spec-label">重量(g)</span></div>
-            <div class="spec"><span class="spec-val">{{ m.max_speed || '-' }}</span><span class="spec-label">速度(km/h)</span></div>
-          </div>
-          <div class="card-features">
-            <span v-if="m.gps" class="feat yes">GPS</span>
-            <span v-if="m.obstacle_avoid" class="feat yes">避障</span>
-            <span v-if="m.foldable" class="feat yes">折叠</span>
-            <span v-if="m.waterproof" class="feat yes">防水</span>
-          </div>
         </div>
       </div>
     </div>
 
-    <div class="empty-state" v-if="!loading && !models.length">暂无符合条件的机型</div>
+    <div class="empty-state" v-if="!loading && !models.length">暂无机型数据</div>
+    <div class="loading-state" v-if="loading">
+      <div class="skeleton-card" v-for="i in 6" :key="i"></div>
+    </div>
+
     <el-pagination
       v-if="total > pageSize"
       :current-page="page"
@@ -72,176 +69,208 @@
       :total="total"
       layout="prev, pager, next"
       @current-change="handlePage"
-      style="justify-content:center;margin-top:24px;"
+      style="justify-content: center; margin-top: 24px;"
     />
 
-    <!-- Compare Dialog -->
-    <ModelCompare v-model="showCompare" :model-ids="compareList" @clear="compareList = []" />
+    <ModelCompare v-model:visible="compareVisible" :models="compareModels" @close="compareVisible = false" />
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, watch, onMounted } from 'vue'
-import { getDroneModels, getHotDroneModels, getDroneBrands } from '@/api/droneModel'
-import ModelFilter from '@/components/ModelFilter.vue'
+import { ref, computed, watch } from 'vue'
+import { getDroneModels, getDroneBrands } from '@/api/droneModel'
 import ModelCompare from '@/components/ModelCompare.vue'
 
 const models = ref([])
-const hotModels = ref([])
 const brands = ref([])
 const total = ref(0)
 const page = ref(1)
 const pageSize = 12
-const loading = ref(false)
-const showCompare = ref(false)
+const loading = ref(true)
+const filter = ref('')
+const sortBy = ref('popular')
 const compareList = ref([])
-let filter = reactive({ brand: '', category: '', grade: '', priceRange: '' })
+const compareVisible = ref(false)
 
-function formatPrice(p) {
-  if (!p) return '未定价'
-  return '¥' + Number(p).toLocaleString()
-}
-
-function toggleCompare(id) {
-  const idx = compareList.value.indexOf(id)
-  if (idx >= 0) compareList.value.splice(idx, 1)
-  else if (compareList.value.length < 4) compareList.value.push(id)
-}
+const compareModels = computed(() => models.value.filter(m => compareList.value.includes(m.id)))
 
 async function loadModels() {
   loading.value = true
-  const params = { page: page.value, page_size: pageSize, order_by: 'popular' }
-  if (filter.brand) params.brand = filter.brand
-  if (filter.category) params.category = filter.category
-  if (filter.grade) params.grade = filter.grade
-  if (filter.priceRange) {
-    const [min, max] = filter.priceRange.split('-')
-    params.min_price = min
-    params.max_price = max
+  try {
+    const params = { page: page.value, page_size: pageSize, sort: sortBy.value }
+    if (filter.value) params.brand = filter.value
+    const res = await getDroneModels(params)
+    models.value = res.data?.list || []
+    total.value = res.data?.total || 0
+  } catch (e) {
+    models.value = []
+    total.value = 0
+  } finally {
+    loading.value = false
   }
-  const res = await getDroneModels(params)
-  models.value = res.data?.list || []
-  total.value = res.data?.total || 0
-  loading.value = false
+}
+
+async function loadBrands() {
+  try {
+    const res = await getDroneBrands()
+    brands.value = res.data || []
+  } catch (e) { /* silent */ }
 }
 
 function handlePage(p) { page.value = p; loadModels() }
-
-watch(filter, () => { page.value = 1; loadModels() }, { deep: true })
+function toggleCompare(id) {
+  const idx = compareList.value.indexOf(id)
+  if (idx >= 0) compareList.value.splice(idx, 1)
+  else compareList.value.push(id)
+}
+watch(comparing, (val) => { if (!val) compareList.value = [] })
 
 onMounted(async () => {
-  const [brandsRes, hotRes] = await Promise.all([getDroneBrands(), getHotDroneModels({ limit: 6 })])
-  brands.value = brandsRes.data || []
-  hotModels.value = hotRes.data || []
-  loadModels()
+  await Promise.all([loadModels(), loadBrands()])
 })
 </script>
 
 <style scoped lang="scss">
+.dr-models-page { padding-top: 8px; }
 .page-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
-.header-left h1 { font-size: 26px; font-weight: 800; color: $text-primary; margin-bottom: 4px; letter-spacing: -0.02em; }
-.header-left p { color: $text-muted; font-size: 14px; }
-
+.page-header h1 { font-size: 22px; font-weight: 800; color: $text-primary; letter-spacing: -0.5px; }
 .compare-btn {
-  display: flex; align-items: center; gap: 6px;
-  padding: 8px 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px;
   background: $bg-card;
   border: 1px solid $border-color;
-  border-radius: $radius-sm;
-  font-size: 13px; font-weight: 500; color: $text-secondary;
+  border-radius: $radius-round;
+  font-size: 13px; font-weight: 500;
+  color: $text-secondary;
   cursor: pointer;
   transition: all $transition;
-  white-space: nowrap;
-  &:hover:not(:disabled) { border-color: $primary-color; color: $primary-color; }
-  &:disabled { opacity: 0.4; cursor: not-allowed; }
+  &:hover { border-color: $primary-color; color: $primary-color; }
+  &.active { background: $primary-bg; border-color: $primary-color; color: $primary-color; }
 }
 
-.section { margin-bottom: 28px; }
-.section-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: $text-primary;
-  margin-bottom: 14px;
-}
-
-.hot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 10px;
-}
-.hot-card {
-  display: flex; align-items: center; gap: 14px;
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 12px 16px;
   background: $bg-card;
-  border: 1px solid $border-light;
   border-radius: $radius;
-  padding: 14px 18px;
-  text-decoration: none;
+  border: 1px solid $border-light;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-tab {
+  padding: 5px 14px;
+  background: none;
+  border: 1px solid $border-color;
+  border-radius: $radius-round;
+  font-size: 13px;
+  color: $text-muted;
+  cursor: pointer;
   transition: all $transition;
-  &:hover { transform: translateY(-1px); box-shadow: $shadow-hover; border-color: transparent; }
+  &:hover { border-color: $primary-color; color: $primary-color; }
+  &.active { background: $primary-color; border-color: $primary-color; color: $bg-dark; font-weight: 600; }
 }
-.hot-rank {
-  font-size: 18px; font-weight: 800;
-  color: $primary-color;
-  min-width: 32px;
+.sort-select select {
+  padding: 5px 10px;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  color: $text-secondary;
+  background: $bg-card;
+  cursor: pointer;
+  outline: none;
+  &:focus { border-color: $primary-color; }
 }
-.hot-info { flex: 1; min-width: 0; }
-.hot-name { font-size: 14px; font-weight: 600; color: $text-primary; }
-.hot-meta { font-size: 12px; color: $text-muted; margin-top: 2px; }
-.hot-stats { font-size: 12px; color: $text-disabled; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 
-.model-grid {
+.models-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
 }
 .model-card {
   background: $bg-card;
-  border: 1px solid $border-light;
   border-radius: $radius-lg;
   overflow: hidden;
+  border: 1px solid $border-light;
   transition: all $transition;
   position: relative;
-  &:hover { transform: translateY(-2px); box-shadow: $shadow-hover; border-color: transparent; }
+  &:hover { transform: translateY(-3px); box-shadow: $shadow-hover; border-color: transparent; }
 }
-.card-top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 16px 0;
+.model-rank-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 2;
+  .rank-number { font-size: 16px; font-weight: 800; color: $primary-color; text-shadow: 0 0 10px rgba(0,212,255,0.4); }
+  .rank-label { font-size: 9px; padding: 1px 4px; background: $primary-bg; color: $primary-color; border-radius: $radius-xs; font-weight: 600; }
 }
-.card-brand-tag {
-  font-size: 11px; padding: 2px 8px;
-  background: $primary-bg; color: $primary-color;
-  border-radius: $radius-round; font-weight: 600;
+.model-link { text-decoration: none; display: block; }
+.model-image {
+  height: 140px;
+  background: linear-gradient(135deg, $bg-dark, $bg-dark-secondary);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.compare-toggle {
+.model-placeholder {
+  color: rgba(0, 212, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.model-info { padding: 12px 14px; }
+.model-brand { font-size: 11px; color: $primary-color; font-weight: 500; display: block; margin-bottom: 2px; }
+.model-name { font-size: 14px; font-weight: 600; color: $text-primary; display: block; margin-bottom: 4px; }
+.model-category { font-size: 12px; color: $text-muted; display: block; margin-bottom: 6px; }
+.model-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.model-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  background: $bg-hover;
+  color: $text-muted;
+  border-radius: $radius-xs;
+}
+.model-tag-price { background: $accent-bg; color: $neon-orange; font-weight: 600; }
+
+.model-actions { padding: 0 14px 12px; }
+.compare-check {
   width: 28px; height: 28px;
+  border-radius: $radius-round;
+  border: 1px solid $border-color;
+  background: $bg-card;
+  color: $text-disabled;
+  cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  background: none; border: 1px solid $border-color;
-  border-radius: $radius-xs; color: $text-disabled;
-  cursor: pointer; transition: all $transition;
+  transition: all $transition;
   &:hover { border-color: $primary-color; color: $primary-color; }
-  &.selected { background: $primary-color; border-color: $primary-color; color: #fff; }
+  &.active { background: $primary-color; border-color: $primary-color; color: $bg-dark; }
 }
-.card-body { padding: 10px 16px 16px; cursor: pointer; }
-.card-name { font-size: 16px; font-weight: 700; color: $text-primary; margin-bottom: 6px; }
-.card-tags { display: flex; gap: 4px; margin-bottom: 8px; }
-.tag { font-size: 11px; padding: 1px 6px; background: $bg-hover; color: $text-muted; border-radius: $radius-xs; }
-.card-price { font-size: 18px; font-weight: 700; color: $accent-color; margin-bottom: 12px; }
-.card-specs { display: flex; gap: 16px; margin-bottom: 10px; }
-.spec { display: flex; flex-direction: column; align-items: center; }
-.spec-val { font-size: 14px; font-weight: 600; color: $text-primary; }
-.spec-label { font-size: 11px; color: $text-disabled; }
-.card-features { display: flex; gap: 4px; flex-wrap: wrap; }
-.feat { font-size: 11px; padding: 1px 6px; border-radius: $radius-xs; &.yes { background: #e6ffea; color: $success-color; } }
+
 .empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
+.loading-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.skeleton-card {
+  height: 220px;
+  background: linear-gradient(90deg, $bg-hover 25%, $bg-page 50%, $bg-hover 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: $radius-lg;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 @media (max-width: 768px) {
-  .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .hot-grid { grid-template-columns: 1fr; }
-  .model-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .models-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
 </style>

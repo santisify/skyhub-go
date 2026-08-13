@@ -74,16 +74,16 @@ const userStore = useUserStore()
   background: $bg-page;
 }
 .admin-sidebar {
-  width: 220px;
-  background: $bg-card;
-  border-right: 1px solid $border-light;
+  width: $sidebar-width;
+  background: $bg-dark;
+  border-right: 1px solid rgba(0, 212, 255, 0.1);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   position: fixed;
   top: 0; bottom: 0; left: 0;
   z-index: 100;
-  box-shadow: $shadow-sm;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
 }
 .sidebar-logo {
   height: 60px;
@@ -94,8 +94,9 @@ const userStore = useUserStore()
   color: $primary-color;
   font-size: 16px;
   font-weight: 700;
-  border-bottom: 1px solid $border-light;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
   letter-spacing: -0.02em;
+  text-shadow: 0 0 16px rgba(0, 212, 255, 0.4);
 }
 .sidebar-nav {
   flex: 1;
@@ -107,32 +108,37 @@ const userStore = useUserStore()
 .nav-item {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 12px;
-  color: $text-secondary;
+  color: $text-on-dark-muted;
   font-size: 14px;
   border-radius: $radius-sm;
   text-decoration: none;
   transition: all $transition;
   font-weight: 500;
-  &:hover { background: $bg-hover; color: $text-primary; }
-  &.active { background: $primary-bg; color: $primary-color; font-weight: 600; }
+  &:hover { background: rgba(255,255,255,0.05); color: $text-on-dark; }
+  &.active {
+    background: rgba(0, 212, 255, 0.12);
+    color: $primary-color;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 $primary-color;
+  }
 }
-.sidebar-footer { padding: 12px; border-top: 1px solid $border-light; }
+.sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
 .back-btn {
   display: flex; align-items: center; gap: 6px;
   width: 100%; padding: 8px 14px;
   background: none;
-  border: 1px solid $border-color;
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: $radius-sm;
-  color: $text-muted;
+  color: $text-on-dark-muted;
   font-size: 13px;
   cursor: pointer;
   transition: all $transition;
   justify-content: center;
-  &:hover { border-color: $text-muted; color: $text-primary; }
+  &:hover { border-color: $primary-color; color: $primary-color; }
 }
 .admin-main-wrap {
   flex: 1;
-  margin-left: 220px;
+  margin-left: $sidebar-width;
   display: flex;
   flex-direction: column;
 }
@@ -144,6 +150,7 @@ const userStore = useUserStore()
   border-bottom: 1px solid $border-light;
   position: sticky; top: 0;
   z-index: 50;
+  box-shadow: $shadow-sm;
 }
 .page-title { font-size: 16px; font-weight: 600; color: $text-primary; }
 .admin-name { font-size: 13px; color: $text-muted; }

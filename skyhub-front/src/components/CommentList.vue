@@ -41,8 +41,8 @@
           <div class="comment-text">{{ item.content }}</div>
           <div class="comment-actions">
             <span class="action-btn" @click="replyTo(item)">回复</span>
-            <span class="action-btn" @click="handleLike(item)">
-              {{ likedComments.has(item.id) ? '❤️ 已赞' : '👍 点赞' }} ({{ item.like_count || 0 }})
+            <span class="action-btn like-btn" :class="{ liked: likedComments.has(item.id) }" @click="handleLike(item)">
+              {{ likedComments.has(item.id) ? '♥ 已赞' : '♡ 点赞' }} ({{ item.like_count || 0 }})
             </span>
             <span class="action-btn action-delete" v-if="canDelete(item)" @click="handleDelete(item.id)">删除</span>
           </div>
@@ -87,9 +87,14 @@ const replyData = ref({ parentId: 0, replyId: 0 })
 const likedComments = ref(new Set())
 
 async function loadComments() {
-  const res = await getComments(props.postId, { page: 1, page_size: 50 })
-  comments.value = res.data?.list || []
-  total.value = res.data?.total || 0
+  try {
+    const res = await getComments(props.postId, { page: 1, page_size: 50 })
+    comments.value = res.data?.list || []
+    total.value = res.data?.total || 0
+  } catch (e) {
+    comments.value = []
+    total.value = 0
+  }
 }
 
 async function submitComment() {
@@ -116,21 +121,29 @@ function canDelete(item) {
 }
 
 async function handleDelete(id) {
-  await deleteComment(id)
-  ElMessage.success('删除成功')
-  loadComments()
+  try {
+    await deleteComment(id)
+    ElMessage.success('删除成功')
+    loadComments()
+  } catch (e) {
+    ElMessage.error('删除失败')
+  }
 }
 
 async function handleLike(item) {
   if (!userStore.isLoggedIn) { ElMessage.warning('请先登录'); return }
-  if (likedComments.value.has(item.id)) {
-    await unlikeComment(item.id)
-    likedComments.value.delete(item.id)
-    item.like_count = Math.max(0, (item.like_count || 0) - 1)
-  } else {
-    await likeComment(item.id)
-    likedComments.value.add(item.id)
-    item.like_count = (item.like_count || 0) + 1
+  try {
+    if (likedComments.value.has(item.id)) {
+      await unlikeComment(item.id)
+      likedComments.value.delete(item.id)
+      item.like_count = Math.max(0, (item.like_count || 0) - 1)
+    } else {
+      await likeComment(item.id)
+      likedComments.value.add(item.id)
+      item.like_count = (item.like_count || 0) + 1
+    }
+  } catch (e) {
+    ElMessage.error('操作失败')
   }
 }
 
@@ -148,15 +161,17 @@ defineExpose({ loadComments })
 .input-actions { display: flex; justify-content: flex-end; }
 .btn-submit {
   padding: 7px 20px;
-  background: $primary-color;
-  color: #fff;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border: none;
   border-radius: $radius-round;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background $transition;
-  &:hover:not(:disabled) { background: $primary-dark; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  transition: all $transition;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  &:hover:not(:disabled) { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-1px); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 
 .login-tip {
@@ -170,6 +185,8 @@ defineExpose({ loadComments })
   display: flex;
   gap: 12px;
   padding: 16px 0;
+  border-bottom: 1px solid $border-light;
+  &:last-child { border-bottom: none; }
 }
 .comment-avatar {
   width: 36px;
@@ -181,20 +198,20 @@ defineExpose({ loadComments })
   .avatar-text {
     width: 100%;
     height: 100%;
-    background: $primary-bg;
-    color: $primary-color;
+    background: linear-gradient(135deg, $primary-color, $neon-purple);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
   }
 }
 .comment-body { flex: 1; min-width: 0; }
 .comment-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .comment-author { color: $text-primary; font-size: 14px; font-weight: 500; }
 .comment-time { color: $text-disabled; font-size: 12px; }
-.comment-text { color: $text-secondary; font-size: 14px; line-height: 1.7; margin-bottom: 6px; word-break: break-word; letter-spacing: 0.01em; }
+.comment-text { color: $text-secondary; font-size: 14px; line-height: 1.7; margin-bottom: 6px; word-break: break-word; }
 .comment-actions { display: flex; gap: 16px; }
 .action-btn {
   font-size: 12px;
@@ -202,6 +219,7 @@ defineExpose({ loadComments })
   cursor: pointer;
   transition: color $transition;
   &:hover { color: $primary-color; }
+  &.liked { color: $neon-red; }
 }
 .action-delete:hover { color: $danger-color; }
 
@@ -210,17 +228,18 @@ defineExpose({ loadComments })
   padding: 12px;
   background: $bg-page;
   border-radius: $radius-sm;
+  border-left: 2px solid $primary-color;
 }
 .sub-comment { display: flex; gap: 8px; margin-bottom: 8px; &:last-child { margin-bottom: 0; } }
 .sub-avatar {
   width: 24px; height: 24px; border-radius: $radius-round; overflow: hidden; flex-shrink: 0;
   img { width: 100%; height: 100%; object-fit: cover; }
-  .sub-avatar-text { width: 100%; height: 100%; background: $primary-bg; color: $primary-color; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
+  .sub-avatar-text { width: 100%; height: 100%; background: linear-gradient(135deg, $primary-color, $neon-purple); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
 }
 .sub-body { flex: 1; font-size: 13px; line-height: 1.6; }
 .sub-author { color: $primary-color; font-weight: 500; }
 .sub-reply-to { color: $text-muted; }
-.reply-target { color: $primary-color; }
+.reply-target { color: $primary-color; font-weight: 500; }
 .sub-text { color: $text-secondary; }
 .sub-meta { display: flex; gap: 12px; margin-top: 4px; color: $text-disabled; font-size: 12px; }
 

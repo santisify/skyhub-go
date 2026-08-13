@@ -55,7 +55,7 @@
         </div>
         <div class="list-wrap">
           <div class="list-item" v-for="(post, index) in hotPosts" :key="post.id" @click="$router.push(`/post/${post.id}`)">
-            <span class="item-index">#{{ index + 1 }}</span>
+            <span class="item-index" :class="'rank-' + (index + 1)">#{{ index + 1 }}</span>
             <span class="item-title">{{ post.title }}</span>
             <span class="item-meta">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -91,7 +91,7 @@
       </div>
       <div class="model-grid">
         <router-link class="model-mini" v-for="(m, index) in hotModels" :key="m.id" :to="`/dr-models/${m.id}`">
-          <div class="model-rank">#{{ index + 1 }}</div>
+          <div class="model-rank" :class="'rank-' + (index + 1)">#{{ index + 1 }}</div>
           <div class="model-brand">{{ m.brand }}</div>
           <div class="model-name">{{ m.name }}</div>
           <div class="model-meta">{{ m.category }} · {{ m.grade }}</div>
@@ -132,38 +132,44 @@ const hotModels = ref([])
 const stats = ref({ totalPosts: 0, totalUsers: 0, totalComments: 0 })
 
 onMounted(async () => {
-  const [catRes, hotRes, latestRes, noticeRes, modelsRes, statsRes] = await Promise.all([
-    getCategories(),
-    getHotPosts({ limit: 8 }),
-    getPosts({ page: 1, page_size: 8 }),
-    getNotices({ page: 1, page_size: 5 }),
-    getHotDroneModels({ limit: 6 }),
-    getStats().catch(() => ({ data: {} }))
-  ])
-  categories.value = catRes.data || []
-  hotPosts.value = hotRes.data || []
-  latestPosts.value = latestRes.data?.list || []
-  notices.value = noticeRes.data?.list || []
-  hotModels.value = modelsRes.data || []
-  stats.value = statsRes.data || {}
+  try {
+    const [catRes, hotRes, latestRes, noticeRes, modelsRes, statsRes] = await Promise.all([
+      getCategories(),
+      getHotPosts({ limit: 8 }),
+      getPosts({ page: 1, page_size: 8 }),
+      getNotices({ page: 1, page_size: 5 }),
+      getHotDroneModels({ limit: 6 }),
+      getStats().catch(() => ({ data: {} }))
+    ])
+    categories.value = catRes.data || []
+    hotPosts.value = hotRes.data || []
+    latestPosts.value = latestRes.data?.list || []
+    notices.value = noticeRes.data?.list || []
+    hotModels.value = modelsRes.data || []
+    stats.value = statsRes.data || {}
+  } catch (e) {
+    // silent fail for homepage
+  }
 })
 </script>
 
 <style scoped lang="scss">
 .home-banner {
-  background: linear-gradient(135deg, $primary-color 0%, #0a4ab8 60%, #063a8a 100%);
+  background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0a2a4a 70%, #061a2e 100%);
   border-radius: $radius-lg;
   padding: 52px 48px;
   margin-bottom: 40px;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.08);
 }
 .banner-bg-shapes {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 10% 90%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(0, 212, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 90%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
   pointer-events: none;
 }
 .banner-content {
@@ -176,9 +182,10 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: rgba(255,255,255,0.15);
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.2);
   border-radius: $radius-round;
-  color: rgba(255,255,255,0.9);
+  color: $primary-color;
   font-size: 12px;
   font-weight: 500;
   margin-bottom: 18px;
@@ -193,7 +200,7 @@ onMounted(async () => {
   line-height: 1.2;
 }
 .banner-content > p {
-  color: rgba(255,255,255,0.78);
+  color: rgba(255,255,255,0.65);
   font-size: 15px;
   margin-bottom: 28px;
   line-height: 1.6;
@@ -208,39 +215,39 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   padding: 10px 22px;
-  background: #fff;
-  color: $primary-color;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border: none;
   border-radius: $radius-round;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all $transition;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-  &:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(0,0,0,0.2); }
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  &:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
 }
 .banner-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 10px 22px;
-  background: rgba(255,255,255,0.14);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.15);
   border-radius: $radius-round;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all $transition;
   backdrop-filter: blur(4px);
-  &:hover { background: rgba(255,255,255,0.22); }
+  &:hover { background: rgba(255,255,255,0.14); color: #fff; }
 }
 .banner-stats {
   display: flex;
   gap: 24px;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.5);
   font-size: 13px;
-  strong { color: #fff; font-size: 18px; font-weight: 700; margin-right: 4px; }
+  strong { color: $primary-color; font-size: 18px; font-weight: 700; margin-right: 4px; }
 }
 
 .section { margin-bottom: 36px; }
@@ -326,6 +333,9 @@ onMounted(async () => {
   color: $text-disabled;
   width: 22px;
   flex-shrink: 0;
+  &.rank-1 { color: $primary-color; }
+  &.rank-2 { color: $neon-purple; }
+  &.rank-3 { color: $neon-orange; }
 }
 .item-title {
   flex: 1;
@@ -343,8 +353,8 @@ onMounted(async () => {
   font-weight: 500;
   flex-shrink: 0;
   &.type-1 { background: $primary-bg; color: $primary-color; }
-  &.type-2 { background: $accent-bg; color: $warning-color; }
-  &.type-3 { background: #e6ffea; color: $success-color; }
+  &.type-2 { background: $warning-bg; color: $warning-color; }
+  &.type-3 { background: $success-bg; color: $success-color; }
 }
 .empty-inline { padding: 24px; text-align: center; color: $text-disabled; font-size: 13px; }
 
@@ -375,15 +385,17 @@ onMounted(async () => {
   top: 10px; right: 10px;
   font-size: 11px;
   font-weight: 700;
-  color: $primary-color;
-  background: $primary-bg;
   padding: 1px 6px;
   border-radius: $radius-xs;
+  &.rank-1 { color: $primary-color; background: $primary-bg; }
+  &.rank-2 { color: $neon-purple; background: $purple-bg; }
+  &.rank-3 { color: $neon-orange; background: $accent-bg; }
+  &:not(.rank-1):not(.rank-2):not(.rank-3) { color: $text-disabled; background: $bg-hover; }
 }
 .model-mini .model-brand { font-size: 11px; color: $primary-color; font-weight: 500; margin-bottom: 4px; }
 .model-mini .model-name { font-size: 14px; font-weight: 600; color: $text-primary; margin-bottom: 4px; }
 .model-mini .model-meta { font-size: 12px; color: $text-muted; margin-bottom: 6px; }
-.model-mini .model-price { font-size: 15px; font-weight: 700; color: $accent-color; }
+.model-mini .model-price { font-size: 15px; font-weight: 700; color: $neon-orange; }
 
 @media (max-width: 900px) {
   .home-grid { grid-template-columns: 1fr; }

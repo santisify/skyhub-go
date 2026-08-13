@@ -1,58 +1,79 @@
 // ============================================
 // SkyHub Forum — Design System Variables
+// Semi-Dark Hybrid Style
 // ============================================
 
-// Primary palette — aviation blue
-$primary-color: #1677ff;
-$primary-dark: #0958d9;
-$primary-light: #4096ff;
-$primary-bg: #e6f4ff;
+// Neon accent palette
+$neon-blue: #00d4ff;
+$neon-blue-dark: #00b4d4;
+$neon-purple: #7c3aed;
+$neon-orange: #ff6b35;
+$neon-green: #10b981;
+$neon-red: #ef4444;
 
-// Accent — drone orange (warm contrast)
-$accent-color: #ff7d00;
-$accent-bg: #fff7e6;
+// Primary palette — electric blue
+$primary-color: #00d4ff;
+$primary-dark: #00b4d4;
+$primary-light: #38d9f5;
+$primary-bg: rgba(0, 212, 255, 0.08);
+$primary-glow: 0 0 20px rgba(0, 212, 255, 0.2);
+
+// Accent
+$accent-color: #ff6b35;
+$accent-bg: rgba(255, 107, 53, 0.1);
+$purple-bg: rgba(124, 58, 237, 0.1);
 
 // Backgrounds
-$bg-body: #ffffff;
-$bg-page: #f5f6fa;
+$bg-body: #0a0f1a;
+$bg-page: #f0f2f5;
 $bg-card: #ffffff;
-$bg-hover: #f2f3f5;
-$bg-dark: #f0f2f5;
+$bg-hover: #f8fafc;
+$bg-dark: #0d1321;
+$bg-dark-secondary: #111827;
 
-// Text — WCAG AA compliant (contrast ≥ 4.5:1 on white)
-$text-primary: #0d1521;
-$text-secondary: #3d4960;
-$text-muted: #6b7a90;
-$text-disabled: #aab4c4;
+// Text
+$text-primary: #0f172a;
+$text-secondary: #475569;
+$text-muted: #94a3b8;
+$text-disabled: #cbd5e1;
+$text-on-dark: #f1f5f9;
+$text-on-dark-muted: #94a3b8;
 
 // Border
-$border-color: #e2e6ee;
-$border-light: #eef0f5;
+$border-color: #e2e8f0;
+$border-light: #f1f5f9;
+$border-dark: #1e293b;
 
 // Status
-$success-color: #00a854;
-$warning-color: #d97706;
-$danger-color: #dc2626;
-$info-color: #6b7a90;
+$success-color: #10b981;
+$success-bg: rgba(16, 185, 129, 0.1);
+$warning-color: #f59e0b;
+$warning-bg: rgba(245, 158, 11, 0.1);
+$danger-color: #ef4444;
+$danger-bg: rgba(239, 68, 68, 0.1);
+$info-color: #6366f1;
+$info-bg: rgba(99, 102, 241, 0.1);
 
-// Radius scale
+// Radius
 $radius: 10px;
 $radius-lg: 14px;
-$radius-sm: 7px;
-$radius-xs: 5px;
+$radius-sm: 8px;
+$radius-xs: 6px;
 $radius-round: 9999px;
 
-// Shadows — layered elevation
-$shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
-$shadow: 0 2px 12px rgba(0,0,0,0.06);
-$shadow-hover: 0 8px 28px rgba(0,0,0,0.09);
+// Shadows
+$shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+$shadow: 0 2px 8px rgba(0,0,0,0.06);
+$shadow-hover: 0 8px 30px rgba(0,0,0,0.1);
 $shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
+$shadow-neon: 0 0 20px rgba(0, 212, 255, 0.15);
+$shadow-dark: 0 4px 20px rgba(0,0,0,0.3);
 
 // Motion
-$transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+$transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 $transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // Layout
 $content-max-width: 1200px;
 $nav-height: 60px;
-
+$sidebar-width: 220px;

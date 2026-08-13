@@ -9,6 +9,10 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         精华
       </div>
+      <div class="card-badge card-badge-top" v-if="post.is_top && !post.is_essence">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+        置顶
+      </div>
     </div>
     <div class="card-body">
       <div class="card-tags" v-if="post.category?.name || post.drone_model || post.is_top">
@@ -75,11 +79,12 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   transform: translate(-50%, -50%);
   width: 42px; height: 42px;
   border-radius: $radius-round;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 212, 255, 0.3);
   backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center;
   opacity: 0.9;
   transition: opacity $transition;
+  border: 1px solid rgba(0, 212, 255, 0.4);
 }
 .post-card:hover .play-icon { opacity: 1; }
 .card-badge {
@@ -87,11 +92,16 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   top: 10px; left: 10px;
   display: flex; align-items: center; gap: 4px;
   padding: 3px 8px;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(6px);
   color: #ffd700;
   font-size: 11px; font-weight: 600;
   border-radius: $radius-round;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+.card-badge-top {
+  color: $warning-color;
+  border-color: rgba(245, 158, 11, 0.2);
 }
 
 .card-body { padding: 14px 16px 14px; }
@@ -119,8 +129,8 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
 }
 .tag-category { background: $bg-hover; color: $text-muted; }
 .tag-model { background: $primary-bg; color: $primary-color; }
-.tag-top { background: $accent-bg; color: $warning-color; }
-.tag-essence { background: #e6ffea; color: $success-color; }
+.tag-top { background: $warning-bg; color: $warning-color; }
+.tag-essence { background: rgba(255, 215, 0, 0.1); color: #b8860b; }
 
 .card-footer {
   display: flex;
@@ -153,7 +163,7 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   img { width: 100%; height: 100%; object-fit: cover; }
 }
 .avatar-placeholder {
-  background: linear-gradient(135deg, $primary-color, $primary-light);
+  background: linear-gradient(135deg, $primary-color, $neon-purple);
   color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 600;
@@ -172,4 +182,3 @@ const hasVideo = computed(() => props.post.media?.some(m => m.type === 'video'))
   svg { flex-shrink: 0; }
 }
 </style>
-

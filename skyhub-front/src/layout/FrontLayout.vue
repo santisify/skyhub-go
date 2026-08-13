@@ -1,6 +1,7 @@
 <template>
   <div class="front-layout">
     <Navbar />
+    <div class="scroll-progress" :style="{ width: progressWidth }"></div>
     <main class="main-content">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
@@ -21,9 +22,15 @@ import Navbar from '@/components/Navbar.vue'
 import FooterBar from '@/components/Footer.vue'
 
 const showScrollTop = ref(false)
+const progressWidth = ref('0%')
 
 function onScroll() {
   showScrollTop.value = window.scrollY > 400
+  const scrollTop = window.scrollY
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  if (docHeight > 0) {
+    progressWidth.value = `${(scrollTop / docHeight) * 100}%`
+  }
 }
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -40,6 +47,17 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: $bg-page;
+}
+.scroll-progress {
+  position: fixed;
+  top: $nav-height;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, $primary-color, $neon-purple);
+  z-index: 999;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px $primary-color;
 }
 .main-content {
   flex: 1;
@@ -49,30 +67,27 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   padding: calc($nav-height + 16px) 20px 0;
 }
 
-// Page transition
 .fade-enter-active, .fade-leave-active { transition: opacity 0.15s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
-// Scroll to top
 .scroll-top {
   position: fixed;
   bottom: 28px;
   right: 28px;
   width: 40px;
   height: 40px;
-  background: $primary-color;
-  color: #fff;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border: none;
   border-radius: $radius-round;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(22, 119, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
   transition: all $transition;
   z-index: 900;
-  &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(22, 119, 255, 0.4); }
+  &:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
   &:active { transform: translateY(0); }
 }
 </style>
-

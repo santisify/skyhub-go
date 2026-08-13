@@ -82,6 +82,9 @@ async function loadPosts() {
     const res = await getPosts({ category_id: categoryId, order_by: orderBy.value, page: page.value, page_size: pageSize })
     posts.value = res.data?.list || []
     total.value = res.data?.total || 0
+  } catch (e) {
+    posts.value = []
+    total.value = 0
   } finally {
     loading.value = false
   }
@@ -105,42 +108,44 @@ onMounted(async () => {
   gap: 16px;
   margin-bottom: 24px;
   padding: 20px 24px;
-  background: $bg-card;
+  background: linear-gradient(135deg, #0a1628, #0d2137);
   border-radius: $radius-lg;
-  border: 1px solid $border-light;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.06);
 }
 .header-back { flex-shrink: 0; }
 .back-btn {
   display: flex; align-items: center; gap: 4px;
-  font-size: 13px; color: $text-muted; text-decoration: none;
+  font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none;
   padding: 6px 10px; border-radius: $radius-sm;
   transition: all $transition;
-  &:hover { background: $bg-hover; color: $text-primary; }
+  &:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
 }
 .header-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
 .cat-icon-big {
   width: 48px; height: 48px;
-  background: $primary-bg;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.2);
   border-radius: $radius;
   display: flex; align-items: center; justify-content: center;
   color: $primary-color;
   flex-shrink: 0;
 }
-.header-info h1 { font-size: 20px; font-weight: 700; color: $text-primary; margin-bottom: 3px; letter-spacing: -0.01em; }
-.header-info p { font-size: 13px; color: $text-muted; }
+.header-info h1 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 3px; letter-spacing: -0.01em; }
+.header-info p { font-size: 13px; color: rgba(255,255,255,0.5); }
 .header-stats { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
-.stat-item { font-size: 13px; color: $text-muted; white-space: nowrap; strong { color: $text-primary; font-weight: 600; } }
+.stat-item { font-size: 13px; color: rgba(255,255,255,0.5); white-space: nowrap; strong { color: $primary-color; font-weight: 600; } }
 .btn-create {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 7px 16px;
-  background: $primary-color;
-  color: #fff;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: $bg-dark;
   border-radius: $radius-round;
-  font-size: 13px; font-weight: 600;
+  font-size: 13px; font-weight: 700;
   text-decoration: none;
   transition: all $transition;
-  box-shadow: 0 2px 8px rgba(22,119,255,0.25);
-  &:hover { background: $primary-dark; transform: translateY(-1px); }
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+  &:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
 }
 
 .forum-tabs {
@@ -152,6 +157,7 @@ onMounted(async () => {
   background: $bg-card;
   border-radius: $radius;
   border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
 }
 .tab-btn {
   padding: 7px 16px;
@@ -164,7 +170,7 @@ onMounted(async () => {
   transition: all $transition;
   font-weight: 500;
   &:hover { background: $bg-hover; color: $text-primary; }
-  &.active { background: $primary-color; color: #fff; font-weight: 600; }
+  &.active { background: linear-gradient(135deg, $primary-color, $primary-dark); color: $bg-dark; font-weight: 700; box-shadow: 0 0 12px rgba(0, 212, 255, 0.25); }
 }
 .tab-spacer { flex: 1; }
 .tab-total { font-size: 12px; color: $text-disabled; padding-right: 8px; }
@@ -176,7 +182,6 @@ onMounted(async () => {
 }
 .empty-state { text-align: center; padding: 60px 0; color: $text-disabled; font-size: 14px; }
 
-// Skeleton loading
 .loading-state {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
